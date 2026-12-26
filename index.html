@@ -225,7 +225,7 @@ function stock(recover=false){
  page='stock';editing=new Set(st.have);nav();query='';only=false;editMode=false;filterCat=-1;
  app.innerHTML=`<div class="wrap">${hero('我的厨房　/　食材清单','家里有什么？',st.confirmed?'点食材勾选库存，点「编辑食材」改名称、分类或保存状态。':'勾选家里的食材，保存后可自动排两周菜单，生成采购清单。')}
  <div class="bar toolbar"><label class="search">${ic('search')}<input aria-label="搜索食材或调料" type="search" id="query" placeholder="搜索食材或调料"></label><div class="actions"><button class="outline" data-a="editmode" id="em"></button><button class="outline" data-a="add">${ic('plus')}添加食材</button></div></div>
- <div class="actions" style="margin-bottom:14px">${button('双图拍（营养表 + 配料表）','dualAll','','soft')}<button data-a="shelf" class="link">保存库存，查看 128 款食谱</button></div><div id="edithint"></div><div id="filters" class="row"></div>
+ <div class="actions" style="margin-bottom:14px">${button('AI 拍照识别（余量+营养+配料）','dualAll','','soft')}<button data-a="shelf" class="link">保存库存，查看 128 款食谱</button></div><div id="edithint"></div><div id="filters" class="row"></div>
  <div class="bar topline"><button class="link" data-a="only" id="only"></button><button class="link" data-a="default">恢复预选</button></div>
  <div id="foods" class="grid"></div><div class="note">食材状态按目前手中的这份食物填写。冷藏熟食仅指及时冷却并持续冷藏、仍可安全食用的食品。请按包装核对是否可即食。</div>
  <div class="actions fix">${st.confirmed?'<button class="outline" data-a="cancel">放弃本次修改</button>':''}<button class="outline" data-a="hidden" id="hiddenBtn">已隐藏的预设食材</button></div></div>
@@ -976,9 +976,77 @@ function scan4(mode,items,origin){
  };
 }
 
+function getGeminiKey(){try{return localStorage.getItem('fandazi-gemini-key')||''}catch{return ''}}
+function setGeminiKey(k){try{if(k)localStorage.setItem('fandazi-gemini-key',k.trim());else localStorage.removeItem('fandazi-gemini-key')}catch{}}
+function openKeyModal(){
+ const cur=getGeminiKey();
+ dialog('设置 Gemini API Key',`<p class="sm dim">密钥仅保存在<b>当前设备的浏览器本地</b>（localStorage），不会写入代码或上传到 GitHub。更换设备或清理缓存后重新填入即可。</p>
+ <label for="gemKeyInp">Gemini API Key</label>
+ <input id="gemKeyInp" type="password" autocomplete="off" value="${esc(cur)}" placeholder="AIzaSy..." style="width:100%">
+ <div class="row" style="margin-top:14px">
+   <button type="button" class="outline" id="gemKeyClear">清除密钥</button>
+   <button type="button" class="primary flex" id="gemKeySave">保存密钥</button>
+ </div>
+ <p class="sm dim" style="margin-top:12px">还没有密钥？可前往 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> 免费创建。</p>`);
+ $('#gemKeySave').onclick=()=>{setGeminiKey($('#gemKeyInp').value);modal.close();toast('API Key 已保存在本机浏览器')};
+ $('#gemKeyClear').onclick=()=>{setGeminiKey('');$('#gemKeyInp').value='';toast('已清除本机 API Key')};
+}
+async function fileToBase64Resized(file,maxDim=1280){
+ const url=URL.createObjectURL(file);
+ try{
+   const img=new Image();img.src=url;await img.decode();
+   const scale=Math.min(1,maxDim/Math.max(img.width,img.height));
+   const cv=document.createElement('canvas');
+   cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale);
+   const ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0,cv.width,cv.height);
+   const dataUrl=cv.toDataURL('image/jpeg',0.85);
+   return {dataUrl,base64:dataUrl.split(',')[1],mimeType:'image/jpeg'};
+ }finally{URL.revokeObjectURL(url)}
+}
+async function analyzeWithGemini(images,hintName,allItems){
+ const key=getGeminiKey();
+ if(!key)throw new Error('NO_KEY');
+ const prompt=`你是一个家庭厨房食材与营养标签识别助手。用户拍了 ${images.length} 张照片（可能包含：食物/包装正面、透明容器剩余量、营养成分表、配料表与过敏原声明）。
+请综合所有照片，严格返回纯 JSON（不要 markdown 代码块，不要多余解释），字段如下：
+{
+  "name": "最匹配的食材名称（优先从已有清单匹配：${allItems.slice(0,120).join('、')}；没有则给出简短中文食材名）",
+  "estimated_grams": 数字或null（根据包装净重、可见剩余比例或食物大小，估算当前实际剩余可食克数）,
+  "serving_grams": 数字或null（营养表上标注的每份重量克数；如果营养表直接按每100克标注则填100）,
+  "per_serving": {
+    "kcal": 数字或null,
+    "protein": 数字或null,
+    "carbs": 数字或null,
+    "fat": 数字或null,
+    "fibre": 数字或null
+  },
+  "dv_percent": {
+    "sodium": 数字或null,
+    "sugars": 数字或null,
+    "sat_trans": 数字或null
+  },
+  "ingredients_text": "配料表与 Contains / May contain 过敏原声明原文（尽可能完整抄录，没有则为空字符串）",
+  "notes": "简短中文备注（例如估算余量的依据：约剩半袋/净重500g等）"
+}
+用户当前选中的提示食材是：${hintName||'未指定'}。`;
+ const parts=[{text:prompt},...images.map(im=>({inline_data:{mime_type:im.mimeType,data:im.base64}}))];
+ const resp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(key),{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({contents:[{parts}],generationConfig:{temperature:0.1,responseMimeType:'application/json'}})
+ });
+ if(!resp.ok){
+   const errTxt=await resp.text().catch(()=>'');
+   throw new Error('API '+resp.status+': '+errTxt.slice(0,160));
+ }
+ const json=await resp.json();
+ const raw=json?.candidates?.[0]?.content?.parts?.[0]?.text||'';
+ const cleaned=raw.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'').trim();
+ return JSON.parse(cleaned);
+}
 function scanDual(initialName='',origin='stock'){
  const allItems=unique([...(origin==='meal'?work.rows.map(r=>r[1]):editing),...orderGroups.flatMap(list)].filter(Boolean));
  let selected=initialName&&allItems.includes(initialName)?initialName:(allItems[0]||'');
+ let imgs={nut:null,ing:null};
  let dlg=document.createElement('dialog');dlg.className='camera4';
  document.body.append(dlg);
  dlg.onclose=()=>dlg.remove();
@@ -986,29 +1054,36 @@ function scanDual(initialName='',origin='stock'){
  const packs=()=>origin==='meal'?edPacks:book().packs;
  const getPack=n=>packs().find(x=>x[0]===n)?.[1]||{text:'',dv:[null,null,null]};
  const getLabel=n=>current().find(x=>x[0]===n)?.[1]||[null,null,null,null,null];
- dlg.innerHTML=`<div class="bar"><h2>双图拍（营养表 + 配料表）</h2><button class="x" id="closeDual" aria-label="关闭">${ic('close',20)}</button></div>
+ const getQty=n=>book().qty.find(x=>x[0]===n)?.[1]??'';
+ dlg.innerHTML=`<div class="bar"><h2>AI 双图识别（自动估重+营养+配料）</h2><div class="row" style="gap:6px"><button type="button" class="tool sm" id="btnApiKey">设置 Key</button><button class="x" id="closeDual" aria-label="关闭">${ic('close',20)}</button></div></div>
  <div class="pick-food-box">
    <div class="pick-current"><span>当前食材：<b id="curFoodName">${esc(selected||'未选择')}</b></span><small class="dim" id="curFoodTag"></small></div>
    <label class="search">${ic('search',16)}<input type="search" id="dualSearch" placeholder="搜索要识别的食材（支持模糊搜索）" aria-label="搜索食材"></label>
    <div class="pick-food-list" id="dualList"></div>
  </div>
- <p class="sm dim">可分别拍/选 <b>营养成分表</b> 和 <b>配料表</b>（共 2 张），自动分析并一次性填入。照片仅在本机识别，不上传。</p>
+ <p class="sm dim">拍/选 <b>1–2 张照片</b>（如正面/容器估余量 + 背面营养表/配料表），点「AI 开始分析」自动填入。</p>
  <div class="dual-scan">
-   <div class="scan-slot" id="slotNut"><b>1. 营养成分表</b><img id="prevNut" hidden><div class="actions"><button type="button" class="soft" id="btnNut">拍照/选图</button></div><small id="statNut" class="dim">未选择</small></div>
-   <div class="scan-slot" id="slotIng"><b>2. 配料表 / 过敏原</b><img id="prevIng" hidden><div class="actions"><button type="button" class="soft" id="btnIng">拍照/选图</button></div><small id="statIng" class="dim">未选择</small></div>
+   <div class="scan-slot" id="slotNut"><b>照片 1（食物/营养表）</b><img id="prevNut" hidden><div class="actions"><button type="button" class="soft" id="btnNut">拍照/选图</button></div><small id="statNut" class="dim">未选择</small></div>
+   <div class="scan-slot" id="slotIng"><b>照片 2（配料表/容器）</b><img id="prevIng" hidden><div class="actions"><button type="button" class="soft" id="btnIng">拍照/选图</button></div><small id="statIng" class="dim">未选择</small></div>
  </div>
  <input hidden id="fileNut" type="file" accept="image/*" capture="environment">
  <input hidden id="fileIng" type="file" accept="image/*" capture="environment">
- <label for="dServ">每份重量（克）</label><input type="number" id="dServ" inputmode="decimal" placeholder="例如 50（留空则下方按每100克）">
+ <button type="button" class="primary wide" id="btnAiRun" style="margin:6px 0 10px">✨ AI 开始分析（自动识别填入）</button>
+ <div id="aiStatus" class="sm dim" role="status" style="margin-bottom:8px"></div>
+ <div class="fields4">
+   <label>估算剩余克数（余量）<input type="number" id="dQty" inputmode="decimal" placeholder="例如 350"></label>
+   <label>营养表每份重量（克）<input type="number" id="dServ" inputmode="decimal" placeholder="例如 50"></label>
+ </div>
  <div class="fields4">${dims.map((t,i)=>'<label>'+t+(i?' (g)':' (kcal)')+'<input id="dNut'+i+'" inputmode="decimal" type="number" step="any" placeholder="默认"></label>').join('')}</div>
  <div class="fields4 dv5">${dvNames.map((n,i)=>'<label>'+n+' (%)<input type="number" inputmode="decimal" id="dDv'+i+'" placeholder="未读出" min="0"></label>').join('')}</div>
  <label for="dIng">配料与过敏原原文</label><textarea id="dIng" rows="4" maxlength="12000" placeholder="Ingredients: ...&#10;Contains: ..."></textarea>
  <div id="dAlerts" aria-live="polite"></div>
  <p class="warnfield" id="dWarn"></p>
- <button type="button" class="primary wide" id="dSave">核对后保存全部（营养表 + 配料表）</button>`;
+ <button type="button" class="primary wide" id="dSave">核对后保存全部（库存余量 + 营养 + 配料）</button>`;
  dlg.showModal();
  const q=id=>dlg.querySelector('#'+id);
  q('closeDual').onclick=()=>dlg.close();
+ q('btnApiKey').onclick=()=>openKeyModal();
  q('btnNut').onclick=()=>q('fileNut').click();
  q('btnIng').onclick=()=>q('fileIng').click();
  const getDv=()=>dvNames.map((_,i)=>q('dDv'+i).value===''?null:+q('dDv'+i).value);
@@ -1017,6 +1092,7 @@ function scanDual(initialName='',origin='stock'){
    selected=n;q('curFoodName').textContent=n||'未选择';
    const hasL=current().some(x=>x[0]===n),hasP=packs().some(x=>x[0]===n&&x[1].text);
    q('curFoodTag').textContent=[hasL?'已有营养表':'',hasP?'已有配料表':''].filter(Boolean).join(' · ');
+   q('dQty').value=getQty(n);
    const p=getPack(n);q('dIng').value=p.text||'';p.dv.forEach((v,i)=>q('dDv'+i).value=v??'');
    const lbl=getLabel(n);q('dServ').value='';lbl.forEach((v,i)=>q('dNut'+i).value=v??'');
    showAlerts();q('dWarn').textContent='';
@@ -1034,33 +1110,56 @@ function scanDual(initialName='',origin='stock'){
  dlg.oninput=e=>{if(e.target.id==='dIng'||e.target.id.startsWith('dDv'))showAlerts()};
  async function handleFile(file,type){
    if(!file)return;
-   let url=URL.createObjectURL(file),isNut=type==='nut';
-   q(isNut?'prevNut':'prevIng').src=url;q(isNut?'prevNut':'prevIng').hidden=false;
-   q(isNut?'slotNut':'slotIng').classList.add('has-img');
-   q(isNut?'statNut':'statIng').textContent='识别中…';
+   const isNut=type==='nut';
+   q(isNut?'statNut':'statIng').textContent='处理中…';
    try{
-     let img=new Image();img.src=url;await img.decode();
-     let cv=document.createElement('canvas'),scale=Math.min(2,1900/Math.max(img.width,img.height));
-     cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale);
-     let ctx=cv.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0,cv.width,cv.height);
-     if(location.protocol==='file:'){q(isNut?'statNut':'statIng').textContent='离线文件请手填';return}
-     let txt=await recognize4(cv);
-     if(isNut){
-       let num=readNumbers(txt);
-       if(num.g!=null)q('dServ').value=num.g;
-       num.v.forEach((a,i)=>{if(a!=null)q('dNut'+i).value=a});
-       labelPercent(txt).forEach((v,i)=>{if(v!=null)q('dDv'+i).value=v});
-       showAlerts();q('statNut').textContent='已读出 '+num.v.filter(x=>x!=null).length+'/5 项';
-     }else{
-       if(txt.trim())q('dIng').value=txt.trim().slice(0,12000);
-       showAlerts();q('statIng').textContent=txt.trim()?'已填入原文':'未读到文字';
-     }
-   }catch{q(isNut?'statNut':'statIng').textContent='识别失败，请手填'}
+     const res=await fileToBase64Resized(file);
+     imgs[type]=res;
+     q(isNut?'prevNut':'prevIng').src=res.dataUrl;q(isNut?'prevNut':'prevIng').hidden=false;
+     q(isNut?'slotNut':'slotIng').classList.add('has-img');
+     q(isNut?'statNut':'statIng').textContent='已就绪';
+   }catch{q(isNut?'statNut':'statIng').textContent='读取失败'}
  }
  q('fileNut').onchange=e=>{handleFile(e.target.files?.[0],'nut');e.target.value=''};
  q('fileIng').onchange=e=>{handleFile(e.target.files?.[0],'ing');e.target.value=''};
+ q('btnAiRun').onclick=async()=>{
+   const listImgs=[imgs.nut,imgs.ing].filter(Boolean);
+   if(!listImgs.length)return q('dWarn').textContent='请先至少拍/选 1 张照片。';
+   if(!getGeminiKey()){openKeyModal();return}
+   q('dWarn').textContent='';q('btnAiRun').disabled=true;q('aiStatus').textContent='正在调用 Gemini 视觉 API 分析照片…';
+   try{
+     const r=await analyzeWithGemini(listImgs,selected,allItems);
+     if(r.name){
+       const match=allItems.find(x=>x===r.name)||allItems.find(x=>x.includes(r.name)||r.name.includes(x));
+       if(match){selected=match;q('curFoodName').textContent=match;drawList()}
+     }
+     if(r.estimated_grams!=null&&Number.isFinite(+r.estimated_grams))q('dQty').value=Math.round(+r.estimated_grams);
+     if(r.serving_grams!=null&&Number.isFinite(+r.serving_grams))q('dServ').value=+r.serving_grams;
+     if(r.per_serving){
+       ['kcal','protein','carbs','fat','fibre'].forEach((k,i)=>{if(r.per_serving[k]!=null)q('dNut'+i).value=r.per_serving[k]});
+     }
+     if(r.dv_percent){
+       ['sodium','sugars','sat_trans'].forEach((k,i)=>{if(r.dv_percent[k]!=null)q('dDv'+i).value=r.dv_percent[k]});
+     }
+     if(typeof r.ingredients_text==='string'&&r.ingredients_text.trim())q('dIng').value=r.ingredients_text.trim().slice(0,12000);
+     showAlerts();
+     q('aiStatus').textContent='识别完成！'+(r.notes?' '+r.notes:' 请核对下方数值后点保存。');
+   }catch(err){
+     if(err.message==='NO_KEY'){openKeyModal()}
+     else q('dWarn').textContent='识别失败：'+err.message;
+     q('aiStatus').textContent='';
+   }finally{q('btnAiRun').disabled=false}
+ };
  q('dSave').onclick=()=>{
    if(!selected)return q('dWarn').textContent='请先选择一个食材。';
+   const qtyRaw=q('dQty').value.trim();
+   if(qtyRaw!==''){
+     const qv=+qtyRaw;
+     if(!Number.isFinite(qv)||qv<0)return q('dWarn').textContent='请检查剩余克数。';
+     book().qty=book().qty.filter(x=>x[0]!==selected);
+     book().qty.push([selected,qv]);
+     if(qv>0){editing.add(selected);if(!has(selected))st.have.push(selected)}
+   }
    const g=+q('dServ').value,rawV=dims.map((_,i)=>q('dNut'+i).value===''?null:+q('dNut'+i).value);
    let ar=current().filter(r=>r[0]!==selected);
    if(rawV.some(x=>x!==null)){
@@ -1071,7 +1170,7 @@ function scanDual(initialName='',origin='stock'){
    const updated=nextPack5(packs(),selected,{text:q('dIng').value.trim(),dv:getDv()});
    if(origin==='meal'){edPacks=updated;edLabels=ar;refreshLabel();preview3()}
    else{book().packs=updated;book().labels=ar;persist();if(page==='cook')result();if(page==='stock')drawfoods()}
-   dlg.close();toast('已保存「'+selected+'」的营养表与配料表');
+   dlg.close();toast('已保存「'+selected+'」的余量、营养表与配料表');
  };
  loadItem(selected);drawList();
 }
