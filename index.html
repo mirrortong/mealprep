@@ -223,7 +223,7 @@ function stock(recover=false){
  backup=JSON.stringify(st);
  if(recover)try{let stored=JSON.parse(localStorage.getItem(draftKey));if(stored?.schema===2)st=stored;initBook();init4()}catch{}
  page='stock';editing=new Set(st.have);nav();query='';only=false;editMode=false;filterCat=-1;
- app.innerHTML=`<div class="wrap">${hero('我的厨房　/　食材清单','家里有什么？',st.confirmed?'点食材勾选库存，点「编辑食材」改名称、分类或保存状态。':'勾选家里的食材，保存后可自动排两周菜单，生成采购清单。')}
+ app.innerHTML=`<div class="wrap">${tabs(4)}${hero('我的厨房　/　食材清单','家里有什么？',st.confirmed?'点食材勾选库存，点「编辑食材」改名称、分类或保存状态。':'勾选家里的食材，保存后可自动排两周菜单，生成采购清单。')}
  <div class="bar toolbar"><label class="search">${ic('search')}<input aria-label="搜索食材或调料" type="search" id="query" placeholder="搜索食材或调料"></label><div class="actions"><button class="outline" data-a="editmode" id="em"></button><button class="outline" data-a="add">${ic('plus')}添加食材</button></div></div>
  <div class="actions" style="margin-bottom:14px">${button('AI 拍照识别（余量+营养+配料）','dualAll','','soft')}<button data-a="shelf" class="link">保存库存，查看 128 款食谱</button></div><div id="edithint"></div><div id="filters" class="row"></div>
  <div class="bar topline"><button class="link" data-a="only" id="only"></button><button class="link" data-a="default">恢复预选</button></div>
@@ -1257,7 +1257,7 @@ function problems(m){
  return a
 }
 const button=(t,a,n='',c='outline')=>'<button type="button" class="'+c+'" data-z="'+a+'" data-i="'+esc(n)+'">'+t+'</button>';
-function tabs(active){return '<div class="tabs3">'+['单餐搭配','家庭食谱','两周排餐','采购清单'].map((t,i)=>button(t,'screen',[0,3,1,2][i],active===[0,3,1,2][i]?'on':'')).join('')+'</div>'}
+function tabs(active){return '<div class="tabs3">'+['单餐搭配','家庭食谱','两周排餐','采购清单','家里库存'].map((t,i)=>button(t,'screen',[0,3,1,2,4][i],active===[0,3,1,2,4][i]?'on':'')).join('')+'</div>'}
 const select3=(id,items,on)=>'<select id="'+id+'">'+items.map(([n,t])=>'<option value="'+esc(n)+'" '+(on==n?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select>';
 const seats=Array.from({length:12},(_,i)=>[i+1,(i+1)+' 份']);
 function setup(){
@@ -1664,7 +1664,7 @@ document.addEventListener('click',e=>{
  let items=unique([btn.dataset.i,z==='scanQty'?shopping()[0]?.n:null,...(z==='scanNow'?fromRecipe(plan()).map(r=>r[1]):[]),...(z==='scanQty'?shopping().map(x=>x.n):[]),...(page==='stock'?[...editing]:st.have),...orderGroups.flatMap(list)].filter(Boolean));
  return scan4(z==='scanQty'?'qty':'label',items,page)
  }
- if(z==='screen')return [()=>cook(true),()=>calendar(true),()=>shop(true),()=>shelf6(true)][i]();
+ if(z==='screen')return [()=>cook(true),()=>calendar(true),()=>shop(true),()=>shelf6(true),()=>stock()][i]();
  if(z==='offline')return downloadPlanner();
  if(z==='setup')return setup();if(z==='gen')return generate();
  if(z==='week'){week=i;return calendar(true)}
