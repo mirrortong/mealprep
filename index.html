@@ -978,24 +978,55 @@ function scan4(mode,items,origin){
 
 function getGeminiKey(){try{return localStorage.getItem('fandazi-gemini-key')||''}catch{return ''}}
 function setGeminiKey(k){try{if(k)localStorage.setItem('fandazi-gemini-key',k.trim());else localStorage.removeItem('fandazi-gemini-key')}catch{}}
-function getGeminiModel(){try{return (localStorage.getItem('fandazi-gemini-model')||'gemini-2.0-flash').trim()}catch{return 'gemini-2.0-flash'}}
-function setGeminiModel(m){try{if(m)localStorage.setItem('fandazi-gemini-model',m.trim());else localStorage.removeItem('fandazi-gemini-model')}catch{}}
+const MODEL_KEY='fandazi-gemini-model';
+function getGeminiModel(){try{return (localStorage.getItem(MODEL_KEY)||'').trim()}catch{return ''}}
+function setGeminiModel(m){try{const v=(m||'').trim();if(v)localStorage.setItem(MODEL_KEY,v);else localStorage.removeItem(MODEL_KEY)}catch{}}
+async function fetchAvailableModels(key){
+ const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?key='+encodeURIComponent(key));
+ if(!r.ok)throw new Error('Models API '+r.status);
+ const data=await r.json();
+ return (data.models||[])
+  .filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent'))
+  .map(m=>m.name.replace(/^models\//,''));
+}
 function openKeyModal(){
  const cur=getGeminiKey(),curModel=getGeminiModel();
- dialog('设置 Gemini API Key',`<p class="sm dim">密钥与模型仅保存在<b>当前设备的浏览器本地</b>（localStorage），不会写入代码或上传到 GitHub。更换设备或清理缓存后重新填入即可。</p>
+ dialog('设置 Gemini API Key 与模型',`<p class="sm dim">密钥与模型仅保存在<b>当前设备的浏览器本地</b>（localStorage），不会写入代码或上传到 GitHub。更换设备或清理缓存后重新填入即可。</p>
  <label for="gemKeyInp">Gemini API Key</label>
  <input id="gemKeyInp" type="password" autocomplete="off" value="${esc(cur)}" placeholder="AIzaSy..." style="width:100%">
- <label for="gemModelInp">模型名称（遇 404 可改）</label>
- <input id="gemModelInp" type="text" autocomplete="off" value="${esc(curModel)}" placeholder="例如 gemini-2.0-flash" style="width:100%">
+ <div class="bar" style="margin-top:10px">
+   <label for="gemModelInp" style="margin:0;flex:1">可用模型名称</label>
+   <button type="button" class="link" id="gemModelLoad">检测可用模型</button>
+ </div>
+ <input id="gemModelInp" type="text" autocomplete="off" value="${esc(curModel)}" placeholder="点右侧检测，或填你账号可用的模型 ID" style="width:100%">
+ <div id="gemModelList" class="chips" style="margin-top:8px"></div>
  <div class="row" style="margin-top:14px">
    <button type="button" class="outline" id="gemKeyClear">清除密钥</button>
    <button type="button" class="primary flex" id="gemKeySave">保存设置</button>
  </div>
  <p class="sm dim" style="margin-top:12px">还没有密钥？可前往 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> 免费创建。</p>`);
+ $('#gemModelLoad').onclick=async()=>{
+  const k=$('#gemKeyInp').value.trim()||getGeminiKey();
+  if(!k)return toast('请先输入 API Key');
+  $('#gemModelList').innerHTML='<small class="dim">正在查询…</small>';
+  try{
+   const names=await fetchAvailableModels(k);
+   $('#gemModelList').innerHTML=names.length
+    ? names.map(n=>`<button type="button" class="chip" data-pick-model="${esc(n)}">${esc(n)}</button>`).join('')
+    : '<small class="dim">未返回可用模型</small>';
+   $('#gemModelList').onclick=e=>{
+    const b=e.target.closest('[data-pick-model]');
+    if(!b)return;
+    $('#gemModelInp').value=b.dataset.pickModel;
+   };
+  }catch(err){
+   $('#gemModelList').innerHTML=`<small class="warnfield">${esc(err.message)}</small>`;
+  }
+ };
  $('#gemKeySave').onclick=()=>{
-   setGeminiKey($('#gemKeyInp').value);
-   setGeminiModel($('#gemModelInp').value||'gemini-2.0-flash');
-   modal.close();toast('API Key 与模型已保存')
+  setGeminiKey($('#gemKeyInp').value);
+  setGeminiModel($('#gemModelInp').value);
+  modal.close();toast('API Key 与模型已保存')
  };
  $('#gemKeyClear').onclick=()=>{setGeminiKey('');$('#gemKeyInp').value='';toast('已清除本机 API Key')};
 }
@@ -1014,7 +1045,9 @@ async function fileToBase64Resized(file,maxDim=1280){
 async function analyzeWithGemini(images,hintName,allItems){
  const key=getGeminiKey();
  if(!key)throw new Error('NO_KEY');
- const model=encodeURIComponent(getGeminiModel()||'gemini-2.0-flash');
+ const modelName=getGeminiModel();
+ if(!modelName)throw new Error('请先在「设置 Key」中检测并选择可用模型');
+ const model=encodeURIComponent(modelName);
  const prompt=`你是一个家庭厨房食材与营养标签识别助手。用户拍了 ${images.length} 张照片（可能包含：食物/包装正面、透明容器剩余量、营养成分表、配料表与过敏原声明）。
 请综合所有照片，严格返回纯 JSON（不要 markdown 代码块，不要多余解释），字段如下：
 {
