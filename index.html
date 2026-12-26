@@ -223,7 +223,7 @@ function stock(recover=false){
  backup=JSON.stringify(st);
  if(recover)try{let stored=JSON.parse(localStorage.getItem(draftKey));if(stored?.schema===2)st=stored;initBook();init4()}catch{}
  page='stock';editing=new Set(st.have);nav();query='';only=false;editMode=false;filterCat=-1;
- app.innerHTML=`<div class="wrap">${tabs(4)}${hero('我的厨房　/　食材清单','家里有什么？',st.confirmed?'点食材勾选库存，点「编辑食材」改名称、分类或保存状态。':'勾选家里的食材，保存后可自动排两周菜单，生成采购清单。')}
+ app.innerHTML=`<div class="wrap">${hero('我的厨房　/　食材清单','家里有什么？',st.confirmed?'点食材勾选库存，点「编辑食材」改名称、分类或保存状态。':'勾选家里的食材，保存后可自动排两周菜单，生成采购清单。')}
  <div class="bar toolbar"><label class="search">${ic('search')}<input aria-label="搜索食材或调料" type="search" id="query" placeholder="搜索食材或调料"></label><div class="actions"><button class="outline" data-a="editmode" id="em"></button><button class="outline" data-a="add">${ic('plus')}添加食材</button></div></div>
  <div class="actions" style="margin-bottom:14px">${button('AI 拍照识别（余量+营养+配料）','dualAll','','soft')}<button data-a="shelf" class="link">保存库存，查看 128 款食谱</button></div><div id="edithint"></div><div id="filters" class="row"></div>
  <div class="bar topline"><button class="link" data-a="only" id="only"></button><button class="link" data-a="default">恢复预选</button></div>
@@ -978,17 +978,25 @@ function scan4(mode,items,origin){
 
 function getGeminiKey(){try{return localStorage.getItem('fandazi-gemini-key')||''}catch{return ''}}
 function setGeminiKey(k){try{if(k)localStorage.setItem('fandazi-gemini-key',k.trim());else localStorage.removeItem('fandazi-gemini-key')}catch{}}
+function getGeminiModel(){try{return (localStorage.getItem('fandazi-gemini-model')||'gemini-2.0-flash').trim()}catch{return 'gemini-2.0-flash'}}
+function setGeminiModel(m){try{if(m)localStorage.setItem('fandazi-gemini-model',m.trim());else localStorage.removeItem('fandazi-gemini-model')}catch{}}
 function openKeyModal(){
- const cur=getGeminiKey();
- dialog('设置 Gemini API Key',`<p class="sm dim">密钥仅保存在<b>当前设备的浏览器本地</b>（localStorage），不会写入代码或上传到 GitHub。更换设备或清理缓存后重新填入即可。</p>
+ const cur=getGeminiKey(),curModel=getGeminiModel();
+ dialog('设置 Gemini API Key',`<p class="sm dim">密钥与模型仅保存在<b>当前设备的浏览器本地</b>（localStorage），不会写入代码或上传到 GitHub。更换设备或清理缓存后重新填入即可。</p>
  <label for="gemKeyInp">Gemini API Key</label>
  <input id="gemKeyInp" type="password" autocomplete="off" value="${esc(cur)}" placeholder="AIzaSy..." style="width:100%">
+ <label for="gemModelInp">模型名称（遇 404 可改）</label>
+ <input id="gemModelInp" type="text" autocomplete="off" value="${esc(curModel)}" placeholder="例如 gemini-2.0-flash" style="width:100%">
  <div class="row" style="margin-top:14px">
    <button type="button" class="outline" id="gemKeyClear">清除密钥</button>
-   <button type="button" class="primary flex" id="gemKeySave">保存密钥</button>
+   <button type="button" class="primary flex" id="gemKeySave">保存设置</button>
  </div>
  <p class="sm dim" style="margin-top:12px">还没有密钥？可前往 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> 免费创建。</p>`);
- $('#gemKeySave').onclick=()=>{setGeminiKey($('#gemKeyInp').value);modal.close();toast('API Key 已保存在本机浏览器')};
+ $('#gemKeySave').onclick=()=>{
+   setGeminiKey($('#gemKeyInp').value);
+   setGeminiModel($('#gemModelInp').value||'gemini-2.0-flash');
+   modal.close();toast('API Key 与模型已保存')
+ };
  $('#gemKeyClear').onclick=()=>{setGeminiKey('');$('#gemKeyInp').value='';toast('已清除本机 API Key')};
 }
 async function fileToBase64Resized(file,maxDim=1280){
@@ -1006,6 +1014,7 @@ async function fileToBase64Resized(file,maxDim=1280){
 async function analyzeWithGemini(images,hintName,allItems){
  const key=getGeminiKey();
  if(!key)throw new Error('NO_KEY');
+ const model=encodeURIComponent(getGeminiModel()||'gemini-2.0-flash');
  const prompt=`你是一个家庭厨房食材与营养标签识别助手。用户拍了 ${images.length} 张照片（可能包含：食物/包装正面、透明容器剩余量、营养成分表、配料表与过敏原声明）。
 请综合所有照片，严格返回纯 JSON（不要 markdown 代码块，不要多余解释），字段如下：
 {
@@ -1029,7 +1038,7 @@ async function analyzeWithGemini(images,hintName,allItems){
 }
 用户当前选中的提示食材是：${hintName||'未指定'}。`;
  const parts=[{text:prompt},...images.map(im=>({inline_data:{mime_type:im.mimeType,data:im.base64}}))];
- const resp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(key),{
+ const resp=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=`+encodeURIComponent(key),{
    method:'POST',
    headers:{'Content-Type':'application/json'},
    body:JSON.stringify({contents:[{parts}],generationConfig:{temperature:0.1,responseMimeType:'application/json'}})
@@ -1257,7 +1266,7 @@ function problems(m){
  return a
 }
 const button=(t,a,n='',c='outline')=>'<button type="button" class="'+c+'" data-z="'+a+'" data-i="'+esc(n)+'">'+t+'</button>';
-function tabs(active){return '<div class="tabs3">'+['单餐搭配','家庭食谱','两周排餐','采购清单','家里库存'].map((t,i)=>button(t,'screen',[0,3,1,2,4][i],active===[0,3,1,2,4][i]?'on':'')).join('')+'</div>'}
+function tabs(active){return '<div class="tabs3">'+['单餐搭配','家庭食谱','两周排餐','采购清单'].map((t,i)=>button(t,'screen',[0,3,1,2][i],active===[0,3,1,2][i]?'on':'')).join('')+'</div>'}
 const select3=(id,items,on)=>'<select id="'+id+'">'+items.map(([n,t])=>'<option value="'+esc(n)+'" '+(on==n?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select>';
 const seats=Array.from({length:12},(_,i)=>[i+1,(i+1)+' 份']);
 function setup(){
@@ -1664,7 +1673,7 @@ document.addEventListener('click',e=>{
  let items=unique([btn.dataset.i,z==='scanQty'?shopping()[0]?.n:null,...(z==='scanNow'?fromRecipe(plan()).map(r=>r[1]):[]),...(z==='scanQty'?shopping().map(x=>x.n):[]),...(page==='stock'?[...editing]:st.have),...orderGroups.flatMap(list)].filter(Boolean));
  return scan4(z==='scanQty'?'qty':'label',items,page)
  }
- if(z==='screen')return [()=>cook(true),()=>calendar(true),()=>shop(true),()=>shelf6(true),()=>stock()][i]();
+ if(z==='screen')return [()=>cook(true),()=>calendar(true),()=>shop(true),()=>shelf6(true)][i]();
  if(z==='offline')return downloadPlanner();
  if(z==='setup')return setup();if(z==='gen')return generate();
  if(z==='week'){week=i;return calendar(true)}
