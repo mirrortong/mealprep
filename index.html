@@ -19,20 +19,23 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .btn.warn{background:var(--warn-bg);color:var(--warn);border-color:#ebd096}
 .btn.danger{background:var(--danger-bg);color:var(--danger);border-color:#f3b4b4}
 .btn.sm{padding:5px 10px;min-height:32px;font-size:.83rem;border-radius:9px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
 .kpi{background:#f5f9f6;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.kpi b{display:block;font-size:1.25rem;color:var(--deep)}
+.kpi b{display:block;font-size:1.2rem;color:var(--deep)}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
 .cat-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}
-.item-row{display:grid;grid-template-columns:minmax(200px,1.5fr) repeat(3,minmax(95px,.8fr)) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.item-row{display:grid;grid-template-columns:minmax(220px,1.6fr) repeat(3,minmax(95px,.8fr)) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
 .item-row.hit{background:#eef8f1;border-radius:10px;padding:10px}
 .item-row.skip{opacity:.65}
-.dim{color:var(--dim)}.sm{font-size:.86rem}.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.78rem;background:var(--tint);color:var(--deep)}
+.dim{color:var(--dim)}.sm{font-size:.85rem}.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.77rem;background:var(--tint);color:var(--deep);margin-right:4px}
 .pill.warn{background:var(--warn-bg);color:var(--warn)}
-.recipe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.pill.danger{background:var(--danger-bg);color:var(--danger)}
+.tip-box{background:#f8fbf9;border-left:3px solid var(--leaf);padding:6px 10px;border-radius:6px;font-size:.82rem;color:#274c3f}
+.tip-box.warn{background:#fffaf0;border-left-color:#d97706;color:#7c4700}
+.recipe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px}
 .recipe-card{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fcfdfb;display:flex;flex-direction:column;gap:8px}
 .recipe-card.best{border-color:var(--leaf);background:#f3faf5}
-dialog{width:min(94%,640px);border:0;border-radius:20px;padding:20px;box-shadow:0 16px 50px #0d2b2233;max-height:88dvh;overflow:auto}
+dialog{width:min(94%,660px);border:0;border-radius:20px;padding:20px;box-shadow:0 16px 50px #0d2b2233;max-height:88dvh;overflow:auto}
 dialog::backdrop{background:#09221a66}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#143d34;color:#fff;padding:10px 16px;border-radius:999px;z-index:50;font-size:.9rem}
 @media(max-width:780px){.item-row{grid-template-columns:1fr 1fr}.item-row>:last-child{grid-column:1/-1}}
@@ -64,51 +67,53 @@ dialog::backdrop{background:#09221a66}
 <script>
 'use strict';
 const STORAGE_KEY='fandazi-v4-state',AI_KEY_STORAGE='fandazi-gemini-key',AI_MODEL_STORAGE='fandazi-gemini-model';
+const DEFAULT_AI_MODEL='gemini-2.5-flash';
 const FORBIDDEN_MODEL_RE=/(image|tts|lyria|transcribe|live|embedding|imagen|veo|computer-use|robotics)/i;
 const CATS=['主食','动物蛋白','植物蛋白','蔬菜和菌菇','半成品预制菜','汤底','调味料','干货','健康脂肪','水果','蛋白质配餐与加餐','调味熟菜','果干与莲子','豆制品与毛豆','冷冻主食与半成品','待确认蛋白质'];
+const LOCS=['未分类','冰箱冷藏','冰箱冷冻','灶台调味区','橱柜上层','橱柜中层','橱柜下层','常温储物'];
 const SUBTYPE_LABEL={meat_cooked:'熟食成品',meat_raw:'生肉/轻腌备料',meat_ball:'丸类半成品',carb_prep:'主食半成品',sauce_prep:'冷冻酱汁'};
 const UNIT_NAME={can:'罐',pack:'包/份',g:'克',piece:'个/块'};
 const UNIT_ALIAS={罐:'can',can:'can',包:'pack',份:'pack','包/份':'pack',pack:'pack',克:'g',g:'g',个:'piece',块:'piece','个/块':'piece',piece:'piece'};
 
 const CATALOG_SEED=[
-  ['杂粮饭','主食','pack',180,125,3,26,1,2],['全麦卷饼','主食','piece',70,300,9,50,8,7],['全麦意面','主食','pack',200,350,14,72,2.5,9],
-  ['荞麦面','主食','pack',180,343,13,72,3.4,10],['钢切燕麦','干货','g',500,380,13,68,7,10],['藜麦','主食','pack',180,368,14,64,6,7],
-  ['小米','干货','g',500,378,11,73,4,8.5],['黑米','干货','g',500,355,9,76,3,5],['糙米','主食','pack',180,365,7.5,76,3,3.6],
-  ['紫米','主食','pack',180,356,8,75,2.5,3],['粉干','主食','pack',150,350,8,78,1,2],['新鲜鸡胸肉','动物蛋白','pack',500,165,31,0,3.6,0],
-  ['鸡腿肉','动物蛋白','pack',500,145,19,0,7,0],['牛腱','动物蛋白','pack',500,195,28,0,8,0],['牛腩','动物蛋白','pack',500,180,21,0,10,0],
-  ['瘦牛肉末','动物蛋白','pack',400,175,21,0,10,0],['三文鱼排','动物蛋白','pack',300,208,20,0,13,0],['三文鱼罐头','动物蛋白','can',150,184,22,0,10.5,0],
-  ['淡色金枪鱼罐头','动物蛋白','can',150,116,26,0,1,0],['鸡蛋','蛋白质配餐与加餐','piece',55,145,13,1,10,0],['原味无糖希腊酸奶','蛋白质配餐与加餐','pack',500,65,5,6,2.5,0],
-  ['牛奶','蛋白质配餐与加餐','pack',250,50,3.4,5,2,0],['杂豆罐头','植物蛋白','can',398,110,7,19,1,6],['鹰嘴豆罐头','植物蛋白','can',398,139,7,22,2.8,6.4],
-  ['鲜豆腐','豆制品与毛豆','pack',350,100,11,2,6,1],['腐竹','豆制品与毛豆','pack',200,460,45,20,22,3],['冷冻毛豆','豆制品与毛豆','pack',400,121,12,9,5,5],
-  ['西兰花','蔬菜和菌菇','g',300,34,2.8,7,.4,2.6],['菠菜','蔬菜和菌菇','g',250,23,2.9,3.6,.4,2.2],['黄瓜','蔬菜和菌菇','g',250,15,.7,3.6,.1,.5],
-  ['彩椒','蔬菜和菌菇','g',250,30,1,6,.3,2],['白菜','蔬菜和菌菇','g',400,23,1.3,5,.2,2],['番茄丁罐头','蔬菜和菌菇','can',398,20,1,4,.2,1.2],
-  ['棕榈心罐头','蔬菜和菌菇','can',225,28,2.5,4.6,.6,2.4],['鲜蘑菇','蔬菜和菌菇','g',250,22,3,3,.3,1],['白萝卜','蔬菜和菌菇','g',400,18,.6,4,.1,1.6],
-  ['红扁豆','干货','g',500,350,25,60,1.5,11],['干香菇','干货','g',150,296,9.6,75,1,11.5],['枸杞','果干与莲子','g',200,349,14,77,.4,13],
-  ['莲子','果干与莲子','g',250,327,18.3,64.3,2.3,10.3],['橄榄油','健康脂肪','g',500,884,0,0,100,0],['牛油果','健康脂肪','piece',150,160,2,8.5,14.7,6.7],
-  ['无盐鸡汤底','汤底','pack',500,15,2,1,.4,0],['生抽与柠檬汁','调味料','g',250,53,8,5,.6,.8],['姜','调味料','g',150,80,2,18,.8,2],
-  ['蓝莓','水果','g',250,57,.7,14,.3,2.4],['香草腌制鸡胸半成品','半成品预制菜','pack',200,158,29,1,3.5,0]
+  ['杂粮饭','主食','pack',180,125,3,26,1,2,5,0.5,'冰箱冷冻'],['全麦卷饼','主食','piece',70,300,9,50,8,7,420,3,'橱柜中层'],['全麦意面','主食','pack',200,350,14,72,2.5,9,10,3,'橱柜上层'],
+  ['荞麦面','主食','pack',180,343,13,72,3.4,10,280,1.5,'橱柜上层'],['钢切燕麦','干货','g',500,380,13,68,7,10,5,1,'橱柜上层'],['藜麦','主食','pack',180,368,14,64,6,7,5,0,'橱柜上层'],
+  ['小米','干货','g',500,378,11,73,4,8.5,5,0,'橱柜上层'],['黑米','干货','g',500,355,9,76,3,5,5,0.5,'橱柜上层'],['糙米','主食','pack',180,365,7.5,76,3,3.6,5,0.5,'橱柜下层'],
+  ['紫米','主食','pack',180,356,8,75,2.5,3,5,0.5,'橱柜上层'],['粉干','主食','pack',150,350,8,78,1,2,20,0,'橱柜上层'],['新鲜鸡胸肉','动物蛋白','pack',500,165,31,0,3.6,0,74,0,'冰箱冷藏'],
+  ['鸡腿肉','动物蛋白','pack',500,145,19,0,7,0,85,0,'冰箱冷藏'],['牛腱','动物蛋白','pack',500,195,28,0,8,0,65,0,'冰箱冷冻'],['牛腩','动物蛋白','pack',500,180,21,0,10,0,68,0,'冰箱冷冻'],
+  ['瘦牛肉末','动物蛋白','pack',400,175,21,0,10,0,70,0,'冰箱冷冻'],['三文鱼排','动物蛋白','pack',300,208,20,0,13,0,59,0,'冰箱冷冻'],['三文鱼罐头','动物蛋白','can',150,184,22,0,10.5,0,320,0,'橱柜中层'],
+  ['淡色金枪鱼罐头','动物蛋白','can',150,116,26,0,1,0,280,0,'橱柜中层'],['鸡蛋','蛋白质配餐与加餐','piece',55,145,13,1,10,0,140,0.5,'冰箱冷藏'],['原味无糖希腊酸奶','蛋白质配餐与加餐','pack',500,65,5,6,2.5,0,40,3.5,'冰箱冷藏'],
+  ['牛奶','蛋白质配餐与加餐','pack',250,50,3.4,5,2,0,44,4.8,'冰箱冷藏'],['杂豆罐头','植物蛋白','can',398,110,7,19,1,6,240,1,'橱柜中层'],['鹰嘴豆罐头','植物蛋白','can',398,139,7,22,2.8,6.4,260,2,'橱柜中层'],
+  ['鲜豆腐','豆制品与毛豆','pack',350,100,11,2,6,1,10,0.5,'冰箱冷藏'],['腐竹','豆制品与毛豆','pack',200,460,45,20,22,3,25,2,'橱柜上层'],['冷冻毛豆','豆制品与毛豆','pack',400,121,12,9,5,5,15,2,'冰箱冷冻'],
+  ['西兰花','蔬菜和菌菇','g',300,34,2.8,7,.4,2.6,33,1.7,'冰箱冷藏'],['菠菜','蔬菜和菌菇','g',250,23,2.9,3.6,.4,2.2,79,0.4,'冰箱冷藏'],['黄瓜','蔬菜和菌菇','g',250,15,.7,3.6,.1,.5,2,1.7,'冰箱冷藏'],
+  ['彩椒','蔬菜和菌菇','g',250,30,1,6,.3,2,4,4.2,'冰箱冷藏'],['白菜','蔬菜和菌菇','g',400,23,1.3,5,.2,2,65,1.2,'冰箱冷藏'],['番茄丁罐头','蔬菜和菌菇','can',398,20,1,4,.2,1.2,130,2.5,'橱柜中层'],
+  ['棕榈心罐头','蔬菜和菌菇','can',225,28,2.5,4.6,.6,2.4,350,1,'橱柜中层'],['鲜蘑菇','蔬菜和菌菇','g',250,22,3,3,.3,1,5,2,'冰箱冷藏'],['白萝卜','蔬菜和菌菇','g',400,18,.6,4,.1,1.6,39,1.9,'冰箱冷藏'],
+  ['红扁豆','干货','g',500,350,25,60,1.5,11,6,2,'橱柜上层'],['干香菇','干货','g',150,296,9.6,75,1,11.5,13,2,'橱柜上层'],['枸杞','果干与莲子','g',200,349,14,77,.4,13,298,45,'橱柜上层'],
+  ['莲子','果干与莲子','g',250,327,18.3,64.3,2.3,10.3,5,2,'橱柜上层'],['橄榄油','健康脂肪','g',500,884,0,0,100,0,0,0,'灶台调味区'],['牛油果','健康脂肪','piece',150,160,2,8.5,14.7,6.7,7,0.7,'常温储物'],
+  ['无盐鸡汤底','汤底','pack',500,15,2,1,.4,0,40,0.5,'橱柜下层'],['生抽与柠檬汁','调味料','g',250,53,8,5,.6,.8,4500,2,'灶台调味区'],['姜','调味料','g',150,80,2,18,.8,2,13,1.7,'冰箱冷藏'],
+  ['蓝莓','水果','g',250,57,.7,14,.3,2.4,1,10,'冰箱冷藏'],['香草腌制鸡胸半成品','半成品预制菜','pack',200,158,29,1,3.5,0,340,0.5,'冰箱冷冻']
 ];
 
 const PREP_TEMPLATES=[
-  {name:'卤牛肉',cat:'半成品预制菜',subType:'meat_cooked',unit:'pack',unitG:200,qty:2,kcal100:195,p100:28,c100:2,f100:8,fib100:0,note:'整锅卤好分盒冻，切片复热'},
-  {name:'卤鸡腿',cat:'半成品预制菜',subType:'meat_cooked',unit:'piece',unitG:180,qty:3,kcal100:185,p100:23,c100:2,f100:9,fib100:0,note:'卤熟冷冻，加热即食'},
-  {name:'鸡丝',cat:'半成品预制菜',subType:'meat_cooked',unit:'pack',unitG:150,qty:3,kcal100:165,p100:31,c100:0,f100:3.6,fib100:0,note:'适合冷餐、卷饼、拌饭'},
-  {name:'熟鸡胸肉',cat:'半成品预制菜',subType:'meat_cooked',unit:'pack',unitG:180,qty:2,kcal100:160,p100:30,c100:0,f100:3.2,fib100:0,note:'低脂高蛋白，适合快手补蛋白'},
-  {name:'番茄肉酱',cat:'半成品预制菜',subType:'meat_cooked',unit:'pack',unitG:220,qty:2,kcal100:135,p100:10,c100:10,f100:6,fib100:2,note:'拌全麦意面或做底酱'},
-  {name:'台湾卤肉',cat:'半成品预制菜',subType:'meat_cooked',unit:'pack',unitG:180,qty:2,kcal100:260,p100:18,c100:6,f100:18,fib100:0,note:'少糖卤制分盒冻，配杂粮饭'},
-  {name:'红烧牛肉',cat:'半成品预制菜',subType:'meat_cooked',unit:'pack',unitG:220,qty:2,kcal100:200,p100:22,c100:5,f100:11,fib100:1,note:'炖煮入味，可做汤面或盖饭'},
-  {name:'鱼肉丸',cat:'半成品预制菜',subType:'meat_ball',unit:'pack',unitG:200,qty:2,kcal100:120,p100:13,c100:10,f100:3,fib100:0,note:'汤面/麻辣烫直接下锅'},
-  {name:'鸡肉丸',cat:'半成品预制菜',subType:'meat_ball',unit:'pack',unitG:200,qty:2,kcal100:145,p100:17,c100:8,f100:5,fib100:0,note:'高蛋白丸类，适合炖煮'},
-  {name:'猪肉丸',cat:'半成品预制菜',subType:'meat_ball',unit:'pack',unitG:200,qty:2,kcal100:190,p100:15,c100:7,f100:11,fib100:0,note:'汤锅/蔬菜煲直接煮熟'},
-  {name:'照烧鸡胸轻腌料',cat:'半成品预制菜',subType:'meat_raw',unit:'pack',unitG:200,qty:2,kcal100:155,p100:28,c100:2,f100:3.5,fib100:0,note:'生肉轻腌分装，现煎/空炸更嫩'},
-  {name:'咖喱鸡块轻腌料',cat:'半成品预制菜',subType:'meat_raw',unit:'pack',unitG:200,qty:2,kcal100:170,p100:24,c100:2,f100:7,fib100:0,note:'鸡腿切块轻腌，现煮咖喱'},
-  {name:'羊肉焖饭备料块',cat:'半成品预制菜',subType:'meat_raw',unit:'pack',unitG:200,qty:2,kcal100:205,p100:20,c100:0,f100:14,fib100:0,note:'去膻切块冷冻，与杂粮饭分开存'},
-  {name:'冷冻杂粮饭',cat:'冷冻主食与半成品',subType:'carb_prep',unit:'pack',unitG:180,qty:4,kcal100:125,p100:3,c100:26,f100:1,fib100:2,note:'熟饭平铺快冷冷冻'},
-  {name:'半熟意大利面',cat:'冷冻主食与半成品',subType:'carb_prep',unit:'pack',unitG:180,qty:3,kcal100:155,p100:5.5,c100:31,f100:1,fib100:3,note:'比包装少煮1-2分钟过凉冻'},
-  {name:'冷冻熟燕麦粥',cat:'冷冻主食与半成品',subType:'carb_prep',unit:'pack',unitG:200,qty:2,kcal100:95,p100:3.5,c100:17,f100:1.5,fib100:2,note:'原味基底，复热后加奶/果'},
-  {name:'冷冻照烧汁',cat:'调味料',subType:'sauce_prep',unit:'pack',unitG:60,qty:3,kcal100:145,p100:2,c100:32,f100:0.5,fib100:0,note:'减糖版料包，复热加水调稀'},
-  {name:'冷冻糖醋汁',cat:'调味料',subType:'sauce_prep',unit:'pack',unitG:60,qty:2,kcal100:135,p100:1,c100:31,f100:0.2,fib100:0,note:'酸甜料包，收汁时加入'},
-  {name:'冷冻姜葱汁',cat:'调味料',subType:'sauce_prep',unit:'pack',unitG:50,qty:3,kcal100:280,p100:2,c100:6,f100:28,fib100:0.5,note:'建议出锅后拌入，防久煮发苦'}
+  {name:'卤牛肉',cat:'半成品预制菜',subType:'meat_cooked',unit:'pack',unitG:200,qty:2,kcal100:195,p100:28,c100:2,f100:8,fib100:0,na100:480,sugar100:1,loc:'冰箱冷冻',note:'整锅卤好分盒冻，切片复热'},
+  {name:'卤鸡腿',cat:'半成品预制菜',subType:'meat_cooked',unit:'piece',unitG:180,qty:3,kcal100:185,p100:23,c100:2,f100:9,fib100:0,na100:460,sugar100:1,loc:'冰箱冷冻',note:'卤熟冷冻，加热即食'},
+  {name:'鸡丝',cat:'半成品预制菜',subType:'meat_cooked',unit:'pack',unitG:150,qty:3,kcal100:165,p100:31,c100:0,f100:3.6,fib100:0,na100:120,sugar100:0,loc:'冰箱冷冻',note:'适合冷餐、卷饼、拌饭'},
+  {name:'熟鸡胸肉',cat:'半成品预制菜',subType:'meat_cooked',unit:'pack',unitG:180,qty:2,kcal100:160,p100:30,c100:0,f100:3.2,fib100:0,na100:110,sugar100:0,loc:'冰箱冷冻',note:'低脂高蛋白，适合快手补蛋白'},
+  {name:'番茄肉酱',cat:'半成品预制菜',subType:'meat_cooked',unit:'pack',unitG:220,qty:2,kcal100:135,p100:10,c100:10,f100:6,fib100:2,na100:350,sugar100:4,loc:'冰箱冷冻',note:'拌全麦意面或做底酱'},
+  {name:'台湾卤肉',cat:'半成品预制菜',subType:'meat_cooked',unit:'pack',unitG:180,qty:2,kcal100:260,p100:18,c100:6,f100:18,fib100:0,na100:520,sugar100:3.5,loc:'冰箱冷冻',note:'少糖卤制分盒冻，配杂粮饭'},
+  {name:'红烧牛肉',cat:'半成品预制菜',subType:'meat_cooked',unit:'pack',unitG:220,qty:2,kcal100:200,p100:22,c100:5,f100:11,fib100:1,na100:490,sugar100:2.5,loc:'冰箱冷冻',note:'炖煮入味，可做汤面或盖饭'},
+  {name:'鱼肉丸',cat:'半成品预制菜',subType:'meat_ball',unit:'pack',unitG:200,qty:2,kcal100:120,p100:13,c100:10,f100:3,fib100:0,na100:420,sugar100:1.5,loc:'冰箱冷冻',note:'汤面/麻辣烫直接下锅'},
+  {name:'鸡肉丸',cat:'半成品预制菜',subType:'meat_ball',unit:'pack',unitG:200,qty:2,kcal100:145,p100:17,c100:8,f100:5,fib100:0,na100:390,sugar100:1,loc:'冰箱冷冻',note:'高蛋白丸类，适合炖煮'},
+  {name:'猪肉丸',cat:'半成品预制菜',subType:'meat_ball',unit:'pack',unitG:200,qty:2,kcal100:190,p100:15,c100:7,f100:11,fib100:0,na100:450,sugar100:1.5,loc:'冰箱冷冻',note:'汤锅/蔬菜煲直接煮熟'},
+  {name:'照烧鸡胸轻腌料',cat:'半成品预制菜',subType:'meat_raw',unit:'pack',unitG:200,qty:2,kcal100:155,p100:28,c100:2,f100:3.5,fib100:0,na100:380,sugar100:2,loc:'冰箱冷冻',note:'生肉轻腌分装，现煎/空炸更嫩'},
+  {name:'咖喱鸡块轻腌料',cat:'半成品预制菜',subType:'meat_raw',unit:'pack',unitG:200,qty:2,kcal100:170,p100:24,c100:2,f100:7,fib100:0,na100:320,sugar100:1,loc:'冰箱冷冻',note:'鸡腿切块轻腌，现煮咖喱'},
+  {name:'羊肉焖饭备料块',cat:'半成品预制菜',subType:'meat_raw',unit:'pack',unitG:200,qty:2,kcal100:205,p100:20,c100:0,f100:14,fib100:0,na100:260,sugar100:0,loc:'冰箱冷冻',note:'去膻切块冷冻，与杂粮饭分开存'},
+  {name:'冷冻杂粮饭',cat:'冷冻主食与半成品',subType:'carb_prep',unit:'pack',unitG:180,qty:4,kcal100:125,p100:3,c100:26,f100:1,fib100:2,na100:5,sugar100:0.5,loc:'冰箱冷冻',note:'熟饭平铺快冷冷冻'},
+  {name:'半熟意大利面',cat:'冷冻主食与半成品',subType:'carb_prep',unit:'pack',unitG:180,qty:3,kcal100:155,p100:5.5,c100:31,f100:1,fib100:3,na100:10,sugar100:1,loc:'冰箱冷冻',note:'比包装少煮1-2分钟过凉冻'},
+  {name:'冷冻熟燕麦粥',cat:'冷冻主食与半成品',subType:'carb_prep',unit:'pack',unitG:200,qty:2,kcal100:95,p100:3.5,c100:17,f100:1.5,fib100:2,na100:10,sugar100:0.5,loc:'冰箱冷冻',note:'原味基底，复热后加奶/果'},
+  {name:'冷冻照烧汁',cat:'调味料',subType:'sauce_prep',unit:'pack',unitG:60,qty:3,kcal100:145,p100:2,c100:32,f100:0.5,fib100:0,na100:1800,sugar100:22,loc:'冰箱冷冻',note:'减糖版料包，复热加水调稀'},
+  {name:'冷冻糖醋汁',cat:'调味料',subType:'sauce_prep',unit:'pack',unitG:60,qty:2,kcal100:135,p100:1,c100:31,f100:0.2,fib100:0,na100:900,sugar100:24,loc:'冰箱冷冻',note:'酸甜料包，收汁时加入'},
+  {name:'冷冻姜葱汁',cat:'调味料',subType:'sauce_prep',unit:'pack',unitG:50,qty:3,kcal100:280,p100:2,c100:6,f100:28,fib100:0.5,na100:1100,sugar100:1,loc:'冰箱冷冻',note:'建议出锅后拌入，防久煮发苦'}
 ];
 
 const RECIPE_CATS=['意面与凉面','全麦卷饼','杂粮饭','营养碗','燕麦与粥','汤面与麻辣烫','炖菜与主菜','饼与特色餐'];
@@ -142,24 +147,27 @@ const CLASSIC_RECIPES=[
   {id:'r_m3',cat:'饼与特色餐',title:'温州炒粉干配肉丝蛋丝（控糖版）',tag:'特色主食 · 减粉加菜',modes:['hot','warm'],slots:['lunch','dinner'],kcal:510,p:36,c:56,f:15,steps:'粉干减量泡软沥干，大火快炒肉丝、蛋丝与包菜丝。',items:[{cat:'主食',kw:'粉干',g:100,u:'pack'},{cat:'动物蛋白',kw:'肉',g:140,u:'pack'},{cat:'蔬菜和菌菇',kw:'包菜',g:140,u:'g'}]}
 ];
 
-function todayStr(){return new Date().toISOString().slice(0,10)}
+function todayStr(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function addDaysStr(dateStr,delta){const d=new Date(dateStr+'T12:00:00');d.setDate(d.getDate()+delta);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function daysToExpiry(expiry){if(!expiry||!/^\d{4}-\d{2}-\d{2}$/.test(expiry))return null;const t=new Date(todayStr()+'T00:00:00'),e=new Date(expiry+'T00:00:00');return Math.round((e-t)/86400000)}
+
 function buildPlanFromStart(startDate,oldPlan=[]){
   const cookedByDay=new Map();
   for(const m of oldPlan)if(m.status==='cooked')cookedByDay.set(m.date,m);
   const base=new Date((startDate||todayStr())+'T12:00:00');
   if(Number.isNaN(base.getTime()))return buildPlanFromStart(todayStr(),oldPlan);
   return Array.from({length:14},(_,i)=>{
-    const d=new Date(base);d.setDate(base.getDate()+i);const ds=d.toISOString().slice(0,10);
+    const ds=addDaysStr(startDate||todayStr(),i);
     if(cookedByDay.has(ds))return cookedByDay.get(ds);
     return {date:ds,slot:i%3===0?'breakfast':i%3===1?'lunch':'dinner',recipeId:CLASSIC_RECIPES[i%CLASSIC_RECIPES.length].id,members:['jing','leo'],mode:i%3===1?'cold':'hot',status:'planned',shortages:[]};
   });
 }
 
 function buildInitialInventory(){
-  return CATALOG_SEED.map(([name,cat,unit,unitG,kcal100,p100,c100,f100,fib100],idx)=>{
+  return CATALOG_SEED.map(([name,cat,unit,unitG,kcal100,p100,c100,f100,fib100,na100,sugar100,loc],idx)=>{
     const starter=idx<6||name==='棕榈心罐头'||name==='香草腌制鸡胸半成品';
     const qty=name==='杂粮饭'?4:name==='三文鱼罐头'?3:name==='香草腌制鸡胸半成品'?3:starter?2:null;
-    return {id:'i_'+idx,name,cat,subType:name==='香草腌制鸡胸半成品'?'meat_cooked':undefined,unit,unitG,qty,usedG:0,kcal100,p100,c100,f100,fib100,nutSource:'default',ingredients:''};
+    return {id:'i_'+idx,name,cat,loc:loc||'未分类',expiry:'',subType:name==='香草腌制鸡胸半成品'?'meat_cooked':undefined,unit,unitG,qty,usedG:0,kcal100,p100,c100,f100,fib100,na100:na100||0,sugar100:sugar100||0,nutSource:'default',ingredients:''};
   });
 }
 
@@ -167,8 +175,8 @@ function defaultState(){
   const start=todayStr();
   return {
     tab:'stock',planStart:start,planJumpDate:'',
-    stockFilter:'all',stockSearch:'',stockCat:'全部',
-    recipeCat:'全部',recipeSearch:'',recipeOnlyReady:false,
+    stockFilter:'all',stockSearch:'',stockCat:'全部',stockLoc:'全部',
+    recipeCat:'全部',recipeSearch:'',recipeOnlyReady:false,recipeSmartSort:true,recipeOnlyHealthy:false,
     singleMember:'jing',singleSlot:'lunch',singleMode:'cold',singleRecipeId:CLASSIC_RECIPES[0].id,
     recipes:structuredClone(CLASSIC_RECIPES),
     batches:[],prepLogs:[],moves:[],
@@ -181,9 +189,12 @@ function normUnit(u){return UNIT_ALIAS[u]||'g'}
 function safeImportState(rawText){
   const parsed=JSON.parse(rawText),base=defaultState();
   const inv=Array.isArray(parsed?.inventory)&&parsed.inventory.length?parsed.inventory.map(it=>({
-    ...it,cat:CATS.includes(it.cat)?it.cat:'待确认蛋白质',unit:normUnit(it.unit),
-    unitG:Math.max(1,Number(it.unitG)||100),qty:(it.qty===''||it.qty==null)?null:Math.max(0,Number(it.qty)),
-    fib100:it.fib100??0,nutSource:it.nutSource==='scanned'?'scanned':'default'
+    ...it,cat:CATS.includes(it.cat)?it.cat:'待确认蛋白质',
+    loc:it.loc||'未分类',expiry:it.expiry||'',
+    unit:normUnit(it.unit),unitG:Math.max(1,Number(it.unitG)||100),
+    qty:(it.qty===''||it.qty==null)?null:Math.max(0,Number(it.qty)),
+    fib100:it.fib100??0,na100:Number(it.na100)||0,sugar100:Number(it.sugar100)||0,
+    nutSource:it.nutSource==='scanned'?'scanned':'default'
   })):base.inventory;
   const planStart=parsed?.planStart||base.planStart;
   const plan=(Array.isArray(parsed?.plan)&&parsed.plan.length?parsed.plan:buildPlanFromStart(planStart)).map(d=>({
@@ -213,12 +224,11 @@ function addGramsToItem(it,deltaG){
   if((Number(it.usedG)||0)>nextTotal)it.usedG=nextTotal;
 }
 
-// Gemini API
 function getAiCfg(){
-  let apiKey='',model='gemini-3.5-flash';
-  try{apiKey=(localStorage.getItem(AI_KEY_STORAGE)||'').trim();model=(localStorage.getItem(AI_MODEL_STORAGE)||'gemini-3.5-flash').trim()}catch{}
-  if(FORBIDDEN_MODEL_RE.test(model))model='gemini-3.5-flash';
-  return {apiKey,model:model||'gemini-3.5-flash'};
+  let apiKey='',model=DEFAULT_AI_MODEL;
+  try{apiKey=(localStorage.getItem(AI_KEY_STORAGE)||'').trim();model=(localStorage.getItem(AI_MODEL_STORAGE)||DEFAULT_AI_MODEL).trim()}catch{}
+  if(FORBIDDEN_MODEL_RE.test(model))model=DEFAULT_AI_MODEL;
+  return {apiKey,model:model||DEFAULT_AI_MODEL};
 }
 function compressImage(canvas,maxSide=1024,q=.78){
   const s=Math.min(1,maxSide/Math.max(canvas.width||1,canvas.height||1));
@@ -240,13 +250,21 @@ function openAiDialog(){
   dlg.innerHTML=`<div class="bar"><h3>Gemini API 设置</h3><button class="btn sm" id="dlgClose">关闭</button></div><label>API Key<br><input id="aiKey" type="password" style="width:100%" value="${esc(cfg.apiKey)}" placeholder="AIza..."></label><label style="display:block;margin-top:10px">视觉模型<br><input id="aiModel" style="width:100%" value="${esc(cfg.model)}"></label><div class="bar" style="margin-top:12px"><button class="btn soft" id="aiListBtn">拉取可用模型</button><button class="btn" id="aiProbeBtn">测试连接</button><button class="btn primary" id="aiSaveBtn">保存</button></div><p class="sm dim" id="aiMsg"></p>`;
   dlg.showModal();$('#dlgClose').onclick=closeDlg;
   $('#aiListBtn').onclick=async()=>{const k=$('#aiKey').value.trim();if(!k)return $('#aiMsg').textContent='请先填 Key';$('#aiMsg').textContent='拉取中…';try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?key='+encodeURIComponent(k));const d=await r.json();if(!r.ok)throw Error(d?.error?.message||r.status);const list=(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace(/^models\//,'')).filter(n=>!FORBIDDEN_MODEL_RE.test(n));if(list.length)$('#aiModel').value=list[0];$('#aiMsg').textContent='可用视觉模型：'+list.slice(0,5).join('、')}catch(e){$('#aiMsg').textContent='失败：'+e.message}};
-  $('#aiProbeBtn').onclick=async()=>{const k=$('#aiKey').value.trim(),m=$('#aiModel').value.trim()||'gemini-3.5-flash';$('#aiMsg').textContent='测试中…';try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(k)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:[{text:'ping'}]}],generationConfig:{maxOutputTokens:8}})});const d=await r.json();if(!r.ok)throw Error(d?.error?.message||r.status);$('#aiMsg').textContent='连接正常：'+m}catch(e){$('#aiMsg').textContent='失败：'+e.message}};
-  $('#aiSaveBtn').onclick=()=>{let m=$('#aiModel').value.trim()||'gemini-3.5-flash';if(FORBIDDEN_MODEL_RE.test(m))m='gemini-3.5-flash';try{localStorage.setItem(AI_KEY_STORAGE,$('#aiKey').value.trim());localStorage.setItem(AI_MODEL_STORAGE,m)}catch{};closeDlg();toast('已保存 AI 设置')};
+  $('#aiProbeBtn').onclick=async()=>{const k=$('#aiKey').value.trim(),m=$('#aiModel').value.trim()||DEFAULT_AI_MODEL;$('#aiMsg').textContent='测试中…';try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(k)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:[{text:'ping'}]}],generationConfig:{maxOutputTokens:8}})});const d=await r.json();if(!r.ok)throw Error(d?.error?.message||r.status);$('#aiMsg').textContent='连接正常：'+m}catch(e){$('#aiMsg').textContent='失败：'+e.message}};
+  $('#aiSaveBtn').onclick=()=>{let m=$('#aiModel').value.trim()||DEFAULT_AI_MODEL;if(FORBIDDEN_MODEL_RE.test(m))m=DEFAULT_AI_MODEL;try{localStorage.setItem(AI_KEY_STORAGE,$('#aiKey').value.trim());localStorage.setItem(AI_MODEL_STORAGE,m)}catch{};closeDlg();toast('已保存 AI 设置')};
 }
 function openMovesDialog(){
   const dlg=$('#dlg');
   dlg.innerHTML=`<div class="bar"><h3>库存收支流水</h3><button class="btn sm" id="dlgClose">关闭</button></div>${state.moves.length?state.moves.map(m=>`<div class="item-row" style="grid-template-columns:1fr auto"><div><b>${esc(m.title)}</b><div class="sm dim">${m.changes.map(c=>`${esc(c.name)} ${c.deltaG>0?'+':''}${c.deltaG}g`).join('、')}</div></div><span class="sm dim">${esc(m.at)}</span></div>`).join(''):'<div class="sm dim">暂无流水</div>'}`;
   dlg.showModal();$('#dlgClose').onclick=closeDlg;
+}
+
+function findMatches(need){
+  return [
+    ...state.inventory.filter(it=>it.cat===need.cat&&it.name.includes(need.kw)),
+    ...state.inventory.filter(it=>it.cat===need.cat&&!it.name.includes(need.kw)),
+    ...state.inventory.filter(it=>it.cat!==need.cat&&it.name.includes(need.kw))
+  ];
 }
 
 function syncPlanReservations(){
@@ -257,22 +275,47 @@ function syncPlanReservations(){
     const r=recipes.find(x=>x.id===d.recipeId)||recipes[0];
     for(const need of r.items||[]){
       let rem=Number(need.g)||0;
-      const candidates=[...state.inventory.filter(it=>it.cat===need.cat&&it.name.includes(need.kw)),...state.inventory.filter(it=>it.cat===need.cat&&!it.name.includes(need.kw)),...state.inventory.filter(it=>it.cat!==need.cat&&it.name.includes(need.kw))];
-      for(const hit of candidates){if(rem<=0)break;const free=Math.max(0,totalG(hit)-(hit.usedG||0));const hold=Math.min(free,rem);hit.usedG=+((hit.usedG||0)+hold).toFixed(1);rem=+(rem-hold).toFixed(1)}
+      for(const hit of findMatches(need)){if(rem<=0)break;const free=Math.max(0,totalG(hit)-(hit.usedG||0));const hold=Math.min(free,rem);hit.usedG=+((hit.usedG||0)+hold).toFixed(1);rem=+(rem-hold).toFixed(1)}
     }
   }
 }
-function recipeMatchScore(r){
-  let ok=0;
-  for(const need of r.items||[]){const candidates=[...state.inventory.filter(it=>it.cat===need.cat&&it.name.includes(need.kw)),...state.inventory.filter(it=>it.cat===need.cat&&!it.name.includes(need.kw)),...state.inventory.filter(it=>it.cat!==need.cat&&it.name.includes(need.kw))];if(candidates.reduce((s,it)=>s+availG(it),0)>=need.g)ok++}
-  const total=(r.items||[]).length;return{ok,total,ready:total===0||ok===total}
+
+function analyzeRecipe(r){
+  let ok=0,na=0,sugar=0,fat=0,matchedCount=0;
+  const expiringHits=[];
+  for(const need of r.items||[]){
+    const cands=findMatches(need);
+    if(cands.reduce((s,it)=>s+availG(it),0)>=need.g)ok++;
+    const bestHit=cands.find(it=>availG(it)>0)||cands[0];
+    if(bestHit){
+      matchedCount++;
+      const ratio=(Number(need.g)||0)/100;
+      na+=(Number(bestHit.na100)||0)*ratio;
+      sugar+=(Number(bestHit.sugar100)||0)*ratio;
+      fat+=(Number(bestHit.f100)||0)*ratio;
+      const dte=daysToExpiry(bestHit.expiry);
+      if(isWeighed(bestHit)&&dte!==null&&dte<=14){
+        expiringHits.push({name:bestHit.name,days:dte});
+      }
+    }
+  }
+  const total=(r.items||[]).length;
+  const estNa=Math.round(na),estSugar=+sugar.toFixed(1),estFat=matchedCount?+fat.toFixed(1):(r.f||0);
+  const tips=[];
+  if(estNa>650)tips.push(`控盐：当前估算钠 ${estNa}mg 偏高，建议酱油/腌料减半，用柠檬汁、蒜末或黑胡椒提味。`);
+  if(estSugar>10)tips.push(`控糖：当前估算糖 ${estSugar}g 偏高，建议不额外加糖，减少甜味果干/酱汁。`);
+  if(estFat>20)tips.push(`控脂：当前估算脂肪 ${estFat}g 偏高，建议烹调油控制在 5g 内，优先蒸/水煮/空气炸锅。`);
+  const healthy=tips.length===0;
+  const urgencyScore=expiringHits.reduce((s,x)=>s+(x.days<=0?100:Math.max(10,40-x.days*2)),0);
+  return {ok,total,ready:total===0||ok===total,estNa,estSugar,estFat,tips,healthy,expiringHits,urgencyScore};
 }
+
 function deductForRecipe(r,batchId,label){
   if(batchId&&state.batches.includes(batchId))return[];
   const shortages=[],changes=[];
   for(const need of r.items||[]){
     let remainNeed=Number(need.g)||0;if(remainNeed<=0)continue;
-    const candidates=[...state.inventory.filter(it=>it.cat===need.cat&&it.name.includes(need.kw)&&totalG(it)>0),...state.inventory.filter(it=>it.cat===need.cat&&!it.name.includes(need.kw)&&totalG(it)>0),...state.inventory.filter(it=>it.cat!==need.cat&&it.name.includes(need.kw)&&totalG(it)>0)];
+    const candidates=findMatches(need).filter(it=>totalG(it)>0);
     for(const hit of candidates){if(remainNeed<=0)break;const cur=totalG(hit);if(cur<=0)continue;const take=Math.min(cur,remainNeed);addGramsToItem(hit,-take);remainNeed=+(remainNeed-take).toFixed(1);changes.push({name:hit.name,deltaG:-take})}
     if(remainNeed>0)shortages.push(`${need.kw}缺${Math.round(remainNeed)}g`)
   }
@@ -291,26 +334,121 @@ function render(){
   else renderShop(app);
 }
 
+function expiryBadge(expiry){
+  const d=daysToExpiry(expiry);
+  if(d===null)return '';
+  if(d<0)return `<span class="pill danger">已过期 ${Math.abs(d)}天</span>`;
+  if(d<=14)return `<span class="pill warn">临期 剩${d}天</span>`;
+  return `<span class="pill">效期 ${expiry}</span>`;
+}
+
+function getFilteredInventory(){
+  const f=state.stockFilter||'all',q=(state.stockSearch||'').trim().toLowerCase(),sc=state.stockCat||'全部',sl=state.stockLoc||'全部';
+  return state.inventory.filter(it=>{
+    if(sc!=='全部'&&it.cat!==sc)return false;
+    if(sl!=='全部'&&(it.loc||'未分类')!==sl)return false;
+    if(q&&!it.name.toLowerCase().includes(q)&&!it.cat.toLowerCase().includes(q)&&!(it.loc||'').toLowerCase().includes(q))return false;
+    if(f==='weighed')return isWeighed(it);
+    if(f==='pending')return !isWeighed(it);
+    if(f==='expiring'){const d=daysToExpiry(it.expiry);return isWeighed(it)&&d!==null&&d<=14}
+    if(f==='frozen')return it.cat==='半成品预制菜'||it.cat==='冷冻主食与半成品'||it.name.includes('冷冻')||(it.loc||'').includes('冷冻');
+    if(f==='low')return isWeighed(it)&&availG(it)<=0;
+    return true;
+  });
+}
+
+function renderStockListHtml(filtered){
+  return CATS.map(cat=>{
+    const list=filtered.filter(i=>i.cat===cat);
+    if(!list.length)return'';
+    return`<section class="card"><div class="cat-title"><h3 style="margin:0">${esc(cat)}</h3><span class="pill">${list.length} 项</span></div>${list.map(it=>{
+      const w=isWeighed(it),tot=totalG(it),res=Number(it.usedG)||0,av=availG(it),nutBadge=it.nutSource==='scanned'?'<span class="pill">拍表营养</span>':'<span class="pill warn">估算</span>';
+      return`<div class="item-row"><div><b>${esc(it.name)}</b> <span class="pill">📍 ${esc(it.loc||'未分类')}</span> ${expiryBadge(it.expiry)} ${nutBadge}<div class="sm dim">1 ${UNIT_NAME[it.unit]||it.unit}=${it.unitG}g · 每100g: ${it.kcal100}kcal · P${it.p100} C${it.c100} F${it.f100} · 钠${it.na100||0}mg · 糖${it.sugar100||0}g</div></div><div><span class="sm dim">实际</span><br><b>${w?`${it.qty} ${UNIT_NAME[it.unit]||it.unit} (${tot}g)`:'待称重'}</b></div><div><span class="sm dim">预留</span><br><b>${res}g</b></div><div><span class="sm dim">可用</span><br><b class="${w&&av<=0?'warn':''}">${w?av+'g':'待称重'}</b></div><div class="bar"><button class="btn sm soft" data-act="edit" data-id="${it.id}">编辑</button><button class="btn sm soft" data-act="count" data-id="${it.id}">盘点</button><button class="btn sm" data-act="scan" data-id="${it.id}">拍营养表</button>${cat==='动物蛋白'?`<button class="btn sm warn" data-act="freeze" data-id="${it.id}">冷冻分装</button>`:''}</div></div>`;
+    }).join('')}</section>`;
+  }).join('')||'<div class="card sm dim">没有符合筛选条件的食材</div>';
+}
+
+function bindStockRowActions(container){
+  container.querySelectorAll('[data-act]').forEach(btn=>{
+    const id=btn.dataset.id,a=btn.dataset.act;
+    btn.onclick=()=>a==='edit'?openEditStockModal(id):a==='count'?openCountModal(id):a==='scan'?openScanModal(id):openFreezeModal(id);
+  });
+}
+
 function renderStock(app){
   const weighedCount=state.inventory.filter(isWeighed).length,pendingCount=state.inventory.length-weighedCount,sumG=state.inventory.reduce((s,i)=>s+totalG(i),0);
-  const f=state.stockFilter||'all',q=(state.stockSearch||'').trim().toLowerCase(),sc=state.stockCat||'全部';
-  const filtered=state.inventory.filter(it=>{
-    if(sc!=='全部'&&it.cat!==sc)return false;
-    if(q&&!it.name.toLowerCase().includes(q)&&!it.cat.toLowerCase().includes(q))return false;
-    if(f==='weighed')return isWeighed(it);if(f==='pending')return !isWeighed(it);
-    if(f==='frozen')return it.cat==='半成品预制菜'||it.cat==='冷冻主食与半成品'||it.name.includes('冷冻');
-    if(f==='low')return isWeighed(it)&&availG(it)<=0;return true
-  });
-  app.innerHTML=`<div class="grid"><div class="kpi"><span class="sm dim">已称重</span><b>${weighedCount} 项 (${Math.round(sumG)}g)</b></div><div class="kpi"><span class="sm dim">待称重</span><b>${pendingCount} 项</b></div><div class="kpi"><span class="sm dim">分类总数</span><b>${CATS.length} 类 · ${state.inventory.length} 项</b></div></div>
-    <div class="bar"><h2 style="margin:0">食材库存（按实际称重自动判定）</h2><div class="bar"><button class="btn soft" id="dualScanBtn">📷 双图识别入库</button><button class="btn primary" id="addStockBtn">+ 新增食材</button></div></div>
-    <div class="bar" style="margin:10px 0"><input id="stockSearchInput" style="flex:1;min-width:200px" value="${esc(state.stockSearch||'')}" placeholder="搜索全部食材"><select id="stockCatSelect"><option value="全部" ${sc==='全部'?'selected':''}>全部分类（${CATS.length}）</option>${CATS.map(c=>`<option value="${esc(c)}" ${sc===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
-    <div class="tabs">${[['all','在库与待备'],['weighed','已称重'],['pending','待称重'],['frozen','冷冻/半成品'],['low','需补']].map(([k,t])=>`<button data-sf="${k}" class="${f===k?'on':''}">${t}</button>`).join('')}</div>
-    ${CATS.map(cat=>{const list=filtered.filter(i=>i.cat===cat);if(!list.length)return'';return`<section class="card"><div class="cat-title"><h3 style="margin:0">${esc(cat)}</h3><span class="pill">${list.length} 项</span></div>${list.map(it=>{const w=isWeighed(it),tot=totalG(it),res=Number(it.usedG)||0,av=availG(it),nutBadge=it.nutSource==='scanned'?'<span class="pill">已录营养·拍表</span>':'<span class="pill warn">默认估算</span>';return`<div class="item-row"><div><b>${esc(it.name)}</b> ${nutBadge}<div class="sm dim">1 ${UNIT_NAME[it.unit]||it.unit} = ${it.unitG}g · 每100g ${it.kcal100}千卡 · P ${it.p100}g · C ${it.c100}g · F ${it.f100}g · 纤维 ${it.fib100??0}g</div></div><div><span class="sm dim">实际</span><br><b>${w?`${it.qty} ${UNIT_NAME[it.unit]||it.unit} (${tot}g)`:'待称重'}</b></div><div><span class="sm dim">预留</span><br><b>${res}g</b></div><div><span class="sm dim">可用</span><br><b class="${w&&av<=0?'warn':''}">${w?av+'g':'待称重'}</b></div><div class="bar"><button class="btn sm soft" data-act="edit" data-id="${it.id}">编辑</button><button class="btn sm soft" data-act="count" data-id="${it.id}">盘点</button><button class="btn sm" data-act="scan" data-id="${it.id}">拍营养表</button>${cat==='动物蛋白'?`<button class="btn sm warn" data-act="freeze" data-id="${it.id}">冷冻分装</button>`:''}</div></div>`}).join('')}</section>`}).join('')||'<div class="card sm dim">没有符合筛选条件的食材</div>'}`;
+  const expCount=state.inventory.filter(i=>{const d=daysToExpiry(i.expiry);return isWeighed(i)&&d!==null&&d<=14}).length;
+  const f=state.stockFilter||'all',sc=state.stockCat||'全部',sl=state.stockLoc||'全部';
+  const filtered=getFilteredInventory();
+  app.innerHTML=`<div class="grid">
+      <div class="kpi"><span class="sm dim">已称重</span><b>${weighedCount} 项 (${Math.round(sumG)}g)</b></div>
+      <div class="kpi"><span class="sm dim">临期 / 已过期 (14天内)</span><b style="color:${expCount?'#991b1b':'var(--deep)'}">${expCount} 项</b></div>
+      <div class="kpi"><span class="sm dim">待称重</span><b>${pendingCount} 项</b></div>
+      <div class="kpi"><span class="sm dim">分类总数</span><b>${CATS.length} 类 · ${state.inventory.length} 项</b></div>
+    </div>
+    <div class="bar"><h2 style="margin:0">食材库存</h2><div class="bar"><button class="btn soft" id="batchImportBtn">📋 表格批量导入</button><button class="btn soft" id="dualScanBtn">📷 双图识别入库</button><button class="btn primary" id="addStockBtn">+ 新增食材</button></div></div>
+    <div class="bar" style="margin:10px 0">
+      <input id="stockSearchInput" style="flex:1;min-width:180px" value="${esc(state.stockSearch||'')}" placeholder="搜索食材、分类或位置">
+      <select id="stockLocSelect"><option value="全部" ${sl==='全部'?'selected':''}>全部位置</option>${LOCS.map(l=>`<option value="${esc(l)}" ${sl===l?'selected':''}>📍 ${esc(l)}</option>`).join('')}</select>
+      <select id="stockCatSelect"><option value="全部" ${sc==='全部'?'selected':''}>全部分类</option>${CATS.map(c=>`<option value="${esc(c)}" ${sc===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
+    </div>
+    <div class="tabs">${[['all','在库与待备'],['expiring','🔥 临期优先'],['weighed','已称重'],['pending','待称重'],['frozen','冷冻/半成品'],['low','需补']].map(([k,t])=>`<button data-sf="${k}" class="${f===k?'on':''}">${t}</button>`).join('')}</div>
+    <div id="stockListArea">${renderStockListHtml(filtered)}</div>`;
+  $('#batchImportBtn').onclick=openBatchImportModal;
   $('#dualScanBtn').onclick=openDualScanModal;$('#addStockBtn').onclick=()=>openStockModal();
-  $('#stockSearchInput').oninput=e=>{state.stockSearch=e.target.value;persistOnly();renderStock(app)};
+  const searchEl=$('#stockSearchInput');
+  searchEl.oninput=e=>{
+    state.stockSearch=e.target.value;persistOnly();
+    const area=$('#stockListArea');
+    area.innerHTML=renderStockListHtml(getFilteredInventory());
+    bindStockRowActions(area);
+  };
+  $('#stockLocSelect').onchange=e=>{state.stockLoc=e.target.value;save()};
   $('#stockCatSelect').onchange=e=>{state.stockCat=e.target.value;save()};
   app.querySelectorAll('[data-sf]').forEach(b=>b.onclick=()=>{state.stockFilter=b.dataset.sf;save()});
-  app.querySelectorAll('[data-act]').forEach(btn=>{const id=btn.dataset.id,a=btn.dataset.act;btn.onclick=()=>a==='edit'?openEditStockModal(id):a==='count'?openCountModal(id):a==='scan'?openScanModal(id):openFreezeModal(id)});
+  bindStockRowActions($('#stockListArea'));
+}
+
+function openBatchImportModal(){
+  const dlg=$('#dlg');
+  dlg.innerHTML=`<div class="bar"><h3>📋 表格批量导入（Google Sheets / CSV）</h3><button class="btn sm" id="dlgClose">关闭</button></div>
+    <p class="sm dim">直接从表格复制多行粘贴到下方（支持 Tab 或逗号分隔），列顺序：<br><b>名称, 分类, 存放位置, 最佳使用期(YYYY-MM-DD), 单位, 每单位克重, 数量, 热量, 蛋白, 碳水, 脂肪, 钠mg, 糖g</b>（后几列可留空）。同名食材将自动更新。</p>
+    <textarea id="biText" rows="8" style="width:100%" placeholder="例：\n特级初榨橄榄油\t健康脂肪\t灶台调味区\t2027-05-01\t克\t500\t0.8\t884\t0\t0\t100\t0\t0\n金枪鱼罐头\t动物蛋白\t橱柜中层\t2027-01-15\t罐\t150\t3\t116\t26\t0\t1\t280\t0"></textarea>
+    <div class="bar" style="margin-top:12px"><button class="btn primary" id="biRun">解析并导入</button></div>`;
+  dlg.showModal();$('#dlgClose').onclick=closeDlg;
+  $('#biRun').onclick=()=>{
+    const lines=$('#biText').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+    if(!lines.length)return toast('请先粘贴内容');
+    let added=0,updated=0;const changes=[];
+    for(const line of lines){
+      const sep=line.includes('\t')?'\t':',';
+      const cols=line.split(sep).map(s=>s.trim());
+      const name=cols[0];
+      if(!name||name==='名称'||name==='食材名称')continue;
+      const cat=CATS.includes(cols[1])?cols[1]:'干货';
+      const loc=cols[2]||'未分类';
+      const expiry=/^\d{4}-\d{2}-\d{2}$/.test(cols[3]||'')?cols[3]:'';
+      const unit=normUnit(cols[4]||'pack');
+      const unitG=Math.max(1,Number(cols[5])||100);
+      const rawQty=cols[6];
+      const qty=(rawQty===''||rawQty==null)?null:Math.max(0,Number(rawQty));
+      const kcal100=Number(cols[7])||150,p100=Number(cols[8])||10,c100=Number(cols[9])||15,f100=Number(cols[10])||5,na100=Number(cols[11])||0,sugar100=Number(cols[12])||0;
+      const hit=state.inventory.find(x=>x.name===name);
+      if(hit){
+        const before=totalG(hit);
+        hit.cat=cat;hit.loc=loc;if(expiry)hit.expiry=expiry;hit.unit=unit;hit.unitG=unitG;if(qty!==null)hit.qty=qty;
+        if(cols[7])hit.kcal100=kcal100;if(cols[8])hit.p100=p100;if(cols[9])hit.c100=c100;if(cols[10])hit.f100=f100;if(cols[11])hit.na100=na100;if(cols[12])hit.sugar100=sugar100;
+        const delta=+(totalG(hit)-before).toFixed(1);
+        if(delta)changes.push({name,deltaG:delta});
+        updated++;
+      }else{
+        state.inventory.push({id:'i_'+Date.now()+'_'+added,name,cat,loc,expiry,unit,unitG,qty,usedG:0,kcal100,p100,c100,f100,fib100:0,na100,sugar100,nutSource:'default',ingredients:'表格导入'});
+        if(qty)changes.push({name,deltaG:+(qty*unitG).toFixed(1)});
+        added++;
+      }
+    }
+    recordMove('表格批量导入',changes);closeDlg();save();toast(`导入完成：新增 ${added} 项，更新 ${updated} 项`);
+  };
 }
 
 function openEditStockModal(id){
@@ -319,8 +457,16 @@ function openEditStockModal(id){
     <div class="grid">
       <label>名称<br><input id="eName" style="width:100%" value="${esc(it.name)}"></label>
       <label>类别<br><select id="eCat" style="width:100%">${CATS.map(c=>`<option ${c===it.cat?'selected':''}>${c}</option>`).join('')}</select></label>
+      <label>存放位置<br><select id="eLoc" style="width:100%">${LOCS.map(l=>`<option ${l===(it.loc||'未分类')?'selected':''}>${l}</option>`).join('')}</select></label>
+      <label>最佳使用期<br><input id="eExp" type="date" style="width:100%" value="${esc(it.expiry||'')}"></label>
       <label>单位<br><select id="eUnit" style="width:100%">${Object.entries(UNIT_NAME).map(([k,v])=>`<option value="${k}" ${k===it.unit?'selected':''}>${v}</option>`).join('')}</select></label>
       <label>每单位克重(g)<br><input id="eUnitG" type="number" min="1" value="${it.unitG}" style="width:100%"></label>
+      <label>热量/100g<br><input id="eKcal" type="number" value="${it.kcal100||0}" style="width:100%"></label>
+      <label>蛋白/100g<br><input id="eP" type="number" step="0.1" value="${it.p100||0}" style="width:100%"></label>
+      <label>碳水/100g<br><input id="eC" type="number" step="0.1" value="${it.c100||0}" style="width:100%"></label>
+      <label>脂肪/100g<br><input id="eF" type="number" step="0.1" value="${it.f100||0}" style="width:100%"></label>
+      <label>钠 (mg/100g)<br><input id="eNa" type="number" value="${it.na100||0}" style="width:100%"></label>
+      <label>糖 (g/100g)<br><input id="eSugar" type="number" step="0.1" value="${it.sugar100||0}" style="width:100%"></label>
     </div>
     <div class="bar" style="margin-top:14px">
       <button class="btn danger" id="eDelete">删除条目</button>
@@ -329,10 +475,16 @@ function openEditStockModal(id){
   dlg.showModal();$('#dlgClose').onclick=closeDlg;
   $('#eSave').onclick=()=>{
     const name=$('#eName').value.trim();if(!name)return toast('名称不能为空');
-    it.name=name;it.cat=$('#eCat').value;it.unit=$('#eUnit').value;it.unitG=Math.max(1,+$('#eUnitG').value||100);
+    it.name=name;it.cat=$('#eCat').value;it.loc=$('#eLoc').value;it.expiry=$('#eExp').value||'';
+    it.unit=$('#eUnit').value;it.unitG=Math.max(1,+$('#eUnitG').value||100);
+    it.kcal100=Math.max(0,+$('#eKcal').value||0);it.p100=Math.max(0,+$('#eP').value||0);
+    it.c100=Math.max(0,+$('#eC').value||0);it.f100=Math.max(0,+$('#eF').value||0);
+    it.na100=Math.max(0,+$('#eNa').value||0);it.sugar100=Math.max(0,+$('#eSugar').value||0);
     closeDlg();save();toast('已更新条目');
   };
+  let confirmDelete=false;
   $('#eDelete').onclick=()=>{
+    if(!confirmDelete){confirmDelete=true;$('#eDelete').textContent='再点一次确认删除';return}
     const lost=totalG(it);
     state.inventory=state.inventory.filter(x=>x.id!==id);
     if(lost)recordMove('删除库存条目 · '+it.name,[{name:it.name,deltaG:-lost}]);
@@ -343,23 +495,65 @@ function openEditStockModal(id){
 function renderPrep(app){
   const freshAnimals=state.inventory.filter(i=>i.cat==='动物蛋白'),prepItems=state.inventory.filter(i=>i.subType||i.cat==='半成品预制菜'||i.cat==='冷冻主食与半成品');
   app.innerHTML=`<section class="card"><div class="bar"><div><h2 style="margin:0 0 4px">预制加工菜</h2><div class="sm dim">加工时仅扣减动物蛋白可用余量，不占用排餐预留。</div></div><button class="btn primary" id="loadPrepTemplatesBtn">一键载入常用预制菜模板</button></div><div class="bar" style="margin-top:10px">${freshAnimals.map(i=>`<button class="btn soft" data-freeze="${i.id}">分装 ${esc(i.name)} (${availG(i)}g)</button>`).join('')}</div></section>
-  <section class="card"><h3 style="margin:0 0 8px">当前预制与半成品清单（${prepItems.length} 项）</h3>${prepItems.map(it=>`<div class="item-row"><div><b>${esc(it.name)}</b> <span class="pill">${SUBTYPE_LABEL[it.subType]||'预制菜'}</span></div><span>${isWeighed(it)?it.qty+' '+(UNIT_NAME[it.unit]||it.unit):'待称重'}</span><span>可用 ${availG(it)}g</span><span class="sm dim">${esc(it.ingredients||'')}</span><div><button class="btn sm soft" data-count="${it.id}">盘点</button></div></div>`).join('')}</section>
+  <section class="card"><h3 style="margin:0 0 8px">当前预制与半成品清单（${prepItems.length} 项）</h3>${prepItems.map(it=>`<div class="item-row"><div><b>${esc(it.name)}</b> <span class="pill">${SUBTYPE_LABEL[it.subType]||'预制菜'}</span> ${expiryBadge(it.expiry)}</div><span>${isWeighed(it)?it.qty+' '+(UNIT_NAME[it.unit]||it.unit):'待称重'}</span><span>可用 ${availG(it)}g</span><span class="sm dim">${esc(it.ingredients||'')}</span><div><button class="btn sm soft" data-count="${it.id}">盘点</button></div></div>`).join('')}</section>
   <section class="card"><h3 style="margin:0 0 8px">加工记录</h3>${state.prepLogs.length?state.prepLogs.map(l=>`<div class="item-row"><b>${esc(l.src)} → ${esc(l.dst)}</b><span>扣 ${l.deductG}g</span><span>增 ${l.addG}g</span><span class="sm dim">${esc(l.at)}</span><span></span></div>`).join(''):'<div class="sm dim">暂无加工记录</div>'}</section>`;
-  $('#loadPrepTemplatesBtn').onclick=()=>{let added=0;const changes=[];for(const t of PREP_TEMPLATES){if(state.inventory.some(x=>x.name===t.name))continue;state.inventory.push({id:'p_'+Date.now()+'_'+added,name:t.name,cat:t.cat,subType:t.subType,unit:t.unit,unitG:t.unitG,qty:t.qty,usedG:0,kcal100:t.kcal100,p100:t.p100,c100:t.c100,f100:t.f100,fib100:t.fib100,nutSource:'default',ingredients:t.note});changes.push({name:t.name,deltaG:+(t.qty*t.unitG).toFixed(1)});added++}recordMove('载入预制菜模板',changes);save();toast(added?`已载入 ${added} 项预制菜模板`:'模板已全部在库')};
+  $('#loadPrepTemplatesBtn').onclick=()=>{let added=0;const changes=[];for(const t of PREP_TEMPLATES){if(state.inventory.some(x=>x.name===t.name))continue;state.inventory.push({id:'p_'+Date.now()+'_'+added,name:t.name,cat:t.cat,loc:t.loc||'冰箱冷冻',expiry:'',subType:t.subType,unit:t.unit,unitG:t.unitG,qty:t.qty,usedG:0,kcal100:t.kcal100,p100:t.p100,c100:t.c100,f100:t.f100,fib100:t.fib100,na100:t.na100||0,sugar100:t.sugar100||0,nutSource:'default',ingredients:t.note});changes.push({name:t.name,deltaG:+(t.qty*t.unitG).toFixed(1)});added++}recordMove('载入预制菜模板',changes);save();toast(added?`已载入 ${added} 项预制菜模板`:'模板已全部在库')};
   app.querySelectorAll('[data-freeze]').forEach(b=>b.onclick=()=>openFreezeModal(b.dataset.freeze));
   app.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>openCountModal(b.dataset.count));
 }
 
+function getFilteredRecipes(){
+  const activeCat=state.recipeCat||'全部',q=(state.recipeSearch||'').trim().toLowerCase(),onlyReady=!!state.recipeOnlyReady,smartSort=state.recipeSmartSort!==false,onlyHealthy=!!state.recipeOnlyHealthy;
+  const rows=getRecipes().map(r=>({r,sc:analyzeRecipe(r)})).filter(({r,sc})=>(activeCat==='全部'||r.cat===activeCat)&&(!onlyReady||sc.ready)&&(!onlyHealthy||sc.healthy)&&(!q||r.title.toLowerCase().includes(q)||(r.cat||'').toLowerCase().includes(q)||(r.items||[]).some(i=>i.kw.toLowerCase().includes(q))));
+  if(smartSort)rows.sort((a,b)=>(b.sc.urgencyScore-a.sc.urgencyScore)||(Number(b.sc.healthy)-Number(a.sc.healthy))||(b.sc.ok-a.sc.ok));
+  return rows;
+}
+
+function renderRecipeGridHtml(rows){
+  return rows.map(({r,sc})=>`<div class="recipe-card ${sc.ready?'best':''}">
+    <div class="bar"><b>${esc(r.title)}</b><span class="pill ${sc.ready?'':'warn'}">${sc.ready?'库存齐全':`缺${sc.total-sc.ok}项`}</span></div>
+    <div>
+      <span class="pill">${esc(r.cat||'')}</span>
+      ${sc.healthy?'<span class="pill">✅ 低盐低糖控脂</span>':'<span class="pill warn">⚠️ 需控盐/糖/脂</span>'}
+      ${sc.expiringHits.length?`<span class="pill danger">🔥 消耗临期：${sc.expiringHits.map(x=>`${esc(x.name)}(${x.days<=0?'已过期':'剩'+x.days+'天'})`).join('、')}</span>`:''}
+    </div>
+    <div class="sm dim">${r.kcal} kcal · P ${r.p}g / C ${r.c}g / F ${sc.estFat}g · 钠 ${sc.estNa}mg · 糖 ${sc.estSugar}g</div>
+    <div class="sm">${(r.items||[]).map(x=>`${esc(x.kw)} ${x.g}${UNIT_NAME[x.u]||x.u}`).join(' · ')}</div>
+    ${sc.tips.length?`<div class="tip-box warn">${sc.tips.map(t=>`<div>${esc(t)}</div>`).join('')}</div>`:`<div class="tip-box">营养均衡：盐、糖、脂肪均在单餐健康范围内。</div>`}
+    <div class="sm dim">${esc(r.steps||'')}</div>
+    <div class="bar"><button class="btn sm primary" data-use-r="${r.id}">用于单餐</button><button class="btn sm soft" data-edit-r="${r.id}">编辑</button></div>
+  </div>`).join('')||'<div class="sm dim">没有符合筛选条件的食谱</div>';
+}
+
+function bindRecipeGridActions(container){
+  container.querySelectorAll('[data-use-r]').forEach(b=>b.onclick=()=>{state.singleRecipeId=b.dataset.useR;state.tab='single';save()});
+  container.querySelectorAll('[data-edit-r]').forEach(b=>b.onclick=()=>openRecipeModal(b.dataset.editR));
+}
+
 function renderRecipes(app){
-  const activeCat=state.recipeCat||'全部',q=(state.recipeSearch||'').trim().toLowerCase(),onlyReady=!!state.recipeOnlyReady;
-  const rows=getRecipes().map(r=>({r,sc:recipeMatchScore(r)})).filter(({r,sc})=>(activeCat==='全部'||r.cat===activeCat)&&(!onlyReady||sc.ready)&&(!q||r.title.toLowerCase().includes(q)||(r.cat||'').toLowerCase().includes(q)||(r.items||[]).some(i=>i.kw.toLowerCase().includes(q))));
-  app.innerHTML=`<section class="card"><div class="bar"><div><h2 style="margin:0">家庭食谱库（8 大分类 · 24 道经典）</h2></div><button class="btn primary" id="newRecipeBtn">+ 新建食谱</button></div><div class="tabs" style="margin-top:10px">${['全部',...RECIPE_CATS].map(c=>`<button data-rcat="${esc(c)}" class="${activeCat===c?'on':''}">${esc(c)}</button>`).join('')}</div><div class="bar" style="margin-top:8px"><input id="rSearch" style="flex:1;min-width:200px" value="${esc(state.recipeSearch||'')}" placeholder="搜索菜名或食材"><label class="sm" style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="rOnlyReady" ${onlyReady?'checked':''}>库存有齐（扣除预留）</label></div><div class="recipe-grid" style="margin-top:14px">${rows.map(({r,sc})=>`<div class="recipe-card ${sc.ready?'best':''}"><div class="bar"><b>${esc(r.title)}</b><span class="pill ${sc.ready?'':'warn'}">${sc.ready?'库存齐全':`缺${sc.total-sc.ok}项`}</span></div><div class="sm dim"><span class="pill">${esc(r.cat||'')}</span> ${r.kcal} kcal (P ${r.p}g / C ${r.c}g / F ${r.f}g)</div><div class="sm">${(r.items||[]).map(x=>`${esc(x.kw)} ${x.g}${UNIT_NAME[x.u]||x.u}`).join(' · ')}</div><div class="sm dim">${esc(r.steps||'')}</div><div class="bar"><button class="btn sm primary" data-use-r="${r.id}">用于单餐</button><button class="btn sm soft" data-edit-r="${r.id}">编辑</button></div></div>`).join('')}</div></section>`;
+  const activeCat=state.recipeCat||'全部',onlyReady=!!state.recipeOnlyReady,smartSort=state.recipeSmartSort!==false,onlyHealthy=!!state.recipeOnlyHealthy;
+  const rows=getFilteredRecipes();
+  app.innerHTML=`<section class="card"><div class="bar"><div><h2 style="margin:0">家庭食谱库（临期优先 + 盐/糖/脂营养优化）</h2></div><button class="btn primary" id="newRecipeBtn">+ 新建食谱</button></div>
+    <div class="tabs" style="margin-top:10px">${['全部',...RECIPE_CATS].map(c=>`<button data-rcat="${esc(c)}" class="${activeCat===c?'on':''}">${esc(c)}</button>`).join('')}</div>
+    <div class="bar" style="margin-top:8px">
+      <input id="rSearch" style="flex:1;min-width:180px" value="${esc(state.recipeSearch||'')}" placeholder="搜索菜名或食材">
+      <label class="sm" style="display:inline-flex;align-items:center;gap:5px"><input type="checkbox" id="rSmartSort" ${smartSort?'checked':''}>临期与营养智能排序</label>
+      <label class="sm" style="display:inline-flex;align-items:center;gap:5px"><input type="checkbox" id="rOnlyHealthy" ${onlyHealthy?'checked':''}>仅看低盐低糖控脂</label>
+      <label class="sm" style="display:inline-flex;align-items:center;gap:5px"><input type="checkbox" id="rOnlyReady" ${onlyReady?'checked':''}>库存齐全</label>
+    </div>
+    <div class="recipe-grid" id="recipeGridArea" style="margin-top:14px">${renderRecipeGridHtml(rows)}</div></section>`;
   $('#newRecipeBtn').onclick=()=>openRecipeModal();
   app.querySelectorAll('[data-rcat]').forEach(b=>b.onclick=()=>{state.recipeCat=b.dataset.rcat;save()});
-  $('#rSearch').oninput=e=>{state.recipeSearch=e.target.value;persistOnly();renderRecipes(app)};
+  $('#rSearch').oninput=e=>{
+    state.recipeSearch=e.target.value;persistOnly();
+    const grid=$('#recipeGridArea');
+    grid.innerHTML=renderRecipeGridHtml(getFilteredRecipes());
+    bindRecipeGridActions(grid);
+  };
+  $('#rSmartSort').onchange=e=>{state.recipeSmartSort=e.target.checked;save()};
+  $('#rOnlyHealthy').onchange=e=>{state.recipeOnlyHealthy=e.target.checked;save()};
   $('#rOnlyReady').onchange=e=>{state.recipeOnlyReady=e.target.checked;save()};
-  app.querySelectorAll('[data-use-r]').forEach(b=>b.onclick=()=>{state.singleRecipeId=b.dataset.useR;state.tab='single';save()});
-  app.querySelectorAll('[data-edit-r]').forEach(b=>b.onclick=()=>openRecipeModal(b.dataset.editR));
+  bindRecipeGridActions($('#recipeGridArea'));
 }
 
 function openRecipeModal(id=null){
@@ -373,9 +567,17 @@ function openRecipeModal(id=null){
 function renderSingle(app){
   const recipes=getRecipes(),memberId=Object.hasOwn(MEMBERS,state.singleMember)?state.singleMember:'jing',slot=Object.hasOwn(SLOT_W,state.singleSlot)?state.singleSlot:'lunch',mode=Object.hasOwn(MODE_NAME,state.singleMode)?state.singleMode:'cold';
   const m=MEMBERS[memberId],targetKcal=Math.round(m.kcal*SLOT_W[slot]),targetP=Math.round(m.p*SLOT_W[slot]);
-  const ranked=[...recipes].map(r=>({r,m:recipeMatchScore(r)})).sort((a,b)=>b.m.ok-a.m.ok);
-  const sel=recipes.find(r=>r.id===state.singleRecipeId)||ranked[0].r,diffKcal=sel.kcal-targetKcal;
-  app.innerHTML=`<section class="card"><h2 style="margin:0 0 10px">单餐搭配</h2><div class="grid"><label>成员<br><select id="sMember" style="width:100%">${Object.entries(MEMBERS).map(([k,v])=>`<option value="${k}" ${k===memberId?'selected':''}>${v.name} (${v.kcal} kcal/天)</option>`).join('')}</select></label><label>餐次<br><select id="sSlot" style="width:100%">${Object.entries(SLOT_NAME).map(([k,v])=>`<option value="${k}" ${k===slot?'selected':''}>${v}</option>`).join('')}</select></label><label>怎么吃<br><select id="sMode" style="width:100%">${Object.entries(MODE_NAME).map(([k,v])=>`<option value="${k}" ${k===mode?'selected':''}>${v}</option>`).join('')}</select></label></div><div class="grid"><div class="kpi"><span class="sm dim">${m.name} · ${SLOT_NAME[slot]}参考</span><b>${targetKcal} kcal</b><span class="sm dim">蛋白约 ${targetP}g</span></div><div class="kpi"><span class="sm dim">选定食谱摄入</span><b>${sel.kcal} kcal</b><span class="sm dim">P ${sel.p}g / C ${sel.c}g / F ${sel.f}g</span></div><div class="kpi"><span class="sm dim">热量差值</span><b>${diffKcal>=0?'+':''}${diffKcal} kcal</b></div></div><div class="bar"><button class="btn primary" id="cookSingleBtn">确认做好并扣库存</button></div><div class="recipe-grid" style="margin-top:12px">${ranked.map(({r,m:sc})=>`<div class="recipe-card ${r.id===sel.id?'best':''}"><div class="bar"><b>${esc(r.title)}</b><span class="pill ${sc.ready?'':'warn'}">${sc.ready?'库存齐全':`缺${sc.total-sc.ok}项`}</span></div><div class="sm">${(r.items||[]).map(x=>`${esc(x.kw)} ${x.g}${UNIT_NAME[x.u]||x.u}`).join(' · ')}</div><button class="btn sm ${r.id===sel.id?'primary':'soft'}" data-pick-r="${r.id}">${r.id===sel.id?'已选中':'选这顿'}</button></div>`).join('')}</div></section>`;
+  const ranked=[...recipes].map(r=>({r,m:analyzeRecipe(r)})).sort((a,b)=>(b.m.urgencyScore-a.m.urgencyScore)||(b.m.ok-a.m.ok));
+  const selObj=ranked.find(x=>x.r.id===state.singleRecipeId)||ranked[0],sel=selObj.r,selInfo=selObj.m,diffKcal=sel.kcal-targetKcal;
+  app.innerHTML=`<section class="card"><h2 style="margin:0 0 10px">单餐搭配</h2><div class="grid"><label>成员<br><select id="sMember" style="width:100%">${Object.entries(MEMBERS).map(([k,v])=>`<option value="${k}" ${k===memberId?'selected':''}>${v.name} (${v.kcal} kcal/天)</option>`).join('')}</select></label><label>餐次<br><select id="sSlot" style="width:100%">${Object.entries(SLOT_NAME).map(([k,v])=>`<option value="${k}" ${k===slot?'selected':''}>${v}</option>`).join('')}</select></label><label>怎么吃<br><select id="sMode" style="width:100%">${Object.entries(MODE_NAME).map(([k,v])=>`<option value="${k}" ${k===mode?'selected':''}>${v}</option>`).join('')}</select></label></div>
+    <div class="grid">
+      <div class="kpi"><span class="sm dim">${m.name} · ${SLOT_NAME[slot]}参考</span><b>${targetKcal} kcal</b><span class="sm dim">蛋白约 ${targetP}g</span></div>
+      <div class="kpi"><span class="sm dim">选定食谱摄入</span><b>${sel.kcal} kcal</b><span class="sm dim">P${sel.p}g / C${sel.c}g / F${selInfo.estFat}g · 钠${selInfo.estNa}mg · 糖${selInfo.estSugar}g</span></div>
+      <div class="kpi"><span class="sm dim">热量差值</span><b>${diffKcal>=0?'+':''}${diffKcal} kcal</b></div>
+    </div>
+    ${selInfo.tips.length?`<div class="tip-box warn" style="margin-bottom:10px">${selInfo.tips.map(t=>`<div>${esc(t)}</div>`).join('')}</div>`:''}
+    <div class="bar"><button class="btn primary" id="cookSingleBtn">确认做好并扣库存</button></div>
+    <div class="recipe-grid" style="margin-top:12px">${ranked.map(({r,m:sc})=>`<div class="recipe-card ${r.id===sel.id?'best':''}"><div class="bar"><b>${esc(r.title)}</b><span class="pill ${sc.ready?'':'warn'}">${sc.ready?'库存齐全':`缺${sc.total-sc.ok}项`}</span></div>${sc.expiringHits.length?`<div class="sm"><span class="pill danger">🔥 优先消耗临期</span></div>`:''}<div class="sm">${(r.items||[]).map(x=>`${esc(x.kw)} ${x.g}${UNIT_NAME[x.u]||x.u}`).join(' · ')}</div><button class="btn sm ${r.id===sel.id?'primary':'soft'}" data-pick-r="${r.id}">${r.id===sel.id?'已选中':'选这顿'}</button></div>`).join('')}</div></section>`;
   $('#sMember').onchange=e=>{state.singleMember=e.target.value;save()};$('#sSlot').onchange=e=>{state.singleSlot=e.target.value;save()};$('#sMode').onchange=e=>{state.singleMode=e.target.value;save()};
   app.querySelectorAll('[data-pick-r]').forEach(b=>b.onclick=()=>{state.singleRecipeId=b.dataset.pickR;save()});
   let locking=false;$('#cookSingleBtn').onclick=()=>{if(locking)return;locking=true;const sh=deductForRecipe(sel,'single_'+Date.now(),'单餐 · '+m.name+' · '+sel.title);save();toast(sh.length?'已扣减，缺：'+sh.join('、'):'已扣减库存');setTimeout(()=>locking=false,600)};
@@ -385,7 +587,7 @@ function renderPlan(app){
   const recipes=getRecipes(),jump=state.planJumpDate||'';
   app.innerHTML=`<section class="card">
     <div class="bar">
-      <div><h2 style="margin:0">双周排餐（14 天 · 可选起始日期）</h2></div>
+      <div><h2 style="margin:0">双周排餐（14 天 · 可选起始日期）</h2><div class="sm dim">当前按食谱标配 1 份克重预留与扣减；成员勾选用于记录参与餐次。</div></div>
       <div class="bar">
         <label class="sm">起始日期 <input type="date" id="planStartInput" value="${esc(state.planStart||todayStr())}"></label>
         <label class="sm">跳至日期 <input type="date" id="planJumpInput" value="${esc(jump)}"></label>
@@ -436,41 +638,108 @@ function openPlanItemModal(idx){
 }
 
 function renderShop(app){
-  const recipes=getRecipes(),needMap=new Map();
-  for(const d of state.plan){if(d.status==='cooked'||d.status==='skipped')continue;const r=recipes.find(x=>x.id===d.recipeId)||recipes[0];for(const it of r.items||[]){const k=it.cat+'::'+it.kw,cur=needMap.get(k)||{cat:it.cat,kw:it.kw,g:0};cur.g+=it.g;needMap.set(k,cur)}}
-  const rows=[...needMap.values()].map(need=>{const have=state.inventory.filter(i=>i.cat===need.cat&&i.name.includes(need.kw)).reduce((s,i)=>s+availG(i),0);return{...need,have,gap:Math.max(0,+(need.g-have).toFixed(0))}});
-  app.innerHTML=`<section class="card"><div class="bar"><h2 style="margin:0">采购清单</h2><button class="btn soft" id="receiptOcrBtn">🧾 小票 OCR 逐行对账入库</button></div>${rows.map(x=>`<div class="item-row"><b>${esc(x.kw)}</b><span>需 ${x.g}g</span><span>可用 ${x.have}g</span><span class="${x.gap?'warn':'pill'}">${x.gap?`补买 ${x.gap}g`:'库存充足'}</span><div>${x.gap?`<button class="btn sm primary" data-cat="${esc(x.cat)}" data-buy="${esc(x.kw)}" data-g="${x.gap}">一键入库</button>`:''}</div></div>`).join('')}</section>`;
+  const recipes=getRecipes(),needMap=new Map(),today=todayStr();
+  const sortedPlan=[...state.plan].filter(d=>d.status!=='cooked'&&d.status!=='skipped').sort((a,b)=>a.date.localeCompare(b.date));
+  for(const d of sortedPlan){
+    const r=recipes.find(x=>x.id===d.recipeId)||recipes[0];
+    for(const it of r.items||[]){
+      const k=it.cat+'::'+it.kw;
+      if(!needMap.has(k)){
+        const matched=findMatches(it);
+        const have=matched.reduce((s,i)=>s+totalG(i),0);
+        needMap.set(k,{cat:it.cat,kw:it.kw,g:0,have,simRem:have,depleteDate:null});
+      }
+      const cur=needMap.get(k);
+      cur.g+=it.g;
+      cur.simRem-=it.g;
+      if(cur.simRem<0&&!cur.depleteDate)cur.depleteDate=d.date;
+    }
+  }
+  const rows=[...needMap.values()].map(x=>{
+    const gap=Math.max(0,+(x.g-x.have).toFixed(0));
+    let buyDate=null;
+    if(gap>0&&x.depleteDate){
+      const suggested=addDaysStr(x.depleteDate,-2);
+      buyDate=suggested<today?today:suggested;
+    }
+    return {...x,gap,buyDate};
+  }).sort((a,b)=>{
+    if(a.gap>0&&b.gap===0)return -1;
+    if(a.gap===0&&b.gap>0)return 1;
+    return (a.buyDate||'9999-99-99').localeCompare(b.buyDate||'9999-99-99');
+  });
+
+  app.innerHTML=`<section class="card">
+    <div class="bar">
+      <div><h2 style="margin:0">智能采购清单（按双周消耗推算采购日）</h2><div class="sm dim">根据当前库存与双周排餐逐日消耗，自动提前 2 天建议采购日期。</div></div>
+      <button class="btn soft" id="receiptOcrBtn">🧾 小票 OCR 逐行对账入库</button>
+    </div>
+    <div style="margin-top:10px">${rows.map(x=>`<div class="item-row">
+      <div><b>${esc(x.kw)}</b><div class="sm dim">${esc(x.cat)}</div></div>
+      <div><span class="sm dim">双周需 / 现有</span><br><b>${x.g}g / ${Math.round(x.have)}g</b></div>
+      <div>${x.gap?`<span class="pill warn">补买 ${x.gap}g</span>`:`<span class="pill">库存充足</span>`}</div>
+      <div>${x.buyDate?`<span class="sm dim">预计 ${x.depleteDate} 耗尽</span><br><b style="color:${x.buyDate<=today?'#991b1b':'var(--deep)'}">建议 ${x.buyDate<=today?'尽快采购':x.buyDate+' 买'}</b>`:'<span class="sm dim">无需采购</span>'}</div>
+      <div>${x.gap?`<button class="btn sm primary" data-cat="${esc(x.cat)}" data-buy="${esc(x.kw)}" data-g="${x.gap}">一键入库</button>`:''}</div>
+    </div>`).join('')}</div>
+  </section>`;
   $('#receiptOcrBtn').onclick=openReceiptOcrModal;
-  app.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const cat=b.dataset.cat,kw=b.dataset.buy,g=+b.dataset.g;let hit=state.inventory.find(i=>i.cat===cat&&i.name.includes(kw))||state.inventory.find(i=>i.name.includes(kw));if(hit)addGramsToItem(hit,g);else state.inventory.push({id:'i_'+Date.now(),name:kw,cat,unit:'g',unitG:g,qty:1,usedG:0,kcal100:150,p100:10,c100:20,f100:3,fib100:2,nutSource:'default',ingredients:''});recordMove('采购补货 · '+kw,[{name:kw,deltaG:g}]);save();toast(`已补入 ${kw} ${g}g`)});
+  app.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{
+    const cat=b.dataset.cat,kw=b.dataset.buy,g=+b.dataset.g;
+    const hit=findMatches({cat,kw})[0];
+    if(hit)addGramsToItem(hit,g);
+    else state.inventory.push({id:'i_'+Date.now(),name:kw,cat,loc:'未分类',expiry:'',unit:'g',unitG:1,qty:g,usedG:0,kcal100:150,p100:10,c100:20,f100:3,fib100:2,na100:0,sugar100:0,nutSource:'default',ingredients:''});
+    recordMove('采购补货 · '+kw,[{name:hit?hit.name:kw,deltaG:g}]);save();toast(`已补入 ${hit?hit.name:kw} ${g}g`);
+  });
 }
 
 function openStockModal(prefill={}){
   const dlg=$('#dlg');
-  dlg.innerHTML=`<div class="bar"><h3>新增食材</h3><button class="btn sm" id="dlgClose">关闭</button></div><div class="grid"><label>名称<br><input id="nName" style="width:100%" value="${esc(prefill.name||'')}"></label><label>类别<br><select id="nCat" style="width:100%">${CATS.map(c=>`<option ${c===prefill.cat?'selected':''}>${c}</option>`).join('')}</select></label><label>单位<br><select id="nUnit" style="width:100%">${Object.entries(UNIT_NAME).map(([k,v])=>`<option value="${k}" ${k===normUnit(prefill.unit)?'selected':''}>${v}</option>`).join('')}</select></label><label>每单位克重(g)<br><input id="nUnitG" type="number" value="${prefill.unitG||150}" style="width:100%"></label><label>数量（留空=待称重）<br><input id="nQty" type="number" step="0.1" value="${prefill.qty??''}" style="width:100%"></label><label>热量/100g<br><input id="nKcal" type="number" value="${prefill.kcal100||180}" style="width:100%"></label><label>蛋白/100g<br><input id="nP" type="number" step="0.1" value="${prefill.p100||20}" style="width:100%"></label><label>碳水/100g<br><input id="nC" type="number" step="0.1" value="${prefill.c100||0}" style="width:100%"></label><label>脂肪/100g<br><input id="nF" type="number" step="0.1" value="${prefill.f100||5}" style="width:100%"></label><label>纤维/100g<br><input id="nFib" type="number" step="0.1" value="${prefill.fib100??0}" style="width:100%"></label></div><button class="btn primary" style="margin-top:12px" id="nSave">保存入库</button>`;
+  dlg.innerHTML=`<div class="bar"><h3>新增食材</h3><button class="btn sm" id="dlgClose">关闭</button></div><div class="grid">
+    <label>名称<br><input id="nName" style="width:100%" value="${esc(prefill.name||'')}"></label>
+    <label>类别<br><select id="nCat" style="width:100%">${CATS.map(c=>`<option ${c===prefill.cat?'selected':''}>${c}</option>`).join('')}</select></label>
+    <label>存放位置<br><select id="nLoc" style="width:100%">${LOCS.map(l=>`<option ${l===(prefill.loc||'未分类')?'selected':''}>${l}</option>`).join('')}</select></label>
+    <label>最佳使用期<br><input id="nExp" type="date" style="width:100%" value="${esc(prefill.expiry||'')}"></label>
+    <label>单位<br><select id="nUnit" style="width:100%">${Object.entries(UNIT_NAME).map(([k,v])=>`<option value="${k}" ${k===normUnit(prefill.unit)?'selected':''}>${v}</option>`).join('')}</select></label>
+    <label>每单位克重(g)<br><input id="nUnitG" type="number" value="${prefill.unitG||150}" style="width:100%"></label>
+    <label>数量（留空=待称重）<br><input id="nQty" type="number" step="0.1" value="${prefill.qty??''}" style="width:100%"></label>
+    <label>热量/100g<br><input id="nKcal" type="number" value="${prefill.kcal100||180}" style="width:100%"></label>
+    <label>蛋白/100g<br><input id="nP" type="number" step="0.1" value="${prefill.p100||20}" style="width:100%"></label>
+    <label>碳水/100g<br><input id="nC" type="number" step="0.1" value="${prefill.c100||0}" style="width:100%"></label>
+    <label>脂肪/100g<br><input id="nF" type="number" step="0.1" value="${prefill.f100||5}" style="width:100%"></label>
+    <label>纤维/100g<br><input id="nFib" type="number" step="0.1" value="${prefill.fib100??0}" style="width:100%"></label>
+    <label>钠(mg/100g)<br><input id="nNa" type="number" value="${prefill.na100||0}" style="width:100%"></label>
+    <label>糖(g/100g)<br><input id="nSugar" type="number" step="0.1" value="${prefill.sugar100||0}" style="width:100%"></label>
+  </div><button class="btn primary" style="margin-top:12px" id="nSave">保存入库</button>`;
   dlg.showModal();$('#dlgClose').onclick=closeDlg;
-  $('#nSave').onclick=()=>{const name=$('#nName').value.trim();if(!name)return;const rawQty=$('#nQty').value.trim(),qty=rawQty===''?null:Math.max(0,+rawQty),unitG=Math.max(1,+$('#nUnitG').value||100);state.inventory.push({id:'i_'+Date.now(),name,cat:$('#nCat').value,unit:$('#nUnit').value,unitG,qty,usedG:0,kcal100:+$('#nKcal').value||0,p100:+$('#nP').value||0,c100:+$('#nC').value||0,f100:+$('#nF').value||0,fib100:+$('#nFib').value||0,nutSource:prefill.nutSource||'default',ingredients:prefill.ingredients||''});if(qty)recordMove('新增入库 · '+name,[{name,deltaG:+(qty*unitG).toFixed(1)}]);closeDlg();save();toast('已新增 '+name)};
+  $('#nSave').onclick=()=>{const name=$('#nName').value.trim();if(!name)return;const rawQty=$('#nQty').value.trim(),qty=rawQty===''?null:Math.max(0,+rawQty),unitG=Math.max(1,+$('#nUnitG').value||100);state.inventory.push({id:'i_'+Date.now(),name,cat:$('#nCat').value,loc:$('#nLoc').value,expiry:$('#nExp').value||'',unit:$('#nUnit').value,unitG,qty,usedG:0,kcal100:+$('#nKcal').value||0,p100:+$('#nP').value||0,c100:+$('#nC').value||0,f100:+$('#nF').value||0,fib100:+$('#nFib').value||0,na100:+$('#nNa').value||0,sugar100:+$('#nSugar').value||0,nutSource:prefill.nutSource||'default',ingredients:prefill.ingredients||''});if(qty)recordMove('新增入库 · '+name,[{name,deltaG:+(qty*unitG).toFixed(1)}]);closeDlg();save();toast('已新增 '+name)};
 }
 
 function openCountModal(id){
   const it=state.inventory.find(x=>x.id===id);if(!it)return;const dlg=$('#dlg');
-  dlg.innerHTML=`<div class="bar"><h3>盘点 · ${esc(it.name)}</h3><button class="btn sm" id="dlgClose">关闭</button></div><label>单位<br><select id="cUnit" style="width:100%">${Object.entries(UNIT_NAME).map(([k,v])=>`<option value="${k}" ${k===it.unit?'selected':''}>${v}</option>`).join('')}</select></label><label style="display:block;margin-top:10px">每单位克重(g)<br><input id="cUnitG" type="number" value="${it.unitG}" style="width:100%"></label><label style="display:block;margin-top:10px">实测数量（留空=待称重）<br><input id="cQty" type="number" step="0.1" value="${it.qty??''}" style="width:100%"></label><button class="btn primary" style="margin-top:12px" id="cSave">更新库存</button>`;
+  dlg.innerHTML=`<div class="bar"><h3>盘点 · ${esc(it.name)}</h3><button class="btn sm" id="dlgClose">关闭</button></div>
+    <label>单位<br><select id="cUnit" style="width:100%">${Object.entries(UNIT_NAME).map(([k,v])=>`<option value="${k}" ${k===it.unit?'selected':''}>${v}</option>`).join('')}</select></label>
+    <label style="display:block;margin-top:10px">每单位克重(g)<br><input id="cUnitG" type="number" value="${it.unitG}" style="width:100%"></label>
+    <label style="display:block;margin-top:10px">实测数量（留空=待称重）<br><input id="cQty" type="number" step="0.05" value="${it.qty??''}" style="width:100%"></label>
+    <div style="margin-top:10px"><span class="sm dim">调料/干货快捷按比例盘点（按 1 单位折算）：</span><div class="bar" style="margin-top:6px;justify-content:flex-start">${[0.1,0.25,0.5,0.75,1].map(p=>`<button class="btn sm soft" data-pct="${p}">${Math.round(p*100)}%</button>`).join('')}</div></div>
+    <button class="btn primary" style="margin-top:14px" id="cSave">更新库存</button>`;
   dlg.showModal();$('#dlgClose').onclick=closeDlg;
+  dlg.querySelectorAll('[data-pct]').forEach(b=>b.onclick=()=>{$('#cQty').value=b.dataset.pct});
   $('#cSave').onclick=()=>{const before=totalG(it),raw=$('#cQty').value.trim();it.unit=$('#cUnit').value;it.unitG=Math.max(1,+$('#cUnitG').value||100);it.qty=raw===''?null:Math.max(0,+raw);const delta=+(totalG(it)-before).toFixed(1);if(delta)recordMove('盘点调整 · '+it.name,[{name:it.name,deltaG:delta}]);closeDlg();save();toast('盘点已更新')};
 }
 
 function openScanModal(id){
   const it=state.inventory.find(x=>x.id===id);if(!it)return;const dlg=$('#dlg');
-  dlg.innerHTML=`<div class="bar"><h3>拍营养表 · ${esc(it.name)}</h3><button class="btn sm" id="dlgClose">关闭</button></div><input type="file" id="scanFile" accept="image/*"><p class="sm dim" id="scanStatus">当前为${it.nutSource==='scanned'?'已录营养':'默认估算'}；拍表后将覆盖热量/蛋白/碳水/脂肪/纤维。</p><div class="grid"><label>热量/100g<br><input id="sKcal" type="number" value="${it.kcal100}" style="width:100%"></label><label>蛋白/100g<br><input id="sP" type="number" step="0.1" value="${it.p100}" style="width:100%"></label><label>碳水/100g<br><input id="sC" type="number" step="0.1" value="${it.c100}" style="width:100%"></label><label>脂肪/100g<br><input id="sF" type="number" step="0.1" value="${it.f100}" style="width:100%"></label><label>纤维/100g<br><input id="sFib" type="number" step="0.1" value="${it.fib100??0}" style="width:100%"></label></div><button class="btn primary" style="margin-top:12px" id="sSave">保存营养值</button>`;
+  dlg.innerHTML=`<div class="bar"><h3>拍营养表 · ${esc(it.name)}</h3><button class="btn sm" id="dlgClose">关闭</button></div><input type="file" id="scanFile" accept="image/*"><p class="sm dim" id="scanStatus">当前为${it.nutSource==='scanned'?'已录营养':'默认估算'}；拍表后将覆盖热量/蛋白/碳水/脂肪/纤维/钠/糖。</p><div class="grid"><label>热量/100g<br><input id="sKcal" type="number" value="${it.kcal100}" style="width:100%"></label><label>蛋白/100g<br><input id="sP" type="number" step="0.1" value="${it.p100}" style="width:100%"></label><label>碳水/100g<br><input id="sC" type="number" step="0.1" value="${it.c100}" style="width:100%"></label><label>脂肪/100g<br><input id="sF" type="number" step="0.1" value="${it.f100}" style="width:100%"></label><label>纤维/100g<br><input id="sFib" type="number" step="0.1" value="${it.fib100??0}" style="width:100%"></label><label>钠(mg/100g)<br><input id="sNa" type="number" value="${it.na100||0}" style="width:100%"></label><label>糖(g/100g)<br><input id="sSugar" type="number" step="0.1" value="${it.sugar100||0}" style="width:100%"></label></div><button class="btn primary" style="margin-top:12px" id="sSave">保存营养值</button>`;
   dlg.showModal();$('#dlgClose').onclick=closeDlg;
-  $('#scanFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;$('#scanStatus').textContent='Gemini 识别中…';try{const cv=await fileToCanvas(f);const txt=await callGeminiMultiVision([cv],'提取营养表折算每100g，仅输出JSON：{"kcal100":0,"p100":0,"c100":0,"f100":0,"fib100":0}');const obj=parseJsonLoose(txt);if(obj){if(obj.kcal100!=null)$('#sKcal').value=obj.kcal100;if(obj.p100!=null)$('#sP').value=obj.p100;if(obj.c100!=null)$('#sC').value=obj.c100;if(obj.f100!=null)$('#sF').value=obj.f100;if(obj.fib100!=null)$('#sFib').value=obj.fib100;$('#scanStatus').textContent='已回填 5 项营养数据'}else $('#scanStatus').textContent='未解析出 JSON，请手填'}catch(err){$('#scanStatus').textContent='失败：'+err.message}};
-  $('#sSave').onclick=()=>{it.kcal100=+$('#sKcal').value||0;it.p100=+$('#sP').value||0;it.c100=+$('#sC').value||0;it.f100=+$('#sF').value||0;it.fib100=+$('#sFib').value||0;it.nutSource='scanned';closeDlg();save();toast('已更新为拍表营养值')};
+  $('#scanFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;$('#scanStatus').textContent='Gemini 识别中…';try{const cv=await fileToCanvas(f);const txt=await callGeminiMultiVision([cv],'提取营养表折算每100g，仅输出JSON：{"kcal100":0,"p100":0,"c100":0,"f100":0,"fib100":0,"na100":0,"sugar100":0}');const obj=parseJsonLoose(txt);if(obj){if(obj.kcal100!=null)$('#sKcal').value=obj.kcal100;if(obj.p100!=null)$('#sP').value=obj.p100;if(obj.c100!=null)$('#sC').value=obj.c100;if(obj.f100!=null)$('#sF').value=obj.f100;if(obj.fib100!=null)$('#sFib').value=obj.fib100;if(obj.na100!=null)$('#sNa').value=obj.na100;if(obj.sugar100!=null)$('#sSugar').value=obj.sugar100;$('#scanStatus').textContent='已回填 7 项营养数据'}else $('#scanStatus').textContent='未解析出 JSON，请手填'}catch(err){$('#scanStatus').textContent='失败：'+err.message}};
+  $('#sSave').onclick=()=>{it.kcal100=+$('#sKcal').value||0;it.p100=+$('#sP').value||0;it.c100=+$('#sC').value||0;it.f100=+$('#sF').value||0;it.fib100=+$('#sFib').value||0;it.na100=+$('#sNa').value||0;it.sugar100=+$('#sSugar').value||0;it.nutSource='scanned';closeDlg();save();toast('已更新为拍表营养值')};
 }
 
 function openDualScanModal(){
   const dlg=$('#dlg');
-  dlg.innerHTML=`<div class="bar"><h3>📷 双图 AI 识别入库</h3><button class="btn sm" id="dlgClose">关闭</button></div><div class="grid"><label>图 1：包装/实物<br><input type="file" id="dImg1" accept="image/*"></label><label>图 2：营养表/配料表<br><input type="file" id="dImg2" accept="image/*"></label></div><div class="bar" style="margin-top:12px"><button class="btn primary" id="dRun">开始识别</button><button class="btn" id="dAi">AI 设置</button></div><p class="sm dim" id="dMsg"></p>`;
+  dlg.innerHTML=`<div class="bar"><h3>📷 双图 AI 识别入库</h3><button class="btn sm" id="dlgClose">关闭</button></div><div class="grid"><label>图 1：包装/实物<br><input type="file" id="dImg1" accept="image/*"></label><label>图 2：营养表/配料表/保质期<br><input type="file" id="dImg2" accept="image/*"></label></div><div class="bar" style="margin-top:12px"><button class="btn primary" id="dRun">开始识别</button><button class="btn" id="dAi">AI 设置</button></div><p class="sm dim" id="dMsg"></p>`;
   dlg.showModal();$('#dlgClose').onclick=closeDlg;$('#dAi').onclick=openAiDialog;
-  $('#dRun').onclick=async()=>{const f1=$('#dImg1').files?.[0],f2=$('#dImg2').files?.[0];if(!f1&&!f2)return $('#dMsg').textContent='请至少选一张图';$('#dMsg').textContent='识别中…';try{const cvs=[];if(f1)cvs.push(await fileToCanvas(f1));if(f2)cvs.push(await fileToCanvas(f2));const txt=await callGeminiMultiVision(cvs,'识别包装与营养表，仅输出JSON：{"name":"","cat":"主食","unit":"pack","unitG":150,"qty":1,"kcal100":0,"p100":0,"c100":0,"f100":0,"fib100":0,"ingredients":""}');const obj=parseJsonLoose(txt);if(!obj)return $('#dMsg').textContent='解析失败';closeDlg();openStockModal({...obj,nutSource:'scanned'})}catch(err){$('#dMsg').textContent='失败：'+err.message}};
+  $('#dRun').onclick=async()=>{const f1=$('#dImg1').files?.[0],f2=$('#dImg2').files?.[0];if(!f1&&!f2)return $('#dMsg').textContent='请至少选一张图';$('#dMsg').textContent='识别中…';try{const cvs=[];if(f1)cvs.push(await fileToCanvas(f1));if(f2)cvs.push(await fileToCanvas(f2));const txt=await callGeminiMultiVision(cvs,'识别包装、营养表与最佳使用期(YYYY-MM-DD)，仅输出JSON：{"name":"","cat":"主食","unit":"pack","unitG":150,"qty":1,"expiry":"","kcal100":0,"p100":0,"c100":0,"f100":0,"fib100":0,"na100":0,"sugar100":0,"ingredients":""}');const obj=parseJsonLoose(txt);if(!obj)return $('#dMsg').textContent='解析失败';closeDlg();openStockModal({...obj,nutSource:'scanned'})}catch(err){$('#dMsg').textContent='失败：'+err.message}};
 }
 
 function openReceiptOcrModal(){
@@ -478,14 +747,14 @@ function openReceiptOcrModal(){
   dlg.innerHTML=`<div class="bar"><h3>🧾 小票 OCR 逐行对账入库</h3><button class="btn sm" id="dlgClose">关闭</button></div><input type="file" id="recFile" accept="image/*"><p class="sm dim" id="recStatus">上传小票后逐行对账。</p><div id="recList"></div><div class="bar" style="margin-top:12px"><button class="btn primary" id="recApply" disabled>确认勾选入库</button></div>`;
   dlg.showModal();$('#dlgClose').onclick=closeDlg;
   $('#recFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;$('#recStatus').textContent='识别中…';try{const cv=await fileToCanvas(f);const txt=await callGeminiMultiVision([cv],'识别小票行项目，仅输出JSON数组：[{"name":"","cat":"干货","unit":"pack","unitG":300,"qty":1}]');const arr=parseJsonLoose(txt);if(!Array.isArray(arr)||!arr.length)return $('#recStatus').textContent='未识别到行项目';lines=arr;$('#recList').innerHTML=lines.map((it,idx)=>`<label class="item-row" style="grid-template-columns:auto 1fr auto"><input type="checkbox" checked data-ridx="${idx}"><span><b>${esc(it.name)}</b> · ${esc(it.cat||'干货')}</span><span class="sm dim">${it.qty||1} × ${it.unitG||300}g</span></label>`).join('');$('#recApply').disabled=false}catch(err){$('#recStatus').textContent='失败：'+err.message}};
-  $('#recApply').onclick=()=>{const checked=[...dlg.querySelectorAll('[data-ridx]:checked')].map(el=>+el.dataset.ridx),changes=[];for(const idx of checked){const it=lines[idx];if(!it?.name)continue;const cat=CATS.includes(it.cat)?it.cat:'干货',unitG=Math.max(1,Number(it.unitG)||300),qty=Math.max(0.1,Number(it.qty)||1),deltaG=+(qty*unitG).toFixed(1);let hit=state.inventory.find(i=>i.cat===cat&&i.name.includes(it.name))||state.inventory.find(i=>i.name.includes(it.name));if(hit)addGramsToItem(hit,deltaG);else state.inventory.push({id:'i_'+Date.now()+'_'+idx,name:it.name,cat,unit:normUnit(it.unit),unitG,qty,usedG:0,kcal100:150,p100:15,c100:15,f100:5,fib100:2,nutSource:'default',ingredients:'小票入库'});changes.push({name:hit?hit.name:it.name,deltaG})}recordMove('小票对账入库',changes);closeDlg();save();toast(`已入库 ${changes.length} 项`)};
+  $('#recApply').onclick=()=>{const checked=[...dlg.querySelectorAll('[data-ridx]:checked')].map(el=>+el.dataset.ridx),changes=[];for(const idx of checked){const it=lines[idx];if(!it?.name)continue;const cat=CATS.includes(it.cat)?it.cat:'干货',unitG=Math.max(1,Number(it.unitG)||300),qty=Math.max(0.1,Number(it.qty)||1),deltaG=+(qty*unitG).toFixed(1);let hit=state.inventory.find(i=>i.cat===cat&&i.name.includes(it.name))||state.inventory.find(i=>i.name.includes(it.name));if(hit)addGramsToItem(hit,deltaG);else state.inventory.push({id:'i_'+Date.now()+'_'+idx,name:it.name,cat,loc:'未分类',expiry:'',unit:normUnit(it.unit),unitG,qty,usedG:0,kcal100:150,p100:15,c100:15,f100:5,fib100:2,na100:0,sugar100:0,nutSource:'default',ingredients:'小票入库'});changes.push({name:hit?hit.name:it.name,deltaG})}recordMove('小票对账入库',changes);closeDlg();save();toast(`已入库 ${changes.length} 项`)};
 }
 
 function openFreezeModal(id){
   const src=state.inventory.find(x=>x.id===id);if(!src)return;const dlg=$('#dlg');
   dlg.innerHTML=`<div class="bar"><h3>冷冻分装 · ${esc(src.name)}</h3><button class="btn sm" id="dlgClose">关闭</button></div><p class="sm dim">可用 ${availG(src)}g · 仅扣动物蛋白，增入「半成品预制菜」。</p><label>名称<br><input id="fName" value="冷冻${esc(src.name.replace(/^新鲜/,''))}半成品" style="width:100%"></label><label style="display:block;margin-top:10px">份数<br><input id="fCount" type="number" value="2" min="1" style="width:100%"></label><label style="display:block;margin-top:10px">每份克重(g)<br><input id="fEach" type="number" value="200" min="50" style="width:100%"></label><button class="btn primary" style="margin-top:12px" id="fSave">确认分装</button>`;
   dlg.showModal();$('#dlgClose').onclick=closeDlg;
-  $('#fSave').onclick=()=>{const cnt=Math.max(1,+$('#fCount').value||1),each=Math.max(50,+$('#fEach').value||200),addG=cnt*each;if(availG(src)<addG)return toast('可用余量不足');addGramsToItem(src,-addG);const dstName=$('#fName').value.trim()||('冷冻'+src.name);let dst=state.inventory.find(x=>x.cat==='半成品预制菜'&&x.name===dstName);if(dst)addGramsToItem(dst,addG);else state.inventory.push({id:'i_'+Date.now(),name:dstName,cat:'半成品预制菜',subType:'meat_cooked',unit:'pack',unitG:each,qty:cnt,usedG:0,kcal100:src.kcal100,p100:src.p100,c100:src.c100,f100:src.f100,fib100:src.fib100??0,nutSource:src.nutSource||'default',ingredients:'由'+src.name+'加工'});state.prepLogs.unshift({src:src.name,dst:dstName,deductG:addG,addG,at:new Date().toLocaleDateString('zh-CN')});recordMove('冷冻分装 · '+dstName,[{name:src.name,deltaG:-addG},{name:dstName,deltaG:addG}]);closeDlg();save();toast('已分装 '+cnt+' 份')};
+  $('#fSave').onclick=()=>{const cnt=Math.max(1,+$('#fCount').value||1),each=Math.max(50,+$('#fEach').value||200),addG=cnt*each;if(availG(src)<addG)return toast('可用余量不足');addGramsToItem(src,-addG);const dstName=$('#fName').value.trim()||('冷冻'+src.name);let dst=state.inventory.find(x=>x.cat==='半成品预制菜'&&x.name===dstName);if(dst)addGramsToItem(dst,addG);else state.inventory.push({id:'i_'+Date.now(),name:dstName,cat:'半成品预制菜',loc:'冰箱冷冻',expiry:'',subType:'meat_cooked',unit:'pack',unitG:each,qty:cnt,usedG:0,kcal100:src.kcal100,p100:src.p100,c100:src.c100,f100:src.f100,fib100:src.fib100??0,na100:src.na100||0,sugar100:src.sugar100||0,nutSource:src.nutSource||'default',ingredients:'由'+src.name+'加工'});state.prepLogs.unshift({src:src.name,dst:dstName,deductG:addG,addG,at:new Date().toLocaleDateString('zh-CN')});recordMove('冷冻分装 · '+dstName,[{name:src.name,deltaG:-addG},{name:dstName,deltaG:addG}]);closeDlg();save();toast('已分装 '+cnt+' 份')};
 }
 
 $('#topTabs').onclick=e=>{const b=e.target.closest('button[data-tab]');if(!b)return;state.tab=b.dataset.tab;save()};
