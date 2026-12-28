@@ -1,41 +1,43 @@
 <!doctype html><html lang="zh-Hans"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>饭搭子 · 家庭库存与配餐</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>饭搭子 · 家庭库存与配餐 (2026-12-28)</title>
 <meta name="theme-color" content="#f5f8f5">
 <style>
 *{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#143d34;background:#f5f8f5;--deep:#134d3b;--leaf:#137354;--dim:#526b61;--line:#dfe7e0;--tint:#e6f4e9;--warn:#7c4700;--warn-bg:#fff3d6;--danger:#991b1b;--danger-bg:#fee2e2}
 button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer;touch-action:manipulation}button{padding:0;background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600}
 input,select,textarea{background:#fff;border:1px solid #c9d7cf;border-radius:12px;padding:9px 12px;min-width:0}
-.wrap{width:min(1140px,93%);margin:auto}
+.wrap{width:min(1160px,93%);margin:auto}
 header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .head{min-height:64px}.brand{font-size:1.25rem;font-weight:850;color:var(--deep)}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px}
 .tabs button{padding:8px 14px;border-radius:999px;background:#eef4f0;color:var(--deep);white-space:nowrap;font-size:.92rem}
 .tabs button.on{background:var(--deep);color:#fff}
-.tool{padding:7px 11px;border-radius:10px;background:#f3f7f4;font-size:.88rem}
+.tool{padding:7px 11px;border-radius:10px;background:#f3f7f4;font-size:.86rem}
 .btn{border:1px solid #c8d9d0;background:#fff;border-radius:12px;padding:9px 14px;min-height:40px}
 .btn.primary{background:var(--deep);color:#fff;border-color:var(--deep)}
 .btn.soft{background:var(--tint);color:var(--deep);border-color:transparent}
 .btn.warn{background:var(--warn-bg);color:var(--warn);border-color:#ebd096}
 .btn.danger{background:var(--danger-bg);color:var(--danger);border-color:#f3b4b4}
-.btn.sm{padding:5px 10px;min-height:32px;font-size:.83rem;border-radius:9px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.btn.sm{padding:5px 10px;min-height:32px;font-size:.82rem;border-radius:9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
 .kpi{background:#f5f9f6;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.kpi b{display:block;font-size:1.2rem;color:var(--deep)}
+.kpi b{display:block;font-size:1.18rem;color:var(--deep)}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
 .cat-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}
-.item-row{display:grid;grid-template-columns:minmax(220px,1.6fr) repeat(3,minmax(95px,.8fr)) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.item-row{display:grid;grid-template-columns:minmax(240px,1.8fr) repeat(3,minmax(90px,.75fr)) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
 .item-row.hit{background:#eef8f1;border-radius:10px;padding:10px}
-.item-row.skip{opacity:.65}
-.dim{color:var(--dim)}.sm{font-size:.85rem}.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.77rem;background:var(--tint);color:var(--deep);margin-right:4px}
+.item-row.skip{opacity:.62}
+.item-row.expired{background:#fff5f5;border-radius:10px;padding:10px}
+.dim{color:var(--dim)}.sm{font-size:.84rem}.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.76rem;background:var(--tint);color:var(--deep);margin:1px 4px 1px 0}
 .pill.warn{background:var(--warn-bg);color:var(--warn)}
 .pill.danger{background:var(--danger-bg);color:var(--danger)}
-.tip-box{background:#f8fbf9;border-left:3px solid var(--leaf);padding:6px 10px;border-radius:6px;font-size:.82rem;color:#274c3f}
+.pill.gray{background:#eef2f0;color:#4b5f57}
+.tip-box{background:#f8fbf9;border-left:3px solid var(--leaf);padding:7px 10px;border-radius:6px;font-size:.82rem;color:#274c3f}
 .tip-box.warn{background:#fffaf0;border-left-color:#d97706;color:#7c4700}
-.recipe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px}
+.recipe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
 .recipe-card{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fcfdfb;display:flex;flex-direction:column;gap:8px}
 .recipe-card.best{border-color:var(--leaf);background:#f3faf5}
-dialog{width:min(94%,660px);border:0;border-radius:20px;padding:20px;box-shadow:0 16px 50px #0d2b2233;max-height:88dvh;overflow:auto}
+dialog{width:min(94%,680px);border:0;border-radius:20px;padding:20px;box-shadow:0 16px 50px #0d2b2233;max-height:88dvh;overflow:auto}
 dialog::backdrop{background:#09221a66}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#143d34;color:#fff;padding:10px 16px;border-radius:999px;z-index:50;font-size:.9rem}
 @media(max-width:780px){.item-row{grid-template-columns:1fr 1fr}.item-row>:last-child{grid-column:1/-1}}
@@ -43,10 +45,11 @@ dialog::backdrop{background:#09221a66}
 <body>
 <header>
   <div class="wrap bar head">
-    <button class="brand" id="goHome">饭搭子</button>
+    <button class="brand" id="goHome">饭搭子 <span class="pill" style="font-weight:600">2026-12-28 实盘</span></button>
     <div class="bar">
       <button class="tool" id="openMovesBtn">流水</button>
       <button class="tool" id="openAiBtn">AI 设置</button>
+      <button class="tool" id="resetSeedBtn">重置 12/28 库存</button>
       <button class="tool" id="exportBtn">导出 JSON</button>
       <label class="tool" style="cursor:pointer">导入 JSON <input type="file" id="importInput" accept=".json" hidden></label>
     </div>
@@ -66,90 +69,60 @@ dialog::backdrop{background:#09221a66}
 
 <script>
 'use strict';
-const STORAGE_KEY='fandazi-v4-state',AI_KEY_STORAGE='fandazi-gemini-key',AI_MODEL_STORAGE='fandazi-gemini-model';
+const STORAGE_KEY='fandazi-v5-20261228',AI_KEY_STORAGE='fandazi-gemini-key',AI_MODEL_STORAGE='fandazi-gemini-model';
 const DEFAULT_AI_MODEL='gemini-2.5-flash';
 const FORBIDDEN_MODEL_RE=/(image|tts|lyria|transcribe|live|embedding|imagen|veo|computer-use|robotics)/i;
-const CATS=['主食','动物蛋白','植物蛋白','蔬菜和菌菇','半成品预制菜','汤底','调味料','干货','健康脂肪','水果','蛋白质配餐与加餐','调味熟菜','果干与莲子','豆制品与毛豆','冷冻主食与半成品','待确认蛋白质'];
-const LOCS=['未分类','冰箱冷藏','冰箱冷冻','灶台调味区','橱柜上层','橱柜中层','橱柜下层','常温储物'];
-const SUBTYPE_LABEL={meat_cooked:'熟食成品',meat_raw:'生肉/轻腌备料',meat_ball:'丸类半成品',carb_prep:'主食半成品',sauce_prep:'冷冻酱汁'};
-const UNIT_NAME={can:'罐',pack:'包/份',g:'克',piece:'个/块'};
-const UNIT_ALIAS={罐:'can',can:'can',包:'pack',份:'pack','包/份':'pack',pack:'pack',克:'g',g:'g',个:'piece',块:'piece','个/块':'piece',piece:'piece'};
+const CATS=['动物蛋白','半成品预制菜','冷冻主食与半成品','主食','蔬菜和菌菇','豆类与豆制品','蛋奶与奶酪','水果','坚果与果干','健康脂肪','菌菇与干货','调味料','营养补剂与纤维'];
+const LOCS=['未分类','冰箱上层冷藏室','冰箱冷冻库上层','冰箱冷冻库第二层','冰箱冷冻柜下层','餐厅小冷冻冰箱','灶台调味区','Pantry cabinet 上层','Pantry 中层','Pantry 下层','常温（冰箱外）'];
+const SUBTYPE_LABEL={meat_cooked:'熟食/即食成品',meat_raw:'生肉/轻腌备料',meat_ball:'丸类半成品',carb_prep:'主食半成品',sauce_prep:'冷冻酱汁'};
+const UNIT_LIST=['袋','罐','瓶','盒','块','个','杯','棵','桶','根','小袋','份','克','毫升'];
 
-const CATALOG_SEED=[
-  ['杂粮饭','主食','pack',180,125,3,26,1,2,5,0.5,'冰箱冷冻'],['全麦卷饼','主食','piece',70,300,9,50,8,7,420,3,'橱柜中层'],['全麦意面','主食','pack',200,350,14,72,2.5,9,10,3,'橱柜上层'],
-  ['荞麦面','主食','pack',180,343,13,72,3.4,10,280,1.5,'橱柜上层'],['钢切燕麦','干货','g',500,380,13,68,7,10,5,1,'橱柜上层'],['藜麦','主食','pack',180,368,14,64,6,7,5,0,'橱柜上层'],
-  ['小米','干货','g',500,378,11,73,4,8.5,5,0,'橱柜上层'],['黑米','干货','g',500,355,9,76,3,5,5,0.5,'橱柜上层'],['糙米','主食','pack',180,365,7.5,76,3,3.6,5,0.5,'橱柜下层'],
-  ['紫米','主食','pack',180,356,8,75,2.5,3,5,0.5,'橱柜上层'],['粉干','主食','pack',150,350,8,78,1,2,20,0,'橱柜上层'],['新鲜鸡胸肉','动物蛋白','pack',500,165,31,0,3.6,0,74,0,'冰箱冷藏'],
-  ['鸡腿肉','动物蛋白','pack',500,145,19,0,7,0,85,0,'冰箱冷藏'],['牛腱','动物蛋白','pack',500,195,28,0,8,0,65,0,'冰箱冷冻'],['牛腩','动物蛋白','pack',500,180,21,0,10,0,68,0,'冰箱冷冻'],
-  ['瘦牛肉末','动物蛋白','pack',400,175,21,0,10,0,70,0,'冰箱冷冻'],['三文鱼排','动物蛋白','pack',300,208,20,0,13,0,59,0,'冰箱冷冻'],['三文鱼罐头','动物蛋白','can',150,184,22,0,10.5,0,320,0,'橱柜中层'],
-  ['淡色金枪鱼罐头','动物蛋白','can',150,116,26,0,1,0,280,0,'橱柜中层'],['鸡蛋','蛋白质配餐与加餐','piece',55,145,13,1,10,0,140,0.5,'冰箱冷藏'],['原味无糖希腊酸奶','蛋白质配餐与加餐','pack',500,65,5,6,2.5,0,40,3.5,'冰箱冷藏'],
-  ['牛奶','蛋白质配餐与加餐','pack',250,50,3.4,5,2,0,44,4.8,'冰箱冷藏'],['杂豆罐头','植物蛋白','can',398,110,7,19,1,6,240,1,'橱柜中层'],['鹰嘴豆罐头','植物蛋白','can',398,139,7,22,2.8,6.4,260,2,'橱柜中层'],
-  ['鲜豆腐','豆制品与毛豆','pack',350,100,11,2,6,1,10,0.5,'冰箱冷藏'],['腐竹','豆制品与毛豆','pack',200,460,45,20,22,3,25,2,'橱柜上层'],['冷冻毛豆','豆制品与毛豆','pack',400,121,12,9,5,5,15,2,'冰箱冷冻'],
-  ['西兰花','蔬菜和菌菇','g',300,34,2.8,7,.4,2.6,33,1.7,'冰箱冷藏'],['菠菜','蔬菜和菌菇','g',250,23,2.9,3.6,.4,2.2,79,0.4,'冰箱冷藏'],['黄瓜','蔬菜和菌菇','g',250,15,.7,3.6,.1,.5,2,1.7,'冰箱冷藏'],
-  ['彩椒','蔬菜和菌菇','g',250,30,1,6,.3,2,4,4.2,'冰箱冷藏'],['白菜','蔬菜和菌菇','g',400,23,1.3,5,.2,2,65,1.2,'冰箱冷藏'],['番茄丁罐头','蔬菜和菌菇','can',398,20,1,4,.2,1.2,130,2.5,'橱柜中层'],
-  ['棕榈心罐头','蔬菜和菌菇','can',225,28,2.5,4.6,.6,2.4,350,1,'橱柜中层'],['鲜蘑菇','蔬菜和菌菇','g',250,22,3,3,.3,1,5,2,'冰箱冷藏'],['白萝卜','蔬菜和菌菇','g',400,18,.6,4,.1,1.6,39,1.9,'冰箱冷藏'],
-  ['红扁豆','干货','g',500,350,25,60,1.5,11,6,2,'橱柜上层'],['干香菇','干货','g',150,296,9.6,75,1,11.5,13,2,'橱柜上层'],['枸杞','果干与莲子','g',200,349,14,77,.4,13,298,45,'橱柜上层'],
-  ['莲子','果干与莲子','g',250,327,18.3,64.3,2.3,10.3,5,2,'橱柜上层'],['橄榄油','健康脂肪','g',500,884,0,0,100,0,0,0,'灶台调味区'],['牛油果','健康脂肪','piece',150,160,2,8.5,14.7,6.7,7,0.7,'常温储物'],
-  ['无盐鸡汤底','汤底','pack',500,15,2,1,.4,0,40,0.5,'橱柜下层'],['生抽与柠檬汁','调味料','g',250,53,8,5,.6,.8,4500,2,'灶台调味区'],['姜','调味料','g',150,80,2,18,.8,2,13,1.7,'冰箱冷藏'],
-  ['蓝莓','水果','g',250,57,.7,14,.3,2.4,1,10,'冰箱冷藏'],['香草腌制鸡胸半成品','半成品预制菜','pack',200,158,29,1,3.5,0,340,0.5,'冰箱冷冻']
-];
+const INITIAL_INVENTORY_20261228=[{"id":"F001","batchId":"F001","labelId":"N001","name":"熟披萨","cat":"主食","loc":"冰箱冷冻库上层","openStatus":"散装","expiry":"","unit":"块","metric":"g","unitG":85.0,"qty":8.0,"usedG":0,"minKeepG":0,"kcal100":311.8,"p100":14.1,"c100":34.7,"f100":13.5,"fib100":1.2,"na100":405.9,"sugar100":1.2,"satF100":4.7,"transF100":0.24,"nutSource":"default","nutBasis":"同类估算","ingredients":"芝士和意式香肠两种，详细配料未核实。","allergen":""},{"id":"F002","batchId":"F002","labelId":"N002","name":"生姜片","cat":"调味料","loc":"冰箱冷冻库上层","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":300.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":80.0,"p100":1.8,"c100":17.8,"f100":0.8,"fib100":2.0,"na100":13.0,"sugar100":1.8,"satF100":0.2,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"生姜","allergen":""},{"id":"F003","batchId":"F003","labelId":"N003","name":"有机毛豆仁","cat":"豆类与豆制品","loc":"冰箱冷冻库上层","openStatus":"未开封","expiry":"2028-06-23","unit":"袋","metric":"g","unitG":1300.0,"qty":2.0,"usedG":0,"minKeepG":0,"kcal100":137.5,"p100":12.5,"c100":8.8,"f100":6.2,"fib100":6.2,"na100":12.5,"sugar100":1.2,"satF100":0.6,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"有机毛豆仁","allergen":"大豆（据配料）"},{"id":"F004","batchId":"F004","labelId":"N004","name":"鲜肉包","cat":"主食","loc":"冰箱冷冻库上层","openStatus":"未开封","expiry":"2027-01-05","unit":"袋","metric":"g","unitG":520.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":244.4,"p100":10.0,"c100":33.3,"f100":7.8,"fib100":1.1,"na100":244.4,"sugar100":2.2,"satF100":2.2,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"面皮含小麦粉、水、糖、泡打粉、酵母。馅料含猪肉、包菜、水、植物油、酱油、糖、面粉、蘑菇提取物、姜、盐、马铃薯淀粉、米酒、芝麻油、鸡粉、谷氨酸钠、白胡椒、葱等。","allergen":"含小麦、大豆、芝麻。可能含蛋和牡蛎。"},{"id":"F005","batchId":"F005","labelId":"N005","name":"小葱碎","cat":"调味料","loc":"冰箱冷冻库上层","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":100.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":32.0,"p100":1.8,"c100":7.4,"f100":0.2,"fib100":2.6,"na100":16.0,"sugar100":2.4,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"小葱","allergen":""},{"id":"F006","batchId":"F006","labelId":"N006","name":"调味三文鱼丁","cat":"动物蛋白","loc":"冰箱冷冻库上层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":125.0,"qty":5.0,"usedG":0,"minKeepG":0,"kcal100":208.0,"p100":18.4,"c100":7.2,"f100":12.0,"fib100":0.8,"na100":408.0,"sugar100":5.6,"satF100":1.6,"transF100":0.0,"nutSource":"default","nutBasis":"同类估算","ingredients":"调味三文鱼，具体酱料待核。","allergen":""},{"id":"F007","batchId":"F007","labelId":"N007","name":"生金枪鱼排","cat":"动物蛋白","loc":"冰箱冷冻库上层","openStatus":"未开封","expiry":"","unit":"块","metric":"g","unitG":150.0,"qty":2.0,"usedG":0,"minKeepG":0,"kcal100":109.0,"p100":24.4,"c100":0.0,"f100":0.5,"fib100":0.0,"na100":45.0,"sugar100":0.0,"satF100":0.2,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"金枪鱼","allergen":""},{"id":"F008","batchId":"F008","labelId":"N008","name":"冷冻虾","cat":"动物蛋白","loc":"冰箱冷冻库上层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":450.0,"qty":2.0,"usedG":0,"minKeepG":0,"kcal100":85.0,"p100":20.1,"c100":0.0,"f100":0.5,"fib100":0.0,"na100":119.0,"sugar100":0.0,"satF100":0.1,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"虾，是否加盐待核。","allergen":""},{"id":"F009","batchId":"F009","labelId":"N009","name":"华夫饼","cat":"主食","loc":"冰箱冷冻库上层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":280.0,"qty":3.0,"usedG":0,"minKeepG":0,"kcal100":257.1,"p100":5.7,"c100":44.3,"f100":7.1,"fib100":1.4,"na100":428.6,"sugar100":5.7,"satF100":1.4,"transF100":0.0,"nutSource":"default","nutBasis":"同类估算","ingredients":"品牌、配料待核。","allergen":""},{"id":"F010","batchId":"F010","labelId":"N010","name":"生紫甘蓝丝","cat":"蔬菜和菌菇","loc":"冰箱冷冻库上层","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":350.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":31.0,"p100":1.4,"c100":7.4,"f100":0.2,"fib100":2.1,"na100":27.0,"sugar100":3.8,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"紫甘蓝","allergen":""},{"id":"F011","batchId":"F011","labelId":"N011","name":"西兰花块","cat":"蔬菜和菌菇","loc":"冰箱冷冻库上层","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":400.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":34.0,"p100":2.8,"c100":6.6,"f100":0.4,"fib100":2.6,"na100":33.0,"sugar100":1.7,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"西兰花","allergen":""},{"id":"F012","batchId":"F012","labelId":"N012","name":"生豌豆","cat":"豆类与豆制品","loc":"冰箱冷冻库上层","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":300.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":77.0,"p100":5.2,"c100":13.6,"f100":0.4,"fib100":4.5,"na100":72.0,"sugar100":5.0,"satF100":0.1,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"豌豆","allergen":""},{"id":"F013","batchId":"F013","labelId":"N013","name":"去皮山药块","cat":"主食","loc":"冰箱冷冻库上层","openStatus":"未开封","expiry":"2027-06-26","unit":"袋","metric":"g","unitG":454.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":58.8,"p100":2.4,"c100":12.9,"f100":0.0,"fib100":0.0,"na100":23.5,"sugar100":1.2,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"去皮山药","allergen":""},{"id":"F014","batchId":"F014","labelId":"N014","name":"黄油块","cat":"健康脂肪","loc":"冰箱冷冻库上层","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":150.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":717.0,"p100":0.9,"c100":0.1,"f100":81.1,"fib100":0.0,"na100":643.0,"sugar100":0.1,"satF100":51.4,"transF100":3.27,"nutSource":"default","nutBasis":"同类估算","ingredients":"黄油，是否含盐待核。","allergen":""},{"id":"F015","batchId":"F015","labelId":"N015","name":"麻辣火锅底料","cat":"调味料","loc":"冰箱冷冻库上层","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":200.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":700.0,"p100":4.0,"c100":10.0,"f100":74.0,"fib100":6.0,"na100":1660.0,"sugar100":2.0,"satF100":34.0,"transF100":3.0,"nutSource":"default","nutBasis":"同类估算","ingredients":"麻辣火锅底料，配料待核。","allergen":""},{"id":"F016","batchId":"F016","labelId":"N016","name":"海湾小扇贝（开封）","cat":"动物蛋白","loc":"冰箱冷冻库第二层","openStatus":"已开封","expiry":"2027-08-04","unit":"袋","metric":"g","unitG":400.0,"qty":0.75,"usedG":0,"minKeepG":0,"kcal100":72.0,"p100":15.2,"c100":2.4,"f100":0.4,"fib100":0.0,"na100":280.0,"sugar100":0.0,"satF100":0.2,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"养殖海湾扇贝、水（4%）","allergen":"扇贝（据配料）"},{"id":"F017","batchId":"F017","labelId":"N016","name":"海湾小扇贝（整袋）","cat":"动物蛋白","loc":"冰箱冷冻库第二层","openStatus":"未开封","expiry":"2027-08-04","unit":"袋","metric":"g","unitG":400.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":72.0,"p100":15.2,"c100":2.4,"f100":0.4,"fib100":0.0,"na100":280.0,"sugar100":0.0,"satF100":0.2,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"养殖海湾扇贝、水（4%）","allergen":"扇贝（据配料）"},{"id":"F018","batchId":"F018","labelId":"N017","name":"大西洋扇贝","cat":"动物蛋白","loc":"冰箱冷冻库第二层","openStatus":"未开封","expiry":"2028-04-12","unit":"袋","metric":"g","unitG":680.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":72.0,"p100":15.2,"c100":2.4,"f100":0.4,"fib100":0.0,"na100":128.0,"sugar100":0.0,"satF100":0.2,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"扇贝","allergen":"扇贝（据配料）"},{"id":"F019","batchId":"F019","labelId":"N018","name":"虱目鱼丸","cat":"半成品预制菜","loc":"冰箱冷冻库第二层","openStatus":"未开封","expiry":"2027-06-22","unit":"盒","metric":"g","unitG":400.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":250.0,"p100":12.5,"c100":10.0,"f100":17.5,"fib100":0.0,"na100":450.0,"sugar100":2.5,"satF100":6.2,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"虱目鱼、大豆油、改性木薯淀粉、蒜、糖、味精、盐、白胡椒、香料、六偏磷酸钠、焦磷酸钠。","allergen":"含鱼和大豆油，可能含甲壳类和软体动物。","subType":"meat_ball"},{"id":"F020","batchId":"F020","labelId":"N019","name":"扇贝圆饼","cat":"动物蛋白","loc":"冰箱冷冻库第二层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":300.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":72.0,"p100":9.6,"c100":0.0,"f100":0.8,"fib100":0.0,"na100":264.0,"sugar100":0.0,"satF100":0.2,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"海湾扇贝、谷氨酰胺转氨酶","allergen":"含扇贝"},{"id":"F021","batchId":"F021","labelId":"N020","name":"生包菜丝","cat":"蔬菜和菌菇","loc":"冰箱冷冻库第二层","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":400.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":25.0,"p100":1.3,"c100":5.8,"f100":0.1,"fib100":2.5,"na100":18.0,"sugar100":3.2,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"包菜","allergen":""},{"id":"F022","batchId":"F022","labelId":"N021","name":"生胡萝卜丝","cat":"蔬菜和菌菇","loc":"冰箱冷冻库第二层","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":300.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":41.0,"p100":0.9,"c100":9.6,"f100":0.2,"fib100":2.8,"na100":69.0,"sugar100":4.7,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"胡萝卜","allergen":""},{"id":"F024","batchId":"F024","labelId":"N023","name":"多谷物酸种面包","cat":"主食","loc":"冰箱冷冻柜下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":550.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":261.5,"p100":9.2,"c100":46.2,"f100":4.6,"fib100":4.6,"na100":338.5,"sugar100":1.5,"satF100":0.6,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"强化小麦粉、水、全粒黑麦酸种、棕亚麻籽、燕麦片、葵花籽、酵母、葡萄干糖浆、小米、海盐、苹果醋、麦麸、发酵小麦淀粉或面粉、金亚麻籽、麦芽大麦粉、柠檬酸、醋、发酵葡萄糖。","allergen":"含小麦、黑麦和大麦，可能含树坚果。"},{"id":"F025","batchId":"F025","labelId":"N024","name":"年糕片","cat":"主食","loc":"冰箱冷冻柜下层","openStatus":"已开封","expiry":"","unit":"袋","metric":"g","unitG":900.0,"qty":0.25,"usedG":0,"minKeepG":0,"kcal100":223.3,"p100":4.7,"c100":50.2,"f100":0.5,"fib100":3.7,"na100":102.3,"sugar100":0.0,"satF100":0.1,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"大米、水、盐、乙醇。","allergen":"标示无麸质，可能含牛奶。"},{"id":"F026","batchId":"F026","labelId":"N025","name":"全麦馒头","cat":"主食","loc":"冰箱冷冻柜下层","openStatus":"散装","expiry":"","unit":"个","metric":"g","unitG":60.0,"qty":7.0,"usedG":0,"minKeepG":0,"kcal100":238.7,"p100":11.2,"c100":44.5,"f100":1.8,"fib100":4.9,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"同类估算","ingredients":"未见原包装。","allergen":""},{"id":"F027","batchId":"F027","labelId":"N026","name":"肉包子","cat":"主食","loc":"冰箱冷冻柜下层","openStatus":"散装","expiry":"","unit":"个","metric":"g","unitG":90.0,"qty":3.0,"usedG":0,"minKeepG":0,"kcal100":244.4,"p100":10.0,"c100":33.3,"f100":7.8,"fib100":1.1,"na100":244.4,"sugar100":2.2,"satF100":2.2,"transF100":0.0,"nutSource":"default","nutBasis":"同类估算","ingredients":"肉馅，其他配料未核实。","allergen":""},{"id":"F028","batchId":"F028","labelId":"N027","name":"迷你黄油牛角包","cat":"主食","loc":"冰箱冷冻柜下层","openStatus":"散装","expiry":"","unit":"个","metric":"g","unitG":25.0,"qty":5.0,"usedG":0,"minKeepG":0,"kcal100":406.0,"p100":8.2,"c100":45.8,"f100":21.0,"fib100":2.6,"na100":384.0,"sugar100":11.3,"satF100":11.7,"transF100":0.0,"nutSource":"default","nutBasis":"同类估算","ingredients":"黄油牛角包，具体配料待核。","allergen":""},{"id":"F029","batchId":"F029","labelId":"N009","name":"华夫饼","cat":"主食","loc":"冰箱冷冻柜下层","openStatus":"待确认","expiry":"","unit":"袋","metric":"g","unitG":280.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":257.1,"p100":5.7,"c100":44.3,"f100":7.1,"fib100":1.4,"na100":428.6,"sugar100":5.7,"satF100":1.4,"transF100":0.0,"nutSource":"default","nutBasis":"同类估算","ingredients":"品牌、配料待核。","allergen":""},{"id":"F030","batchId":"F030","labelId":"N028","name":"熟猪背肉","cat":"半成品预制菜","loc":"冰箱冷冻柜下层","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":400.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":248.0,"p100":27.1,"c100":0.0,"f100":14.7,"fib100":0.0,"na100":0.0,"sugar100":0.0,"satF100":5.6,"transF100":0.0,"nutSource":"default","nutBasis":"同类估算","ingredients":"猪背肉，调味料及做法未知。","allergen":"","subType":"meat_cooked"},{"id":"F031","batchId":"F031","labelId":"N029","name":"白萝卜块","cat":"蔬菜和菌菇","loc":"冰箱冷冻柜下层","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":600.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":18.0,"p100":0.6,"c100":4.1,"f100":0.1,"fib100":1.6,"na100":21.0,"sugar100":2.5,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"白萝卜","allergen":""},{"id":"F032","batchId":"F032","labelId":"N030","name":"熟卤鸡腿","cat":"半成品预制菜","loc":"冰箱冷冻柜下层","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":300.0,"qty":2.0,"usedG":0,"minKeepG":0,"kcal100":204.0,"p100":25.3,"c100":0.0,"f100":10.6,"fib100":0.0,"na100":0.0,"sugar100":0.0,"satF100":2.9,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"鸡腿、卤料，具体配方未知。","allergen":"","subType":"meat_cooked"},{"id":"F033","batchId":"F033","labelId":"N031","name":"烤熟鸡胸肉","cat":"半成品预制菜","loc":"冰箱冷冻柜下层","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":400.0,"qty":2.0,"usedG":0,"minKeepG":0,"kcal100":165.0,"p100":31.0,"c100":0.0,"f100":3.6,"fib100":0.0,"na100":0.0,"sugar100":0.0,"satF100":1.0,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"鸡胸肉，调味料未知。","allergen":"","subType":"meat_cooked"},{"id":"F034","batchId":"F034","labelId":"N032","name":"生牛肉末","cat":"动物蛋白","loc":"冰箱冷冻柜下层","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":400.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":215.0,"p100":18.6,"c100":0.0,"f100":15.0,"fib100":0.0,"na100":66.0,"sugar100":0.0,"satF100":5.7,"transF100":0.86,"nutSource":"default","nutBasis":"食材估算","ingredients":"牛肉末","allergen":""},{"id":"F035","batchId":"F035","labelId":"N033","name":"生猪肉末","cat":"动物蛋白","loc":"冰箱冷冻柜下层","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":450.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":218.0,"p100":18.0,"c100":0.0,"f100":16.0,"fib100":0.0,"na100":68.0,"sugar100":0.0,"satF100":4.9,"transF100":0.12,"nutSource":"default","nutBasis":"食材估算","ingredients":"猪肉末","allergen":""},{"id":"F036","batchId":"F036","labelId":"N034","name":"生猪肉丝","cat":"动物蛋白","loc":"冰箱冷冻柜下层","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":300.0,"qty":2.0,"usedG":0,"minKeepG":0,"kcal100":109.0,"p100":20.9,"c100":0.0,"f100":2.2,"fib100":0.0,"na100":53.0,"sugar100":0.0,"satF100":0.7,"transF100":0.02,"nutSource":"default","nutBasis":"食材估算","ingredients":"猪肉丝","allergen":""},{"id":"F037","batchId":"F037","labelId":"N035","name":"生去皮鸡腿肉","cat":"动物蛋白","loc":"冰箱冷冻柜下层","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":400.0,"qty":5.0,"usedG":0,"minKeepG":0,"kcal100":121.0,"p100":19.7,"c100":0.0,"f100":4.1,"fib100":0.0,"na100":95.0,"sugar100":0.0,"satF100":1.1,"transF100":0.02,"nutSource":"default","nutBasis":"食材估算","ingredients":"去皮鸡腿肉","allergen":""},{"id":"F038","batchId":"F038","labelId":"N010","name":"生紫甘蓝丝","cat":"蔬菜和菌菇","loc":"冰箱冷冻柜下层","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":350.0,"qty":0.5,"usedG":0,"minKeepG":0,"kcal100":31.0,"p100":1.4,"c100":7.4,"f100":0.2,"fib100":2.1,"na100":27.0,"sugar100":3.8,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"紫甘蓝","allergen":""},{"id":"F039","batchId":"F039","labelId":"N035","name":"生去皮鸡腿肉","cat":"动物蛋白","loc":"餐厅小冷冻冰箱","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":400.0,"qty":2.0,"usedG":0,"minKeepG":0,"kcal100":121.0,"p100":19.7,"c100":0.0,"f100":4.1,"fib100":0.0,"na100":95.0,"sugar100":0.0,"satF100":1.1,"transF100":0.02,"nutSource":"default","nutBasis":"食材估算","ingredients":"去皮鸡腿肉","allergen":""},{"id":"F040","batchId":"F040","labelId":"N036","name":"生青豌豆","cat":"豆类与豆制品","loc":"餐厅小冷冻冰箱","openStatus":"未开封","expiry":"2028-04-07","unit":"袋","metric":"g","unitG":2000.0,"qty":5.0,"usedG":0,"minKeepG":0,"kcal100":70.6,"p100":4.7,"c100":14.1,"f100":0.4,"fib100":4.7,"na100":105.9,"sugar100":4.7,"satF100":0.1,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"青豌豆。","allergen":""},{"id":"F041","batchId":"F041","labelId":"N037","name":"生虾（开背去虾线）","cat":"动物蛋白","loc":"餐厅小冷冻冰箱","openStatus":"未开封","expiry":"","unit":"小袋","metric":"g","unitG":455.0,"qty":4.0,"usedG":0,"minKeepG":0,"kcal100":72.0,"p100":13.6,"c100":0.8,"f100":1.2,"fib100":0.0,"na100":384.0,"sugar100":0.0,"satF100":0.2,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"可见虾、盐，配料表右侧未拍全。","allergen":"含虾（甲壳类）。"},{"id":"F042","batchId":"F042","labelId":"N038","name":"年糕条","cat":"主食","loc":"餐厅小冷冻冰箱","openStatus":"未开封","expiry":"2026-12-10","unit":"袋","metric":"g","unitG":900.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":223.3,"p100":4.7,"c100":50.2,"f100":0.5,"fib100":3.7,"na100":102.3,"sugar100":0.0,"satF100":0.1,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"大米、水、盐、乙醇。","allergen":"标示无麸质，可能含牛奶。"},{"id":"F043","batchId":"F043","labelId":"N039","name":"冷冻生乌冬面","cat":"主食","loc":"餐厅小冷冻冰箱","openStatus":"已开封","expiry":"","unit":"份","metric":"g","unitG":230.0,"qty":5.0,"usedG":0,"minKeepG":0,"kcal100":139.1,"p100":3.5,"c100":30.4,"f100":0.4,"fib100":2.2,"na100":156.5,"sugar100":0.4,"satF100":0.1,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"小麦粉、水、改性木薯淀粉、盐。","allergen":"含小麦。"},{"id":"F044","batchId":"F044","labelId":"N040","name":"法棍","cat":"主食","loc":"餐厅小冷冻冰箱","openStatus":"散装","expiry":"","unit":"个","metric":"g","unitG":80.0,"qty":5.0,"usedG":0,"minKeepG":0,"kcal100":272.0,"p100":10.8,"c100":51.9,"f100":2.4,"fib100":2.2,"na100":602.0,"sugar100":4.6,"satF100":0.5,"transF100":0.0,"nutSource":"default","nutBasis":"同类估算","ingredients":"未见原包装。","allergen":""},{"id":"F045","batchId":"F045","labelId":"N041","name":"香蕉","cat":"水果","loc":"常温（冰箱外）","openStatus":"散装","expiry":"","unit":"根","metric":"g","unitG":118.0,"qty":7.0,"usedG":0,"minKeepG":0,"kcal100":89.0,"p100":1.1,"c100":22.8,"f100":0.3,"fib100":2.6,"na100":1.0,"sugar100":12.2,"satF100":0.1,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"香蕉","allergen":""},{"id":"F046","batchId":"F046","labelId":"N042","name":"日本小红薯","cat":"主食","loc":"常温（冰箱外）","openStatus":"散装","expiry":"","unit":"个","metric":"g","unitG":100.0,"qty":12.0,"usedG":0,"minKeepG":0,"kcal100":126.0,"p100":1.2,"c100":31.9,"f100":0.2,"fib100":2.2,"na100":11.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"日本小红薯","allergen":""},{"id":"F047","batchId":"F047","labelId":"N043","name":"小白洋葱头","cat":"蔬菜和菌菇","loc":"常温（冰箱外）","openStatus":"散装","expiry":"","unit":"个","metric":"g","unitG":80.0,"qty":7.0,"usedG":0,"minKeepG":0,"kcal100":40.0,"p100":1.1,"c100":9.3,"f100":0.1,"fib100":1.7,"na100":4.0,"sugar100":4.2,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"小白洋葱头","allergen":""},{"id":"F048","batchId":"F048","labelId":"N044","name":"菠萝","cat":"水果","loc":"常温（冰箱外）","openStatus":"散装","expiry":"","unit":"个","metric":"g","unitG":800.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":50.0,"p100":0.5,"c100":13.1,"f100":0.1,"fib100":1.4,"na100":1.0,"sugar100":9.8,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"菠萝","allergen":""},{"id":"F049","batchId":"F049","labelId":"N045","name":"大号牛油果","cat":"水果","loc":"常温（冰箱外）","openStatus":"散装","expiry":"","unit":"个","metric":"g","unitG":180.0,"qty":4.0,"usedG":0,"minKeepG":0,"kcal100":160.0,"p100":2.0,"c100":8.5,"f100":14.7,"fib100":6.7,"na100":7.0,"sugar100":0.7,"satF100":2.1,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"大号牛油果","allergen":""},{"id":"F050","batchId":"F050","labelId":"N046","name":"小牛油果","cat":"水果","loc":"冰箱上层冷藏室","openStatus":"散装","expiry":"","unit":"个","metric":"g","unitG":90.0,"qty":13.0,"usedG":0,"minKeepG":0,"kcal100":160.0,"p100":2.0,"c100":8.5,"f100":14.7,"fib100":6.7,"na100":7.0,"sugar100":0.7,"satF100":2.1,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"小牛油果","allergen":""},{"id":"F051","batchId":"F051","labelId":"N047","name":"苹果","cat":"水果","loc":"冰箱上层冷藏室","openStatus":"散装","expiry":"","unit":"个","metric":"g","unitG":180.0,"qty":6.0,"usedG":0,"minKeepG":0,"kcal100":52.0,"p100":0.3,"c100":13.8,"f100":0.2,"fib100":2.4,"na100":1.0,"sugar100":10.4,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"苹果","allergen":""},{"id":"F052","batchId":"F052","labelId":"N048","name":"大号丰水梨","cat":"水果","loc":"冰箱上层冷藏室","openStatus":"散装","expiry":"","unit":"个","metric":"g","unitG":320.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":42.0,"p100":0.5,"c100":10.6,"f100":0.2,"fib100":3.6,"na100":0.0,"sugar100":7.0,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"大号丰水梨","allergen":""},{"id":"F053","batchId":"F053","labelId":"N049","name":"橘子","cat":"水果","loc":"冰箱上层冷藏室","openStatus":"散装","expiry":"","unit":"个","metric":"g","unitG":80.0,"qty":17.0,"usedG":0,"minKeepG":0,"kcal100":53.0,"p100":0.8,"c100":13.3,"f100":0.3,"fib100":1.8,"na100":2.0,"sugar100":10.6,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"橘子","allergen":""},{"id":"F054","batchId":"F054","labelId":"N050","name":"橙子","cat":"水果","loc":"冰箱上层冷藏室","openStatus":"散装","expiry":"","unit":"个","metric":"g","unitG":150.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":47.0,"p100":0.9,"c100":11.8,"f100":0.1,"fib100":2.4,"na100":0.0,"sugar100":9.3,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"橙子","allergen":""},{"id":"F055","batchId":"F055","labelId":"N051","name":"石榴","cat":"水果","loc":"冰箱上层冷藏室","openStatus":"散装","expiry":"","unit":"个","metric":"g","unitG":180.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":83.0,"p100":1.7,"c100":18.7,"f100":1.2,"fib100":4.0,"na100":3.0,"sugar100":13.7,"satF100":0.1,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"石榴","allergen":""},{"id":"F056","batchId":"F056","labelId":"N052","name":"混合坚果籽酱","cat":"健康脂肪","loc":"冰箱上层冷藏室","openStatus":"已开封","expiry":"2027-07-24","unit":"罐","metric":"g","unitG":765.0,"qty":0.75,"usedG":0,"minKeepG":0,"kcal100":600.0,"p100":20.0,"c100":20.0,"f100":53.3,"fib100":6.7,"na100":0.0,"sugar100":6.7,"satF100":6.7,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"干烤杏仁、干烤腰果、干烤南瓜籽、奇亚籽、亚麻籽。","allergen":"含杏仁、腰果，可能含其他树坚果。"},{"id":"F057","batchId":"F057","labelId":"N053","name":"韩式白菜泡菜","cat":"蔬菜和菌菇","loc":"冰箱上层冷藏室","openStatus":"已开封","expiry":"2027-02-11","unit":"罐","metric":"g","unitG":1500.0,"qty":0.667,"usedG":0,"minKeepG":0,"kcal100":33.3,"p100":3.3,"c100":6.7,"f100":0.0,"fib100":3.3,"na100":633.3,"sugar100":3.3,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"大白菜、萝卜、米糊（水、米粉）、海带酱（海带提取物、山梨糖醇）、辣椒粉、蒜、发酵鳀鱼酱（鳀鱼、盐）、盐、韩式大葱、洋葱、韭菜、发酵虾酱（虾、盐）、乳酸菌、姜。","allergen":"含鳀鱼、虾。标示无麸质。"},{"id":"F058","batchId":"F058","labelId":"N054","name":"有机亚麻籽粉","cat":"坚果与果干","loc":"冰箱上层冷藏室","openStatus":"已开封","expiry":"2027-05-14","unit":"袋","metric":"g","unitG":340.0,"qty":0.75,"usedG":0,"minKeepG":0,"kcal100":500.0,"p100":20.0,"c100":30.0,"f100":40.0,"fib100":20.0,"na100":33.3,"sugar100":3.3,"satF100":5.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"有机亚麻籽粉。","allergen":"可能含小麦。"},{"id":"F059","batchId":"F059","labelId":"N055","name":"旧庄特级蚝油","cat":"调味料","loc":"冰箱上层冷藏室","openStatus":"已开封","expiry":"2029-03-11","unit":"瓶","metric":"g","unitG":510.0,"qty":0.5,"usedG":0,"minKeepG":0,"kcal100":157.9,"p100":5.3,"c100":31.6,"f100":0.0,"fib100":0.0,"na100":4368.4,"sugar100":21.1,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"蚝汁（牡蛎、水、盐）、糖、水、谷氨酸钠、盐、改性玉米淀粉、小麦粉、焦糖色。","allergen":"含牡蛎和小麦。"},{"id":"F060","batchId":"F060","labelId":"N056","name":"风味豆豉油辣椒","cat":"调味料","loc":"冰箱上层冷藏室","openStatus":"已开封","expiry":"2027-09-06","unit":"瓶","metric":"g","unitG":280.0,"qty":1.5,"usedG":0,"minKeepG":0,"kcal100":600.0,"p100":13.3,"c100":16.7,"f100":55.0,"fib100":8.3,"na100":2016.7,"sugar100":1.7,"satF100":10.0,"transF100":0.83,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"同款配料参考 Walmart Canada。大豆油、辣椒、豆豉、盐、糖、谷氨酸钠。","allergen":"参考配料含大豆，实物过敏原声明未拍到。"},{"id":"F061","batchId":"F061","labelId":"N057","name":"有机减钠味噌","cat":"调味料","loc":"冰箱上层冷藏室","openStatus":"已开封","expiry":"2027-01-15","unit":"盒","metric":"g","unitG":375.0,"qty":0.75,"usedG":0,"minKeepG":0,"kcal100":166.7,"p100":13.3,"c100":13.3,"f100":6.7,"fib100":6.7,"na100":3333.3,"sugar100":6.7,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"过滤水、有机大豆、有机大米、盐、有机酒精。","allergen":"含大豆。"},{"id":"F062","batchId":"F062","labelId":"N058","name":"芥末红皮土豆沙拉","cat":"半成品预制菜","loc":"冰箱上层冷藏室","openStatus":"已开封","expiry":"2027-01-20","unit":"盒","metric":"g","unitG":2300.0,"qty":0.75,"usedG":0,"minKeepG":0,"kcal100":164.3,"p100":1.4,"c100":20.0,"f100":9.3,"fib100":1.4,"na100":442.9,"sugar100":5.0,"satF100":1.4,"transF100":0.14,"nutSource":"default","nutBasis":"同款参考","ingredients":"红皮土豆、蛋黄酱（大豆油、水、蛋黄、醋、盐）、糖、腌黄瓜、芹菜、调制芥末酱（水、醋、芥末籽、盐、糖、大豆油、姜黄、红椒粉、蒜粉、香料、黄原胶、胭脂树橙、柠檬酸、天然香料）、胡萝卜、洋葱、盐、醋、水、第戎芥末酱（醋、水、芥末籽、盐、白葡萄酒、柠檬酸、酒石酸、香料）、改性玉米淀粉、黑胡椒、山梨酸钾、苯甲酸钠、脱水欧芹、莳萝、黄原胶、柠檬酸、胭脂树橙。","allergen":"配料含蛋黄、芥末籽及大豆油。","subType":"meat_cooked"},{"id":"F063","batchId":"F063","labelId":"N059","name":"小磨香油","cat":"健康脂肪","loc":"常温（冰箱外）","openStatus":"已开封","expiry":"2029-01-14","unit":"瓶","metric":"mL","unitG":217.0,"qty":0.5,"usedG":0,"minKeepG":0,"kcal100":866.7,"p100":0.0,"c100":0.0,"f100":93.3,"fib100":0.0,"na100":0.0,"sugar100":0.0,"satF100":13.3,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"芝麻油。","allergen":"含芝麻。"},{"id":"F064","batchId":"F064","labelId":"N060","name":"特级初榨橄榄油","cat":"健康脂肪","loc":"常温（冰箱外）","openStatus":"已开封","expiry":"2028-08-26","unit":"瓶","metric":"mL","unitG":250.0,"qty":0.95,"usedG":0,"minKeepG":0,"kcal100":800.0,"p100":0.0,"c100":0.0,"f100":90.0,"fib100":0.0,"na100":0.0,"sugar100":0.0,"satF100":20.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"特级初榨橄榄油。","allergen":""},{"id":"F065","batchId":"F065","labelId":"N061","name":"三年陈酿老陈醋","cat":"调味料","loc":"常温（冰箱外）","openStatus":"已开封","expiry":"","unit":"瓶","metric":"mL","unitG":500.0,"qty":0.75,"usedG":0,"minKeepG":0,"kcal100":33.3,"p100":6.7,"c100":6.7,"f100":0.0,"fib100":0.0,"na100":900.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"水、高粱、大麦、豌豆、麸皮、食盐。","allergen":"含大麦（麸质）。"},{"id":"F066","batchId":"F066","labelId":"N062","name":"老抽王","cat":"调味料","loc":"冰箱上层冷藏室","openStatus":"已开封","expiry":"2028-04-08","unit":"瓶","metric":"mL","unitG":500.0,"qty":0.75,"usedG":0,"minKeepG":0,"kcal100":133.3,"p100":6.7,"c100":20.0,"f100":0.0,"fib100":0.0,"na100":9333.3,"sugar100":6.7,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"非转基因大豆等（背面未拍全）。","allergen":"含大豆（据正面标示）。"},{"id":"F067","batchId":"F067","labelId":"N063","name":"花雕料酒","cat":"调味料","loc":"常温（冰箱外）","openStatus":"已开封","expiry":"","unit":"瓶","metric":"mL","unitG":750.0,"qty":0.1,"usedG":0,"minKeepG":0,"kcal100":120.0,"p100":2.0,"c100":4.0,"f100":0.0,"fib100":0.0,"na100":540.0,"sugar100":2.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"黄酒、食盐（1.5%）、焦糖色。","allergen":"含小麦制品。"},{"id":"F068","batchId":"F068","labelId":"N064","name":"喜马拉雅粉盐（加碘）","cat":"调味料","loc":"常温（冰箱外）","openStatus":"已开封","expiry":"2028-08-05","unit":"瓶","metric":"g","unitG":380.0,"qty":0.95,"usedG":0,"minKeepG":0,"kcal100":0.0,"p100":0.0,"c100":0.0,"f100":0.0,"fib100":0.0,"na100":38800.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"同类估算","ingredients":"喜马拉雅粉盐（加碘）。","allergen":""},{"id":"F069","batchId":"F069","labelId":"N065","name":"蒜粒（蒜粉）（2.5 kg 大罐）","cat":"调味料","loc":"Pantry cabinet 上层","openStatus":"已开封","expiry":"2028-09-08","unit":"瓶","metric":"g","unitG":2500.0,"qty":0.75,"usedG":0,"minKeepG":0,"kcal100":0.0,"p100":20.0,"c100":0.0,"f100":0.0,"fib100":0.0,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"蒜粒（Granulated garlic）。","allergen":""},{"id":"F070","batchId":"F070","labelId":"N066","name":"纯黑胡椒粉（1.9 kg 大罐）","cat":"调味料","loc":"Pantry cabinet 上层","openStatus":"已开封","expiry":"2027-05-30","unit":"罐","metric":"g","unitG":1900.0,"qty":0.75,"usedG":0,"minKeepG":0,"kcal100":0.0,"p100":20.0,"c100":0.0,"f100":0.0,"fib100":0.0,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"黑胡椒粉（Ground black pepper）。","allergen":""},{"id":"F071","batchId":"F071","labelId":"N067","name":"肉桂粉（1.6 kg 大罐）","cat":"调味料","loc":"Pantry cabinet 上层","openStatus":"已开封","expiry":"2028-06-12","unit":"瓶","metric":"g","unitG":1600.0,"qty":0.75,"usedG":0,"minKeepG":0,"kcal100":0.0,"p100":0.0,"c100":0.0,"f100":0.0,"fib100":0.0,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"肉桂粉（Ground cinnamon）。","allergen":""},{"id":"F072","batchId":"F072","labelId":"N068","name":"整颗生腰果","cat":"坚果与果干","loc":"Pantry cabinet 上层","openStatus":"未开封","expiry":"2027-11-21","unit":"袋","metric":"g","unitG":1000.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":550.0,"p100":17.5,"c100":30.0,"f100":42.5,"fib100":2.5,"na100":12.5,"sugar100":5.0,"satF100":7.5,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"腰果（Cashews）。","allergen":"可能含花生、其他树坚果及其衍生物。"},{"id":"F073","batchId":"F073","labelId":"N069","name":"乳清蛋白粉（香草味）","cat":"营养补剂与纤维","loc":"Pantry cabinet 上层","openStatus":"已开封","expiry":"2026-06-01","unit":"罐","metric":"g","unitG":725.0,"qty":0.75,"usedG":0,"minKeepG":0,"kcal100":379.3,"p100":82.8,"c100":6.9,"f100":3.4,"fib100":0.0,"na100":310.3,"sugar100":3.4,"satF100":1.4,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"蛋白混合物（分离/浓缩/水解乳清蛋白）、天然香料、瓜尔胶、甜叶菊叶提取物、盐、葵花籽卵磷脂。","allergen":"含牛奶；可能含芝麻、花生、树坚果、大豆、蛋、鱼/甲壳/软体动物油及小麦制品。"},{"id":"F074","batchId":"F074","labelId":"N070","name":"玉米片","cat":"主食","loc":"Pantry cabinet 上层","openStatus":"散装","expiry":"","unit":"袋","metric":"g","unitG":700.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":366.7,"p100":6.7,"c100":86.7,"f100":0.0,"fib100":3.3,"na100":666.7,"sugar100":6.7,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"同类估算","ingredients":"未见外盒配料表。","allergen":""},{"id":"F075","batchId":"F075","labelId":"N071","name":"金枪鱼玉米沙拉罐头","cat":"动物蛋白","loc":"Pantry 中层","openStatus":"已开封","expiry":"2029-04-30","unit":"罐","metric":"g","unitG":160.0,"qty":3.0,"usedG":0,"minKeepG":0,"kcal100":187.5,"p100":8.8,"c100":8.8,"f100":13.8,"fib100":2.5,"na100":325.0,"sugar100":2.5,"satF100":1.6,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"甜玉米、金枪鱼（鲣鱼）、玉米油、胡萝卜、豌豆、黑橄榄、柠檬汁、盐、天然香料。","allergen":"含鱼；可能含小麦、大麦、燕麦。"},{"id":"F076","batchId":"F076","labelId":"N072","name":"熟白芝麻","cat":"坚果与果干","loc":"Pantry 中层","openStatus":"待确认","expiry":"","unit":"袋","metric":"g","unitG":1000.0,"qty":0.75,"usedG":0,"minKeepG":0,"kcal100":566.7,"p100":20.0,"c100":23.3,"f100":46.7,"fib100":20.0,"na100":0.0,"sugar100":0.0,"satF100":8.3,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"白芝麻。","allergen":"含芝麻。"},{"id":"F077","batchId":"F077","labelId":"N073","name":"核桃仁（玻璃密封罐）","cat":"坚果与果干","loc":"Pantry 中层","openStatus":"散装","expiry":"","unit":"罐","metric":"g","unitG":300.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":653.3,"p100":15.3,"c100":13.7,"f100":65.3,"fib100":6.7,"na100":2.0,"sugar100":2.7,"satF100":6.0,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"核桃仁。","allergen":"含树坚果（核桃）。"},{"id":"F078","batchId":"F078","labelId":"N074","name":"玉米片（玻璃密封罐）","cat":"主食","loc":"Pantry 中层","openStatus":"散装","expiry":"","unit":"罐","metric":"g","unitG":300.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":366.7,"p100":6.7,"c100":86.7,"f100":0.0,"fib100":3.3,"na100":666.7,"sugar100":6.7,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"同类估算","ingredients":"未见外盒配料表。","allergen":""},{"id":"F079","batchId":"F079","labelId":"N075","name":"有机罗汉果赤藓糖醇代糖","cat":"调味料","loc":"Pantry 中层","openStatus":"已开封","expiry":"2028-12-29","unit":"袋","metric":"g","unitG":1360.0,"qty":0.9,"usedG":0,"minKeepG":0,"kcal100":0.0,"p100":0.0,"c100":100.0,"f100":0.0,"fib100":0.0,"na100":125.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"有机赤藓糖醇、有机罗汉果提取物。","allergen":""},{"id":"F080","batchId":"F080","labelId":"N076","name":"有机葡萄干","cat":"坚果与果干","loc":"Pantry 中层","openStatus":"已开封","expiry":"2027-08-26","unit":"袋","metric":"g","unitG":907.0,"qty":0.8,"usedG":0,"minKeepG":0,"kcal100":300.0,"p100":2.5,"c100":77.5,"f100":0.2,"fib100":5.0,"na100":25.0,"sugar100":65.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"有机葡萄干。","allergen":""},{"id":"F081","batchId":"F081","labelId":"N077","name":"有机洋车前子壳粉","cat":"营养补剂与纤维","loc":"Pantry 中层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":1000.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":375.0,"p100":2.5,"c100":100.0,"f100":0.0,"fib100":75.0,"na100":375.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"有机洋车前子壳粉（Organic psyllium husk powder）。","allergen":"可能含花生、树坚果、大豆。"},{"id":"F082","batchId":"F082","labelId":"N078","name":"调味鸡胸肉块罐头","cat":"半成品预制菜","loc":"Pantry 中层","openStatus":"未开封","expiry":"","unit":"罐","metric":"g","unitG":196.0,"qty":12.0,"usedG":0,"minKeepG":0,"kcal100":109.1,"p100":21.8,"c100":0.0,"f100":1.8,"fib100":0.0,"na100":345.5,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"鸡胸肉、水、调味料（盐、改性玉米淀粉、磷酸钠、鸡汤、天然香料）。","allergen":"未见明确过敏原声明（据配料表）。","subType":"meat_cooked"},{"id":"F083","batchId":"F083","labelId":"N079","name":"有机番茄丁罐头（无添加盐）","cat":"蔬菜和菌菇","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"罐","metric":"mL","unitG":796.0,"qty":3.0,"usedG":0,"minKeepG":0,"kcal100":20.0,"p100":0.8,"c100":4.8,"f100":0.3,"fib100":0.8,"na100":4.0,"sugar100":2.4,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"有机番茄丁、有机番茄汁、氯化钙、柠檬酸。","allergen":""},{"id":"F084","batchId":"F084","labelId":"N080","name":"有机绿豆","cat":"豆类与豆制品","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":800.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":342.9,"p100":25.7,"c100":62.9,"f100":0.0,"fib100":14.3,"na100":0.0,"sugar100":2.9,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"有机绿豆。","allergen":"可能含大豆。"},{"id":"F085","batchId":"F085","labelId":"N081","name":"有机荞麦","cat":"主食","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":454.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":333.3,"p100":13.3,"c100":71.1,"f100":3.3,"fib100":8.9,"na100":0.0,"sugar100":0.0,"satF100":0.7,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Great Value","allergen":""},{"id":"F086","batchId":"F086","labelId":"N082","name":"有机藜麦","cat":"主食","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":400.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":355.6,"p100":11.1,"c100":71.1,"f100":3.3,"fib100":6.7,"na100":0.0,"sugar100":2.2,"satF100":0.4,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Great Value","allergen":""},{"id":"F087","batchId":"F087","labelId":"N083","name":"优质黑种米（Riceberry 米）","cat":"主食","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":1000.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":355.6,"p100":6.7,"c100":77.8,"f100":2.2,"fib100":6.7,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / MariGold","allergen":""},{"id":"F088","batchId":"F088","labelId":"N084","name":"干枸杞","cat":"坚果与果干","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":227.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":250.0,"p100":2.5,"c100":60.0,"f100":0.0,"fib100":2.5,"na100":0.0,"sugar100":20.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 金谷牌 Kingo","allergen":""},{"id":"F089","batchId":"F089","labelId":"N085","name":"红豆（小豆）","cat":"豆类与豆制品","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":907.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":342.9,"p100":20.0,"c100":62.9,"f100":0.6,"fib100":14.3,"na100":5.7,"sugar100":5.7,"satF100":0.3,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Shirakiku","allergen":""},{"id":"F090","batchId":"F090","labelId":"N085","name":"红豆（小豆，开封）","cat":"豆类与豆制品","loc":"Pantry 下层","openStatus":"已开封","expiry":"","unit":"袋","metric":"g","unitG":907.0,"qty":0.85,"usedG":0,"minKeepG":0,"kcal100":342.9,"p100":20.0,"c100":62.9,"f100":0.6,"fib100":14.3,"na100":5.7,"sugar100":5.7,"satF100":0.3,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Shirakiku","allergen":""},{"id":"F091","batchId":"F091","labelId":"N077","name":"有机洋车前子壳粉","cat":"营养补剂与纤维","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":1000.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":375.0,"p100":2.5,"c100":100.0,"f100":0.0,"fib100":75.0,"na100":375.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"有机洋车前子壳粉（Organic psyllium husk powder）。","allergen":"可能含花生、树坚果、大豆。"},{"id":"F092","batchId":"F092","labelId":"N086","name":"有机黑豆","cat":"豆类与豆制品","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":400.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":400.0,"p100":42.9,"c100":31.4,"f100":11.4,"fib100":14.3,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Uncle T Food","allergen":""},{"id":"F093","batchId":"F093","labelId":"N087","name":"有机红豆","cat":"豆类与豆制品","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":800.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":342.9,"p100":20.0,"c100":62.9,"f100":0.0,"fib100":14.3,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Uncle T Food","allergen":""},{"id":"F094","batchId":"F094","labelId":"N088","name":"有机薏米","cat":"主食","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":400.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":350.0,"p100":12.5,"c100":70.0,"f100":2.5,"fib100":2.5,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Uncle T Food","allergen":""},{"id":"F095","batchId":"F095","labelId":"N089","name":"有机黄豆","cat":"豆类与豆制品","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":400.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":400.0,"p100":35.0,"c100":35.0,"f100":12.5,"fib100":15.0,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Uncle T Food","allergen":""},{"id":"F096","batchId":"F096","labelId":"N090","name":"干莲子","cat":"坚果与果干","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":227.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":320.0,"p100":14.0,"c100":60.0,"f100":2.0,"fib100":4.0,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Uncle T Food","allergen":""},{"id":"F097","batchId":"F097","labelId":"N090","name":"江西干莲子","cat":"坚果与果干","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":227.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":320.0,"p100":14.0,"c100":60.0,"f100":2.0,"fib100":4.0,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Uncle T Food","allergen":""},{"id":"F098","batchId":"F098","labelId":"N091","name":"去壳分瓣绿豆（开封）","cat":"豆类与豆制品","loc":"Pantry 下层","openStatus":"已开封","expiry":"","unit":"袋","metric":"g","unitG":907.0,"qty":0.85,"usedG":0,"minKeepG":0,"kcal100":314.3,"p100":25.7,"c100":57.1,"f100":1.4,"fib100":14.3,"na100":0.0,"sugar100":0.0,"satF100":0.6,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Sir","allergen":""},{"id":"F099","batchId":"F099","labelId":"N092","name":"烤无盐大豆（熟黄豆零食）","cat":"豆类与豆制品","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":1000.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":500.0,"p100":35.7,"c100":32.1,"f100":25.0,"fib100":14.3,"na100":0.0,"sugar100":7.1,"satF100":3.6,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Yupik","allergen":""},{"id":"F100","batchId":"F100","labelId":"N093","name":"龙口粉丝","cat":"主食","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":500.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":339.3,"p100":0.0,"c100":85.7,"f100":0.0,"fib100":1.8,"na100":17.9,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 谷欣 Guxin","allergen":""},{"id":"F101","batchId":"F101","labelId":"N094","name":"意大利直身面（No. 4 Spaghetti）","cat":"主食","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":500.0,"qty":2.0,"usedG":0,"minKeepG":0,"kcal100":341.2,"p100":11.8,"c100":70.6,"f100":1.2,"fib100":2.4,"na100":0.0,"sugar100":2.4,"satF100":0.2,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Antonio Amato","allergen":""},{"id":"F102","batchId":"F102","labelId":"N095","name":"元支腐竹（干豆皮卷）","cat":"豆类与豆制品","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":170.0,"qty":2.0,"usedG":0,"minKeepG":0,"kcal100":476.0,"p100":50.0,"c100":18.0,"f100":24.0,"fib100":4.0,"na100":144.0,"sugar100":2.0,"satF100":4.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 荃美 China Maid","allergen":""},{"id":"F103","batchId":"F103","labelId":"N096","name":"庆元茶花菇（干香菇）","cat":"菌菇与干货","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":454.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":266.7,"p100":20.0,"c100":60.0,"f100":0.0,"fib100":33.3,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / T&T 大统华","allergen":""},{"id":"F104","batchId":"F104","labelId":"N097","name":"五常黑米","cat":"主食","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":1816.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":369.0,"p100":6.6,"c100":78.6,"f100":2.6,"fib100":0.0,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 谷欣 Guxin","allergen":""},{"id":"F105","batchId":"F105","labelId":"N098","name":"有机血紫米","cat":"主食","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":1816.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":340.0,"p100":9.2,"c100":72.0,"f100":2.5,"fib100":0.0,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Juliang","allergen":""},{"id":"F106","batchId":"F106","labelId":"N099","name":"红壳谷黄小米","cat":"主食","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":1816.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":362.0,"p100":11.2,"c100":72.7,"f100":2.4,"fib100":0.0,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 谷欣 Guxin","allergen":""},{"id":"F107","batchId":"F107","labelId":"N100","name":"红薯宽粉","cat":"主食","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":400.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":387.5,"p100":0.0,"c100":0.0,"f100":0.0,"fib100":1.2,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Sweet Potato Vermicelli","allergen":""},{"id":"F108","batchId":"F108","labelId":"N101","name":"元枝腐竹（亿贝牌）","cat":"豆类与豆制品","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":340.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":460.0,"p100":42.0,"c100":18.0,"f100":24.0,"fib100":2.0,"na100":60.0,"sugar100":1.6,"satF100":4.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 億貝牌 Y&B Brand","allergen":""},{"id":"F109","batchId":"F109","labelId":"N102","name":"特级元枝腐竹（FoodieJoie）","cat":"豆类与豆制品","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":340.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":480.0,"p100":46.0,"c100":22.0,"f100":24.0,"fib100":1.2,"na100":80.0,"sugar100":4.0,"satF100":6.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / FOODIEJOIE","allergen":""},{"id":"F110","batchId":"F110","labelId":"N103","name":"精选宽叶海带（昆布）","cat":"菌菇与干货","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":150.0,"qty":2.0,"usedG":0,"minKeepG":0,"kcal100":490.0,"p100":15.0,"c100":39.5,"f100":0.0,"fib100":5.0,"na100":2250.0,"sugar100":5.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 古早味 Heritage Delicinova","allergen":""},{"id":"F111","batchId":"F111","labelId":"N104","name":"无核鸡心枣（干红枣）","cat":"坚果与果干","loc":"Pantry 下层","openStatus":"已开封","expiry":"","unit":"袋","metric":"g","unitG":500.0,"qty":0.5,"usedG":0,"minKeepG":0,"kcal100":300.0,"p100":2.5,"c100":70.0,"f100":0.0,"fib100":5.0,"na100":0.0,"sugar100":57.5,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 金谷牌 Kingo Brand","allergen":""},{"id":"F112","batchId":"F112","labelId":"N105","name":"格鲁耶尔奶酪","cat":"蛋奶与奶酪","loc":"冰箱上层冷藏室","openStatus":"未开封","expiry":"","unit":"块","metric":"g","unitG":450.0,"qty":2.0,"usedG":0,"minKeepG":0,"kcal100":400.0,"p100":26.7,"c100":0.0,"f100":33.3,"fib100":0.0,"na100":600.0,"sugar100":0.0,"satF100":20.0,"transF100":1.33,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Swiss Knight","allergen":""},{"id":"F113","batchId":"F113","labelId":"N106","name":"五香素鹅","cat":"豆类与豆制品","loc":"冰箱上层冷藏室","openStatus":"未开封","expiry":"","unit":"块","metric":"g","unitG":350.0,"qty":2.0,"usedG":0,"minKeepG":0,"kcal100":170.5,"p100":18.2,"c100":3.4,"f100":10.2,"fib100":1.1,"na100":727.3,"sugar100":1.1,"satF100":1.7,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 丰业","allergen":""},{"id":"F114","batchId":"F114","labelId":"N107","name":"丹麦蓝纹奶酪碎","cat":"蛋奶与奶酪","loc":"冰箱上层冷藏室","openStatus":"未开封","expiry":"","unit":"盒","metric":"g","unitG":113.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":400.0,"p100":16.7,"c100":0.0,"f100":36.7,"fib100":0.0,"na100":1266.7,"sugar100":0.0,"satF100":23.3,"transF100":1.33,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Castello","allergen":""},{"id":"F115","batchId":"F115","labelId":"N108","name":"日式蛋黄酱","cat":"调味料","loc":"冰箱上层冷藏室","openStatus":"已开封","expiry":"","unit":"瓶","metric":"mL","unitG":710.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":666.7,"p100":2.7,"c100":0.0,"f100":80.0,"fib100":0.0,"na100":766.7,"sugar100":0.0,"satF100":13.3,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Kewpie","allergen":""},{"id":"F116","batchId":"F116","labelId":"N109","name":"熏素鸡","cat":"豆类与豆制品","loc":"冰箱上层冷藏室","openStatus":"未开封","expiry":"","unit":"块","metric":"g","unitG":400.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":145.0,"p100":15.0,"c100":4.0,"f100":8.0,"fib100":1.5,"na100":15.0,"sugar100":0.0,"satF100":1.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 丰业","allergen":""},{"id":"F117","batchId":"F117","labelId":"N110","name":"低脂花色切达奶酪","cat":"蛋奶与奶酪","loc":"冰箱上层冷藏室","openStatus":"已开封","expiry":"","unit":"块","metric":"g","unitG":400.0,"qty":0.333,"usedG":0,"minKeepG":0,"kcal100":300.0,"p100":30.0,"c100":3.3,"f100":16.7,"fib100":0.0,"na100":700.0,"sugar100":0.0,"satF100":11.7,"transF100":0.67,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Armstrong","allergen":""},{"id":"F118","batchId":"F118","labelId":"N111","name":"上海菜苗","cat":"蔬菜和菌菇","loc":"冰箱上层冷藏室","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":500.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":13.0,"p100":1.5,"c100":2.2,"f100":0.2,"fib100":1.0,"na100":65.0,"sugar100":1.2,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"食材估算 / 上海青","allergen":""},{"id":"F119","batchId":"F119","labelId":"N112","name":"娃娃菜","cat":"蔬菜和菌菇","loc":"冰箱上层冷藏室","openStatus":"未开封","expiry":"","unit":"棵","metric":"g","unitG":200.0,"qty":3.0,"usedG":0,"minKeepG":0,"kcal100":16.0,"p100":1.2,"c100":3.2,"f100":0.2,"fib100":1.2,"na100":9.0,"sugar100":1.4,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"食材估算 / 大白菜","allergen":""},{"id":"F120","batchId":"F120","labelId":"N113","name":"五香豆腐卷","cat":"豆类与豆制品","loc":"冰箱上层冷藏室","openStatus":"未开封","expiry":"","unit":"块","metric":"g","unitG":350.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":225.9,"p100":34.1,"c100":12.5,"f100":4.4,"fib100":0.1,"na100":0.0,"sugar100":5.9,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 丰业","allergen":""},{"id":"F121","batchId":"F121","labelId":"N004","name":"鲜肉包","cat":"主食","loc":"冰箱冷冻库上层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":520.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":244.4,"p100":10.0,"c100":33.3,"f100":7.8,"fib100":1.1,"na100":244.4,"sugar100":2.2,"satF100":2.2,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"面皮含小麦粉、水、糖、泡打粉、酵母。馅料含猪肉、包菜、水、植物油、酱油、糖、面粉、蘑菇提取物、姜、盐、马铃薯淀粉、米酒、芝麻油、鸡粉、谷氨酸钠、白胡椒、葱等。","allergen":"含小麦、大豆、芝麻。可能含蛋和牡蛎。"},{"id":"F123","batchId":"F123","labelId":"N115","name":"滑豆腐（中硬）","cat":"豆类与豆制品","loc":"冰箱上层冷藏室","openStatus":"未开封","expiry":"","unit":"盒","metric":"g","unitG":454.0,"qty":2.0,"usedG":0,"minKeepG":0,"kcal100":52.9,"p100":7.1,"c100":2.4,"f100":2.4,"fib100":1.2,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 顶好天然","allergen":""},{"id":"F124","batchId":"F124","labelId":"N116","name":"有机特硬豆腐","cat":"豆类与豆制品","loc":"冰箱上层冷藏室","openStatus":"未开封","expiry":"","unit":"盒","metric":"g","unitG":454.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":94.1,"p100":11.8,"c100":1.2,"f100":4.7,"fib100":1.2,"na100":0.0,"sugar100":0.0,"satF100":0.6,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Kirkland","allergen":""},{"id":"F125","batchId":"F125","labelId":"N117","name":"有机豆瓣酱","cat":"调味料","loc":"冰箱上层冷藏室","openStatus":"已开封","expiry":"","unit":"盒","metric":"g","unitG":800.0,"qty":0.75,"usedG":0,"minKeepG":0,"kcal100":0.0,"p100":0.0,"c100":0.0,"f100":0.0,"fib100":0.0,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"default","nutBasis":"待核实","ingredients":"待核实 / 禾然有机","allergen":""},{"id":"F126","batchId":"F126","labelId":"N118","name":"芥蓝苗（暂定）","cat":"蔬菜和菌菇","loc":"冰箱上层冷藏室","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":500.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":26.0,"p100":1.2,"c100":4.7,"f100":0.8,"fib100":2.6,"na100":7.0,"sugar100":0.9,"satF100":0.1,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"食材估算 / 生芥蓝","allergen":""},{"id":"F127","batchId":"F127","labelId":"N119","name":"大号白壳鸡蛋","cat":"蛋奶与奶酪","loc":"冰箱上层冷藏室","openStatus":"散装","expiry":"","unit":"个","metric":"g","unitG":52.5,"qty":67.0,"usedG":0,"minKeepG":315,"kcal100":152.4,"p100":12.4,"c100":1.0,"f100":10.5,"fib100":0.0,"na100":123.8,"sugar100":0.0,"satF100":3.3,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Burnbrae Farms","allergen":""},{"id":"F128","batchId":"F128","labelId":"N120","name":"含糖希腊酸奶","cat":"蛋奶与奶酪","loc":"冰箱上层冷藏室","openStatus":"未开封","expiry":"","unit":"杯","metric":"g","unitG":100.0,"qty":20.0,"usedG":0,"minKeepG":400,"kcal100":90.0,"p100":8.0,"c100":10.2,"f100":2.6,"fib100":0.0,"na100":27.5,"sugar100":9.0,"satF100":1.5,"transF100":0.0,"nutSource":"scanned","nutBasis":"标签均值","ingredients":"标签均值 / Oikos 原箱","allergen":""},{"id":"F129","batchId":"F129","labelId":"N125","name":"孜然粉","cat":"调味料","loc":"灶台调味区","openStatus":"未开封","expiry":"","unit":"瓶","metric":"g","unitG":26.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":375.0,"p100":18.0,"c100":44.0,"f100":22.0,"fib100":11.0,"na100":168.0,"sugar100":2.2,"satF100":1.6,"transF100":0.0,"nutSource":"default","nutBasis":"食材估算","ingredients":"食材估算 / 孜然","allergen":""},{"id":"F130","batchId":"F130","labelId":"N126","name":"柠檬胡椒调味盐","cat":"调味料","loc":"灶台调味区","openStatus":"未开封","expiry":"","unit":"瓶","metric":"g","unitG":100.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":0.0,"p100":0.0,"c100":0.0,"f100":0.0,"fib100":0.0,"na100":23000.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Encore Gourmet","allergen":""},{"id":"F131","batchId":"F131","labelId":"N127","name":"红椒粉（Paprika）","cat":"调味料","loc":"灶台调味区","openStatus":"未开封","expiry":"","unit":"瓶","metric":"g","unitG":62.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":0.0,"p100":20.0,"c100":0.0,"f100":20.0,"fib100":0.0,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Encore Gourmet","allergen":""},{"id":"F132","batchId":"F132","labelId":"N128","name":"青柠辣椒调味粉","cat":"调味料","loc":"灶台调味区","openStatus":"未开封","expiry":"","unit":"瓶","metric":"g","unitG":150.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":140.0,"p100":6.0,"c100":40.0,"f100":3.0,"fib100":19.0,"na100":15280.0,"sugar100":9.0,"satF100":1.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / La Anita","allergen":""},{"id":"F133","batchId":"F133","labelId":"N129","name":"生抽（纯酿头道酱油）","cat":"调味料","loc":"灶台调味区","openStatus":"已开封","expiry":"","unit":"瓶","metric":"mL","unitG":480.0,"qty":0.333,"usedG":0,"minKeepG":0,"kcal100":117.1,"p100":11.0,"c100":18.0,"f100":0.0,"fib100":0.0,"na100":6330.0,"sugar100":13.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 海天老字号 480 mL","allergen":""},{"id":"F134","batchId":"F134","labelId":"N130","name":"有机苹果醋","cat":"调味料","loc":"灶台调味区","openStatus":"已开封","expiry":"","unit":"瓶","metric":"mL","unitG":946.0,"qty":0.529,"usedG":0,"minKeepG":0,"kcal100":0.0,"p100":0.0,"c100":0.0,"f100":0.0,"fib100":0.0,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Bragg 946 mL","allergen":""},{"id":"F135","batchId":"F135","labelId":"N131","name":"葱姜料酒","cat":"调味料","loc":"灶台调味区","openStatus":"已开封","expiry":"","unit":"瓶","metric":"mL","unitG":500.0,"qty":0.9,"usedG":0,"minKeepG":0,"kcal100":10.0,"p100":0.0,"c100":1.0,"f100":0.0,"fib100":0.0,"na100":420.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 千禾 500 mL","allergen":""},{"id":"F136","batchId":"F136","labelId":"N132","name":"咖喱粉","cat":"调味料","loc":"灶台调味区","openStatus":"已开封","expiry":"","unit":"袋","metric":"g","unitG":100.0,"qty":0.9,"usedG":0,"minKeepG":0,"kcal100":300.0,"p100":10.0,"c100":100.0,"f100":10.0,"fib100":0.0,"na100":2500.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Red Club 100 g","allergen":""},{"id":"F137","batchId":"F137","labelId":"N133","name":"阳江豆豉","cat":"调味料","loc":"灶台调味区","openStatus":"已开封","expiry":"","unit":"袋","metric":"g","unitG":250.0,"qty":0.8,"usedG":0,"minKeepG":0,"kcal100":0.0,"p100":4.0,"c100":0.0,"f100":0.0,"fib100":2.0,"na100":710.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 珠江桥牌 250 g","allergen":""},{"id":"F138","batchId":"F138","labelId":"N134","name":"碎红辣椒（辣椒碎）","cat":"调味料","loc":"灶台调味区","openStatus":"未开封","expiry":"","unit":"瓶","metric":"g","unitG":283.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":0.0,"p100":0.0,"c100":0.0,"f100":0.0,"fib100":0.0,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Kirkland Signature 283 g","allergen":""},{"id":"F139","batchId":"F139","labelId":"N135","name":"飞鱼高汤粉（颗粒）","cat":"调味料","loc":"灶台调味区","openStatus":"未开封","expiry":"","unit":"瓶","metric":"g","unitG":110.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":166.7,"p100":13.3,"c100":33.3,"f100":0.0,"fib100":0.0,"na100":16000.0,"sugar100":6.7,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / YOUKI 110 g","allergen":""},{"id":"F140","batchId":"F140","labelId":"N136","name":"加碘细海盐","cat":"调味料","loc":"灶台调味区","openStatus":"未开封","expiry":"","unit":"瓶","metric":"g","unitG":850.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":0.0,"p100":0.0,"c100":0.0,"f100":0.0,"fib100":0.0,"na100":38000.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Kirkland Signature 850 g","allergen":""},{"id":"F141","batchId":"F141","labelId":"N137","name":"荞麦面（干挂面）","cat":"主食","loc":"灶台调味区","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":1000.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":350.0,"p100":14.0,"c100":72.0,"f100":1.0,"fib100":0.0,"na100":560.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 美林 MERILIN 1000 g","allergen":""},{"id":"F142","batchId":"F142","labelId":"N138","name":"金标米醋","cat":"调味料","loc":"灶台调味区","openStatus":"已开封","expiry":"","unit":"瓶","metric":"mL","unitG":450.0,"qty":0.6,"usedG":0,"minKeepG":0,"kcal100":106.7,"p100":0.0,"c100":26.7,"f100":0.0,"fib100":0.0,"na100":1120.0,"sugar100":6.7,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 海天 450 mL","allergen":""},{"id":"F143","batchId":"F143","labelId":"N139","name":"原酿减盐头抽","cat":"调味料","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"瓶","metric":"mL","unitG":500.0,"qty":2.0,"usedG":0,"minKeepG":0,"kcal100":133.3,"p100":6.7,"c100":26.7,"f100":0.0,"fib100":0.0,"na100":4733.3,"sugar100":26.7,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 李锦记 500 mL","allergen":""},{"id":"F144","batchId":"F144","labelId":"N140","name":"有机优质酱油","cat":"调味料","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"瓶","metric":"mL","unitG":500.0,"qty":2.0,"usedG":0,"minKeepG":0,"kcal100":66.7,"p100":13.3,"c100":6.7,"f100":0.0,"fib100":0.0,"na100":6866.7,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 李锦记 500 mL","allergen":""},{"id":"F145","batchId":"F145","labelId":"N141","name":"精制料酒","cat":"调味料","loc":"Pantry 下层","openStatus":"已开封","expiry":"","unit":"桶","metric":"mL","unitG":1750.0,"qty":0.55,"usedG":0,"minKeepG":0,"kcal100":0.0,"p100":0.0,"c100":0.0,"f100":0.0,"fib100":0.0,"na100":270.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 王致和 1750 mL","allergen":""},{"id":"F146","batchId":"F146","labelId":"N142","name":"镇江香醋","cat":"调味料","loc":"Pantry 下层","openStatus":"已开封","expiry":"","unit":"桶","metric":"mL","unitG":3000.0,"qty":0.55,"usedG":0,"minKeepG":0,"kcal100":33.3,"p100":0.0,"c100":0.0,"f100":3.3,"fib100":0.0,"na100":200.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 恒顺 3000 mL","allergen":""},{"id":"F147","batchId":"F147","labelId":"N143","name":"昆布汁（3 倍浓缩）","cat":"调味料","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"瓶","metric":"mL","unitG":500.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":133.3,"p100":6.7,"c100":26.7,"f100":0.0,"fib100":0.0,"na100":4000.0,"sugar100":26.7,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Yamasa ヤマサ 500 mL","allergen":""},{"id":"F148","batchId":"F148","labelId":"N130","name":"有机苹果醋","cat":"调味料","loc":"Pantry 下层","openStatus":"未开封","expiry":"2031-06-15","unit":"瓶","metric":"mL","unitG":946.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":0.0,"p100":0.0,"c100":0.0,"f100":0.0,"fib100":0.0,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Bragg 946 mL","allergen":""},{"id":"F149","batchId":"F149","labelId":"N144","name":"沙茶酱","cat":"调味料","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"罐","metric":"g","unitG":737.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":750.0,"p100":10.0,"c100":15.0,"f100":70.0,"fib100":5.0,"na100":475.0,"sugar100":0.0,"satF100":15.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 牛頭牌 Bull Head 737 g","allergen":""},{"id":"F150","batchId":"F150","labelId":"N145","name":"玉米淀粉","cat":"调味料","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"罐","metric":"g","unitG":1000.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":375.0,"p100":0.0,"c100":87.5,"f100":0.0,"fib100":0.0,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Fleischmann's 1000 g","allergen":""},{"id":"F151","batchId":"F151","labelId":"N146","name":"特级清淡橄榄油","cat":"健康脂肪","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"瓶","metric":"mL","unitG":3000.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":800.0,"p100":0.0,"c100":0.0,"f100":90.0,"fib100":0.0,"na100":0.0,"sugar100":0.0,"satF100":15.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / Bertolli 3000 mL","allergen":""},{"id":"F152","batchId":"F152","labelId":"N147","name":"干辣椒","cat":"调味料","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":454.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":324.0,"p100":10.6,"c100":69.9,"f100":5.8,"fib100":28.7,"na100":91.0,"sugar100":41.1,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / FOODIEJOIE 454 g","allergen":""},{"id":"F153","batchId":"F153","labelId":"N148","name":"黑云耳","cat":"菌菇与干货","loc":"Pantry 下层","openStatus":"未开封","expiry":"","unit":"袋","metric":"g","unitG":200.0,"qty":1.0,"usedG":0,"minKeepG":0,"kcal100":150.0,"p100":5.0,"c100":0.0,"f100":0.0,"fib100":5.0,"na100":0.0,"sugar100":0.0,"satF100":0.0,"transF100":0.0,"nutSource":"scanned","nutBasis":"实物标签","ingredients":"实物标签 / 永隆兴特撰 200 g","allergen":""}];
 
 const PREP_TEMPLATES=[
-  {name:'卤牛肉',cat:'半成品预制菜',subType:'meat_cooked',unit:'pack',unitG:200,qty:2,kcal100:195,p100:28,c100:2,f100:8,fib100:0,na100:480,sugar100:1,loc:'冰箱冷冻',note:'整锅卤好分盒冻，切片复热'},
-  {name:'卤鸡腿',cat:'半成品预制菜',subType:'meat_cooked',unit:'piece',unitG:180,qty:3,kcal100:185,p100:23,c100:2,f100:9,fib100:0,na100:460,sugar100:1,loc:'冰箱冷冻',note:'卤熟冷冻，加热即食'},
-  {name:'鸡丝',cat:'半成品预制菜',subType:'meat_cooked',unit:'pack',unitG:150,qty:3,kcal100:165,p100:31,c100:0,f100:3.6,fib100:0,na100:120,sugar100:0,loc:'冰箱冷冻',note:'适合冷餐、卷饼、拌饭'},
-  {name:'熟鸡胸肉',cat:'半成品预制菜',subType:'meat_cooked',unit:'pack',unitG:180,qty:2,kcal100:160,p100:30,c100:0,f100:3.2,fib100:0,na100:110,sugar100:0,loc:'冰箱冷冻',note:'低脂高蛋白，适合快手补蛋白'},
-  {name:'番茄肉酱',cat:'半成品预制菜',subType:'meat_cooked',unit:'pack',unitG:220,qty:2,kcal100:135,p100:10,c100:10,f100:6,fib100:2,na100:350,sugar100:4,loc:'冰箱冷冻',note:'拌全麦意面或做底酱'},
-  {name:'台湾卤肉',cat:'半成品预制菜',subType:'meat_cooked',unit:'pack',unitG:180,qty:2,kcal100:260,p100:18,c100:6,f100:18,fib100:0,na100:520,sugar100:3.5,loc:'冰箱冷冻',note:'少糖卤制分盒冻，配杂粮饭'},
-  {name:'红烧牛肉',cat:'半成品预制菜',subType:'meat_cooked',unit:'pack',unitG:220,qty:2,kcal100:200,p100:22,c100:5,f100:11,fib100:1,na100:490,sugar100:2.5,loc:'冰箱冷冻',note:'炖煮入味，可做汤面或盖饭'},
-  {name:'鱼肉丸',cat:'半成品预制菜',subType:'meat_ball',unit:'pack',unitG:200,qty:2,kcal100:120,p100:13,c100:10,f100:3,fib100:0,na100:420,sugar100:1.5,loc:'冰箱冷冻',note:'汤面/麻辣烫直接下锅'},
-  {name:'鸡肉丸',cat:'半成品预制菜',subType:'meat_ball',unit:'pack',unitG:200,qty:2,kcal100:145,p100:17,c100:8,f100:5,fib100:0,na100:390,sugar100:1,loc:'冰箱冷冻',note:'高蛋白丸类，适合炖煮'},
-  {name:'猪肉丸',cat:'半成品预制菜',subType:'meat_ball',unit:'pack',unitG:200,qty:2,kcal100:190,p100:15,c100:7,f100:11,fib100:0,na100:450,sugar100:1.5,loc:'冰箱冷冻',note:'汤锅/蔬菜煲直接煮熟'},
-  {name:'照烧鸡胸轻腌料',cat:'半成品预制菜',subType:'meat_raw',unit:'pack',unitG:200,qty:2,kcal100:155,p100:28,c100:2,f100:3.5,fib100:0,na100:380,sugar100:2,loc:'冰箱冷冻',note:'生肉轻腌分装，现煎/空炸更嫩'},
-  {name:'咖喱鸡块轻腌料',cat:'半成品预制菜',subType:'meat_raw',unit:'pack',unitG:200,qty:2,kcal100:170,p100:24,c100:2,f100:7,fib100:0,na100:320,sugar100:1,loc:'冰箱冷冻',note:'鸡腿切块轻腌，现煮咖喱'},
-  {name:'羊肉焖饭备料块',cat:'半成品预制菜',subType:'meat_raw',unit:'pack',unitG:200,qty:2,kcal100:205,p100:20,c100:0,f100:14,fib100:0,na100:260,sugar100:0,loc:'冰箱冷冻',note:'去膻切块冷冻，与杂粮饭分开存'},
-  {name:'冷冻杂粮饭',cat:'冷冻主食与半成品',subType:'carb_prep',unit:'pack',unitG:180,qty:4,kcal100:125,p100:3,c100:26,f100:1,fib100:2,na100:5,sugar100:0.5,loc:'冰箱冷冻',note:'熟饭平铺快冷冷冻'},
-  {name:'半熟意大利面',cat:'冷冻主食与半成品',subType:'carb_prep',unit:'pack',unitG:180,qty:3,kcal100:155,p100:5.5,c100:31,f100:1,fib100:3,na100:10,sugar100:1,loc:'冰箱冷冻',note:'比包装少煮1-2分钟过凉冻'},
-  {name:'冷冻熟燕麦粥',cat:'冷冻主食与半成品',subType:'carb_prep',unit:'pack',unitG:200,qty:2,kcal100:95,p100:3.5,c100:17,f100:1.5,fib100:2,na100:10,sugar100:0.5,loc:'冰箱冷冻',note:'原味基底，复热后加奶/果'},
-  {name:'冷冻照烧汁',cat:'调味料',subType:'sauce_prep',unit:'pack',unitG:60,qty:3,kcal100:145,p100:2,c100:32,f100:0.5,fib100:0,na100:1800,sugar100:22,loc:'冰箱冷冻',note:'减糖版料包，复热加水调稀'},
-  {name:'冷冻糖醋汁',cat:'调味料',subType:'sauce_prep',unit:'pack',unitG:60,qty:2,kcal100:135,p100:1,c100:31,f100:0.2,fib100:0,na100:900,sugar100:24,loc:'冰箱冷冻',note:'酸甜料包，收汁时加入'},
-  {name:'冷冻姜葱汁',cat:'调味料',subType:'sauce_prep',unit:'pack',unitG:50,qty:3,kcal100:280,p100:2,c100:6,f100:28,fib100:0.5,na100:1100,sugar100:1,loc:'冰箱冷冻',note:'建议出锅后拌入，防久煮发苦'}
+  {name:'卤牛肉',cat:'半成品预制菜',subType:'meat_cooked',unit:'份',metric:'g',unitG:200,qty:2,kcal100:195,p100:28,c100:2,f100:8,fib100:0,na100:480,sugar100:1,satF100:3,loc:'冰箱冷冻柜下层',ingredients:'整锅卤好分盒冻，切片复热'},
+  {name:'番茄肉酱（无盐番茄底）',cat:'半成品预制菜',subType:'meat_cooked',unit:'份',metric:'g',unitG:220,qty:2,kcal100:135,p100:11,c100:8,f100:6,fib100:2,na100:180,sugar100:3,satF100:2,loc:'冰箱冷冻柜下层',ingredients:'用无添加盐番茄丁+生牛肉末慢煮，控钠'},
+  {name:'减盐照烧鸡腿轻腌料',cat:'半成品预制菜',subType:'meat_raw',unit:'份',metric:'g',unitG:200,qty:3,kcal100:155,p100:20,c100:3,f100:7,fib100:0,na100:290,sugar100:1,satF100:2,loc:'冰箱冷冻柜下层',ingredients:'用原酿减盐头抽+罗汉果代糖腌制，现煎/空炸'},
+  {name:'冷冻黑米小米杂粮饭',cat:'冷冻主食与半成品',subType:'carb_prep',unit:'份',metric:'g',unitG:180,qty:4,kcal100:128,p100:3.2,c100:26,f100:1,fib100:2.2,na100:5,sugar100:0.4,satF100:0.2,loc:'冰箱冷冻库上层',ingredients:'五常黑米+黄小米+黑种米蒸熟分装冷冻'},
+  {name:'冷冻姜葱蒜万能低钠料',cat:'调味料',subType:'sauce_prep',unit:'份',metric:'g',unitG:50,qty:3,kcal100:240,p100:2,c100:6,f100:24,fib100:0.5,na100:350,sugar100:1,satF100:3,loc:'冰箱冷冻库上层',ingredients:'生姜片+小葱碎+橄榄油少盐调制'}
 ];
 
 const RECIPE_CATS=['意面与凉面','全麦卷饼','杂粮饭','营养碗','燕麦与粥','汤面与麻辣烫','炖菜与主菜','饼与特色餐'];
 const MEMBERS={jing:{name:'Jing',kcal:1750,p:110,c:175,f:58},leo:{name:'Leo',kcal:2250,p:140,c:235,f:72},jacob:{name:'Jacob',kcal:1950,p:95,c:230,f:65},jason:{name:'Jason',kcal:1400,p:65,c:175,f:46}};
 const SLOT_W={breakfast:.25,lunch:.40,dinner:.35},SLOT_NAME={breakfast:'早餐',lunch:'午餐',dinner:'晚餐'},MODE_NAME={cold:'学校冷餐',warm:'保温午餐',hot:'在家热吃'};
 
+// 24 recipes directly matched to the real 2026-12-28 household inventory
 const CLASSIC_RECIPES=[
-  {id:'r_p1',cat:'意面与凉面',title:'柠檬金枪鱼蔬菜意面',tag:'冷餐友好 · 15分钟内',modes:['cold','warm','hot'],slots:['lunch','dinner'],kcal:510,p:36,c:58,f:14,steps:'全麦意面煮熟过凉或温拌，金枪鱼罐头沥干，加柠檬汁、黄瓜与彩椒拌匀。',items:[{cat:'主食',kw:'全麦意面',g:140,u:'pack'},{cat:'动物蛋白',kw:'金枪鱼',g:150,u:'can'},{cat:'蔬菜和菌菇',kw:'黄瓜',g:100,u:'g'}]},
-  {id:'r_p2',cat:'意面与凉面',title:'芝麻鸡丝冷拌荞麦面',tag:'学校带饭 · 低钠清爽',modes:['cold','warm'],slots:['lunch'],kcal:505,p:39,c:54,f:14,steps:'荞麦面煮熟过凉，熟鸡丝撕细，与胡萝卜丝、黄瓜丝淋少量生抽、醋与薄层芝麻酱拌匀。',items:[{cat:'主食',kw:'荞麦面',g:140,u:'pack'},{cat:'半成品预制菜',kw:'鸡胸',g:150,u:'pack'},{cat:'蔬菜和菌菇',kw:'黄瓜',g:100,u:'g'},{cat:'健康脂肪',kw:'油',g:8,u:'g'}]},
-  {id:'r_p3',cat:'意面与凉面',title:'番茄杂豆牛肉酱全麦意面',tag:'可冷冻备餐 · 高纤',modes:['warm','hot'],slots:['lunch','dinner'],kcal:590,p:39,c:68,f:17,steps:'番茄丁与杂豆、牛肉末慢煮成酱，拌入全麦意面，撒黑胡椒。',items:[{cat:'主食',kw:'全麦意面',g:140,u:'pack'},{cat:'植物蛋白',kw:'杂豆',g:150,u:'can'},{cat:'蔬菜和菌菇',kw:'番茄',g:130,u:'g'}]},
-  {id:'r_w1',cat:'全麦卷饼',title:'三文鱼罐头牛油果生菜卷',tag:'学校带饭 · 15分钟内',modes:['cold','warm'],slots:['breakfast','lunch'],kcal:490,p:31,c:44,f:20,steps:'三文鱼罐头沥干压松，牛油果抹低钠全麦卷饼，夹入生菜与黄瓜条卷紧。',items:[{cat:'动物蛋白',kw:'三文鱼罐头',g:150,u:'can'},{cat:'主食',kw:'卷饼',g:70,u:'piece'},{cat:'健康脂肪',kw:'牛油果',g:60,u:'g'}]},
-  {id:'r_w2',cat:'全麦卷饼',title:'杂豆泥煎豆腐全麦卷',tag:'植物蛋白 · 饱腹',modes:['cold','warm','hot'],slots:['lunch','dinner'],kcal:470,p:27,c:52,f:16,steps:'杂豆压泥打底，煎豆腐切条加彩椒丝卷入全麦饼。',items:[{cat:'植物蛋白',kw:'杂豆',g:130,u:'can'},{cat:'主食',kw:'卷饼',g:70,u:'piece'},{cat:'蔬菜和菌菇',kw:'彩椒',g:90,u:'g'}]},
-  {id:'r_w3',cat:'全麦卷饼',title:'香草鸡胸彩椒热卷饼',tag:'可冷冻备餐 · 高蛋白',modes:['warm','hot'],slots:['lunch','dinner'],kcal:520,p:43,c:48,f:15,steps:'鸡胸半成品复热切条，与炒软彩椒一起卷入加热后的全麦饼。',items:[{cat:'半成品预制菜',kw:'鸡胸',g:160,u:'pack'},{cat:'主食',kw:'卷饼',g:70,u:'piece'},{cat:'蔬菜和菌菇',kw:'彩椒',g:100,u:'g'}]},
-  {id:'r_r1',cat:'杂粮饭',title:'少糖照烧鸡胸杂粮饭配西兰花',tag:'经典主食 · 可冷冻备餐',modes:['warm','hot'],slots:['lunch','dinner'],kcal:540,p:47,c:52,f:13,steps:'鸡胸预制菜加热，用少量生抽、蒜粉与黑胡椒收汁，配杂粮饭与焯熟西兰花。',items:[{cat:'半成品预制菜',kw:'鸡胸',g:180,u:'pack'},{cat:'主食',kw:'杂粮饭',g:160,u:'pack'},{cat:'蔬菜和菌菇',kw:'西兰花',g:150,u:'g'}]},
-  {id:'r_r2',cat:'杂粮饭',title:'黑豆牛肉番茄杂粮饭',tag:'补铁 · 暖胃',modes:['warm','hot'],slots:['dinner'],kcal:585,p:40,c:62,f:18,steps:'牛肉与黑豆、番茄炖浓后浇在杂粮饭上。',items:[{cat:'动物蛋白',kw:'牛',g:140,u:'pack'},{cat:'植物蛋白',kw:'豆',g:120,u:'can'},{cat:'主食',kw:'杂粮饭',g:160,u:'pack'}]},
-  {id:'r_r3',cat:'杂粮饭',title:'姜葱三文鱼杂粮饭',tag:'Omega-3 · 快手',modes:['warm','hot','cold'],slots:['lunch','dinner'],kcal:545,p:37,c:54,f:19,steps:'三文鱼煎熟或复热拨散，姜葱调味后盖在杂粮饭上。',items:[{cat:'动物蛋白',kw:'三文鱼',g:150,u:'pack'},{cat:'主食',kw:'杂粮饭',g:150,u:'pack'},{cat:'调味料',kw:'姜',g:15,u:'g'}]},
-  {id:'r_b1',cat:'营养碗',title:'三文鱼藜麦彩虹碗',tag:'低GI · 轻盈',modes:['cold','warm','hot'],slots:['lunch','dinner'],kcal:540,p:38,c:46,f:21,steps:'藜麦铺底，分区码放三文鱼、黄瓜、彩椒与柠檬油醋汁。',items:[{cat:'动物蛋白',kw:'三文鱼',g:150,u:'pack'},{cat:'主食',kw:'藜麦',g:120,u:'pack'},{cat:'蔬菜和菌菇',kw:'黄瓜',g:100,u:'g'},{cat:'健康脂肪',kw:'橄榄油',g:8,u:'g'}]},
-  {id:'r_b2',cat:'营养碗',title:'熟鸡丝毛豆牛油果波奇碗',tag:'学校带饭 · 15分钟内',modes:['cold','warm'],slots:['lunch'],kcal:520,p:41,c:42,f:20,steps:'熟鸡丝与毛豆、牛油果块组合，吃前挤柠檬汁。',items:[{cat:'半成品预制菜',kw:'鸡胸',g:150,u:'pack'},{cat:'豆制品与毛豆',kw:'毛豆',g:100,u:'pack'},{cat:'健康脂肪',kw:'牛油果',g:60,u:'g'}]},
-  {id:'r_b3',cat:'营养碗',title:'烤鹰嘴豆煎豆腐南瓜菠菜碗',tag:'高纤 · 补足蛋白',modes:['warm','hot'],slots:['dinner'],kcal:530,p:32,c:62,f:16,steps:'鹰嘴豆、半块煎豆腐搭配焯水菠菜，淋橄榄油拌匀。',items:[{cat:'植物蛋白',kw:'鹰嘴豆',g:130,u:'can'},{cat:'豆制品与毛豆',kw:'豆腐',g:100,u:'pack'},{cat:'蔬菜和菌菇',kw:'菠菜',g:140,u:'g'},{cat:'健康脂肪',kw:'橄榄油',g:8,u:'g'}]},
-  {id:'r_o1',cat:'燕麦与粥',title:'钢切燕麦希腊酸奶蓝莓碗',tag:'早餐主力 · 控糖',modes:['cold','hot'],slots:['breakfast'],kcal:440,p:24,c:52,f:14,steps:'钢切燕麦煮软后加无糖希腊酸奶、蓝莓。',items:[{cat:'干货',kw:'燕麦',g:60,u:'g'},{cat:'蛋白质配餐与加餐',kw:'酸奶',g:150,u:'pack'},{cat:'水果',kw:'蓝莓',g:80,u:'g'}]},
-  {id:'r_o2',cat:'燕麦与粥',title:'鸡汤蘑菇蛋花咸燕麦粥',tag:'暖胃 · 15分钟内',modes:['hot','warm'],slots:['breakfast'],kcal:420,p:28,c:46,f:12,steps:'无盐鸡汤煮开蘑菇与燕麦，淋入蛋液搅散成花。',items:[{cat:'汤底',kw:'汤',g:220,u:'pack'},{cat:'干货',kw:'燕麦',g:55,u:'g'},{cat:'蔬菜和菌菇',kw:'蘑菇',g:100,u:'g'}]},
-  {id:'r_o3',cat:'燕麦与粥',title:'黑米红扁豆蛋菜暖胃粥',tag:'可冷冻备餐 · 高纤均衡',modes:['hot','warm'],slots:['breakfast','dinner'],kcal:490,p:29,c:66,f:11,steps:'黑米与红扁豆提前浸泡后同煮至软糯，配水煮蛋与菠菜。',items:[{cat:'干货',kw:'扁豆',g:80,u:'g'},{cat:'主食',kw:'米',g:110,u:'pack'},{cat:'蛋白质配餐与加餐',kw:'蛋',g:55,u:'piece'},{cat:'蔬菜和菌菇',kw:'菠菜',g:100,u:'g'}]},
-  {id:'r_s1',cat:'汤面与麻辣烫',title:'番茄鸡肉无盐高汤面',tag:'热吃 · 保温罐',modes:['warm','hot'],slots:['lunch','dinner'],kcal:525,p:38,c:62,f:12,steps:'番茄与无盐高汤煮沸，下鸡胸肉片、面条与足量蔬菜煮熟。',items:[{cat:'汤底',kw:'汤',g:260,u:'pack'},{cat:'动物蛋白',kw:'鸡胸',g:140,u:'pack'},{cat:'蔬菜和菌菇',kw:'番茄',g:150,u:'g'},{cat:'主食',kw:'面',g:130,u:'pack'}]},
-  {id:'r_s2',cat:'汤面与麻辣烫',title:'菌菇豆腐白菜麻辣烫',tag:'低卡高纤 · 控油盐',modes:['hot'],slots:['dinner'],kcal:445,p:29,c:40,f:16,steps:'菌菇汤底煮软白菜与豆腐，辣酱少量点缀。',items:[{cat:'豆制品与毛豆',kw:'豆腐',g:160,u:'pack'},{cat:'蔬菜和菌菇',kw:'白菜',g:160,u:'g'},{cat:'汤底',kw:'汤',g:260,u:'pack'}]},
-  {id:'r_s3',cat:'汤面与麻辣烫',title:'牛肉菠菜清汤粉面',tag:'补铁 · 蔬菜加量',modes:['warm','hot'],slots:['lunch','dinner'],kcal:555,p:40,c:58,f:16,steps:'清汤煮熟粉面与牛肉片，出锅前烫入足量菠菜。',items:[{cat:'动物蛋白',kw:'牛',g:140,u:'pack'},{cat:'蔬菜和菌菇',kw:'菠菜',g:150,u:'g'},{cat:'主食',kw:'面',g:130,u:'pack'}]},
-  {id:'r_t1',cat:'炖菜与主菜',title:'姜葱卤牛腱炖白萝卜',tag:'可冷冻备餐 · 搭主食食用',modes:['warm','hot'],slots:['dinner'],kcal:530,p:44,c:34,f:22,steps:'牛腱与姜葱、白萝卜慢炖入味，分盒冷冻。',items:[{cat:'动物蛋白',kw:'牛腱',g:180,u:'pack'},{cat:'蔬菜和菌菇',kw:'萝卜',g:150,u:'g'}]},
-  {id:'r_t2',cat:'炖菜与主菜',title:'咖喱鸡胸配彩椒',tag:'可冷冻备餐 · 搭主食食用',modes:['warm','hot'],slots:['lunch','dinner'],kcal:510,p:42,c:30,f:22,steps:'鸡胸与彩椒加温和咖喱炖煮收汁。',items:[{cat:'半成品预制菜',kw:'鸡胸',g:180,u:'pack'},{cat:'蔬菜和菌菇',kw:'彩椒',g:130,u:'g'}]},
-  {id:'r_t3',cat:'炖菜与主菜',title:'番茄白豆炖鱼块',tag:'地中海风 · 高蛋白',modes:['warm','hot'],slots:['dinner'],kcal:480,p:38,c:42,f:15,steps:'番茄丁与杂豆煮浓后放入鱼块焖熟。',items:[{cat:'动物蛋白',kw:'鱼',g:160,u:'pack'},{cat:'植物蛋白',kw:'豆',g:120,u:'can'}]},
-  {id:'r_m1',cat:'饼与特色餐',title:'蔬菜鸡蛋全麦厚蛋烧',tag:'15分钟内 · 早餐/带饭',modes:['cold','warm','hot'],slots:['breakfast','lunch'],kcal:430,p:26,c:36,f:19,steps:'蛋液加切碎蔬菜与全麦饼小火煎熟切块。',items:[{cat:'蛋白质配餐与加餐',kw:'蛋',g:150,u:'piece'},{cat:'主食',kw:'麦',g:70,u:'g'},{cat:'蔬菜和菌菇',kw:'菜',g:90,u:'g'}]},
-  {id:'r_m2',cat:'饼与特色餐',title:'无番茄酱薄底鸡肉披萨饼',tag:'控糖定制 · 家庭分享',modes:['hot','warm'],slots:['dinner','lunch'],kcal:560,p:38,c:56,f:19,steps:'全麦饼铺鸡丝、蘑菇烘烤至边缘微脆。',items:[{cat:'主食',kw:'饼',g:120,u:'piece'},{cat:'半成品预制菜',kw:'鸡胸',g:130,u:'pack'},{cat:'蔬菜和菌菇',kw:'蘑菇',g:100,u:'g'}]},
-  {id:'r_m3',cat:'饼与特色餐',title:'温州炒粉干配肉丝蛋丝（控糖版）',tag:'特色主食 · 减粉加菜',modes:['hot','warm'],slots:['lunch','dinner'],kcal:510,p:36,c:56,f:15,steps:'粉干减量泡软沥干，大火快炒肉丝、蛋丝与包菜丝。',items:[{cat:'主食',kw:'粉干',g:100,u:'pack'},{cat:'动物蛋白',kw:'肉',g:140,u:'pack'},{cat:'蔬菜和菌菇',kw:'包菜',g:140,u:'g'}]}
+  {id:'r_u1',cat:'饼与特色餐',title:'鲜肉包配泡菜荷包蛋早餐',tag:'🔥 优先消耗临期 · 10分钟',modes:['hot','warm'],slots:['breakfast'],steps:'鲜肉包上锅蒸热，配无油水煮蛋或少油煎蛋，佐少量韩式泡菜解腻（泡菜控量以控钠）。',items:[{cat:'主食',kw:'鲜肉包',g:180,u:'个'},{cat:'蛋奶与奶酪',kw:'白壳鸡蛋',g:52.5,u:'个'},{cat:'蔬菜和菌菇',kw:'韩式白菜泡菜',g:40,u:'g'}]},
+  {id:'r_u2',cat:'汤面与麻辣烫',title:'减钠味噌豆腐娃娃菜乌冬面',tag:'🔥 优先消耗临期 · 暖胃低脂',modes:['hot','warm'],slots:['lunch','dinner'],steps:'清水煮软娃娃菜、滑豆腐与冷冻生乌冬面，关火前溶入有机减钠味噌（勿久煮），撒小葱碎。',items:[{cat:'主食',kw:'冷冻生乌冬面',g:230,u:'份'},{cat:'豆类与豆制品',kw:'滑豆腐',g:150,u:'g'},{cat:'蔬菜和菌菇',kw:'娃娃菜',g:150,u:'g'},{cat:'调味料',kw:'有机减钠味噌',g:15,u:'g'}]},
+  {id:'r_u3',cat:'营养碗',title:'土豆沙拉烤鸡胸西兰花冷餐碗',tag:'🔥 优先消耗临期 · 学校带饭',modes:['cold','warm'],slots:['lunch'],steps:'烤熟鸡胸肉切片，西兰花焯水控干，搭配减量芥末红皮土豆沙拉与毛豆仁，不再额外加油盐。',items:[{cat:'半成品预制菜',kw:'烤熟鸡胸肉',g:150,u:'g'},{cat:'半成品预制菜',kw:'芥末红皮土豆沙拉',g:100,u:'g'},{cat:'蔬菜和菌菇',kw:'西兰花块',g:120,u:'g'},{cat:'豆类与豆制品',kw:'有机毛豆仁',g:60,u:'g'}]},
+  {id:'r_u4',cat:'炖菜与主菜',title:'泡菜豆腐去皮鸡腿暖胃锅',tag:'🔥 优先消耗临期 · 高蛋白',modes:['hot','warm'],slots:['dinner'],steps:'生去皮鸡腿肉切块焯水，与韩式白菜泡菜、有机特硬豆腐、洋葱、白萝卜小火炖煮，不再加盐。',items:[{cat:'动物蛋白',kw:'生去皮鸡腿肉',g:180,u:'g'},{cat:'蔬菜和菌菇',kw:'韩式白菜泡菜',g:80,u:'g'},{cat:'豆类与豆制品',kw:'有机特硬豆腐',g:150,u:'g'},{cat:'蔬菜和菌菇',kw:'白萝卜块',g:120,u:'g'}]},
+  {id:'r_p1',cat:'意面与凉面',title:'无盐番茄牛肉酱意大利直身面',tag:'控钠经典 · 可冷冻备餐',modes:['warm','hot'],slots:['lunch','dinner'],steps:'生牛肉末少油炒散，加无添加盐番茄丁罐头、洋葱与黑胡椒粉慢炖收汁，拌煮熟意大利直身面。',items:[{cat:'主食',kw:'意大利直身面',g:100,u:'g'},{cat:'动物蛋白',kw:'生牛肉末',g:120,u:'g'},{cat:'蔬菜和菌菇',kw:'有机番茄丁罐头',g:180,u:'g'},{cat:'蔬菜和菌菇',kw:'小白洋葱头',g:60,u:'g'}]},
+  {id:'r_p2',cat:'意面与凉面',title:'金枪鱼玉米沙拉冷拌荞麦面',tag:'学校带饭 · 15分钟快手',modes:['cold','warm'],slots:['lunch'],steps:'荞麦干挂面煮熟过凉，拌入金枪鱼玉米沙拉罐头、紫甘蓝丝与少量有机苹果醋、蒜粉。',items:[{cat:'主食',kw:'荞麦面',g:90,u:'g'},{cat:'动物蛋白',kw:'金枪鱼玉米沙拉罐头',g:160,u:'罐'},{cat:'蔬菜和菌菇',kw:'生紫甘蓝丝',g:80,u:'g'}]},
+  {id:'r_p3',cat:'意面与凉面',title:'鲜虾扇贝西兰花蒜香意面',tag:'高蛋白低脂 · 家庭热吃',modes:['hot','warm'],slots:['dinner','lunch'],steps:'开背生虾与海湾小扇贝焯烫，橄榄油爆香蒜粉与洋葱，下煮熟意面与西兰花块快炒，仅用黑胡椒提味。',items:[{cat:'主食',kw:'意大利直身面',g:100,u:'g'},{cat:'动物蛋白',kw:'生虾',g:120,u:'g'},{cat:'动物蛋白',kw:'海湾小扇贝',g:80,u:'g'},{cat:'蔬菜和菌菇',kw:'西兰花块',g:100,u:'g'},{cat:'健康脂肪',kw:'橄榄油',g:5,u:'mL'}]},
+  {id:'r_w1',cat:'全麦卷饼',title:'牛油果鸡胸肉酸种开放三明治',tag:'学校冷餐 · 优质脂肪',modes:['cold','warm'],slots:['breakfast','lunch'],steps:'多谷物酸种面包微烤，压泥半个牛油果抹底，铺烤熟鸡胸肉片与生紫甘蓝丝，撒黑胡椒。',items:[{cat:'主食',kw:'多谷物酸种面包',g:80,u:'g'},{cat:'半成品预制菜',kw:'烤熟鸡胸肉',g:130,u:'g'},{cat:'水果',kw:'牛油果',g:60,u:'g'},{cat:'蔬菜和菌菇',kw:'生紫甘蓝丝',g:60,u:'g'}]},
+  {id:'r_w2',cat:'全麦卷饼',title:'金枪鱼牛油果鸡蛋全麦馒头汉堡',tag:'高蛋白 · 便携早餐',modes:['cold','warm'],slots:['breakfast','lunch'],steps:'全麦馒头蒸热对半切，夹入煎蛋、压碎的牛油果与鸡胸肉块罐头（沥干降钠）。',items:[{cat:'主食',kw:'全麦馒头',g:60,u:'个'},{cat:'半成品预制菜',kw:'调味鸡胸肉块罐头',g:100,u:'g'},{cat:'蛋奶与奶酪',kw:'白壳鸡蛋',g:52.5,u:'个'},{cat:'水果',kw:'牛油果',g:50,u:'g'}]},
+  {id:'r_w3',cat:'全麦卷饼',title:'熏素鸡彩蔬奶酪热压法棍',tag:'植物蛋白 · 饱腹',modes:['warm','hot'],slots:['lunch'],steps:'法棍切开，夹入熏素鸡切片、低脂花色切达奶酪与焯软上海菜苗，空气炸锅 180℃ 复烤 4 分钟。',items:[{cat:'主食',kw:'法棍',g:80,u:'个'},{cat:'豆类与豆制品',kw:'熏素鸡',g:100,u:'g'},{cat:'蛋奶与奶酪',kw:'低脂花色切达奶酪',g:30,u:'g'},{cat:'蔬菜和菌菇',kw:'上海菜苗',g:80,u:'g'}]},
+  {id:'r_r1',cat:'杂粮饭',title:'调味三文鱼丁牛油果黑种米饭',tag:'Omega-3 · 15分钟快手',modes:['warm','hot','cold'],slots:['lunch','dinner'],steps:'黑种米煮饭铺底，三文鱼丁解冻或微煎铺面，配牛油果、毛豆仁与西兰花，因三文鱼已调味不再加盐。',items:[{cat:'动物蛋白',kw:'调味三文鱼丁',g:125,u:'袋'},{cat:'主食',kw:'优质黑种米',g:75,u:'g'},{cat:'豆类与豆制品',kw:'有机毛豆仁',g:60,u:'g'},{cat:'水果',kw:'牛油果',g:50,u:'g'}]},
+  {id:'r_r2',cat:'杂粮饭',title:'香菇腐竹焖鸡腿配黑米饭',tag:'经典家常 · 减盐头抽',modes:['warm','hot'],slots:['dinner','lunch'],steps:'干香菇与腐竹泡发，与生去皮鸡腿肉加少量原酿减盐头抽、葱姜料酒焖熟，配五常黑米饭。',items:[{cat:'动物蛋白',kw:'生去皮鸡腿肉',g:160,u:'g'},{cat:'菌菇与干货',kw:'庆元茶花菇',g:25,u:'g'},{cat:'豆类与豆制品',kw:'元支腐竹',g:30,u:'g'},{cat:'主食',kw:'五常黑米',g:75,u:'g'},{cat:'调味料',kw:'原酿减盐头抽',g:8,u:'mL'}]},
+  {id:'r_r3',cat:'杂粮饭',title:'香煎金枪鱼排配山药藜麦饭',tag:'超高蛋白 · 极低脂',modes:['warm','hot'],slots:['lunch','dinner'],steps:'生金枪鱼排用黑胡椒、柠檬胡椒盐轻腌后少油煎至八分熟，配蒸山药块、有机藜麦与清炒芥蓝苗。',items:[{cat:'动物蛋白',kw:'生金枪鱼排',g:150,u:'块'},{cat:'主食',kw:'有机藜麦',g:60,u:'g'},{cat:'主食',kw:'去皮山药块',g:100,u:'g'},{cat:'蔬菜和菌菇',kw:'芥蓝苗',g:120,u:'g'},{cat:'健康脂肪',kw:'橄榄油',g:5,u:'mL'}]},
+  {id:'r_b1',cat:'营养碗',title:'开背鲜虾毛豆藜麦彩虹碗',tag:'低GI · 控盐控脂',modes:['cold','warm','hot'],slots:['lunch','dinner'],steps:'藜麦煮熟铺底，码放白灼生虾、有机毛豆仁、生青豌豆与紫甘蓝丝，淋苹果醋+橄榄油调汁。',items:[{cat:'动物蛋白',kw:'生虾',g:150,u:'g'},{cat:'主食',kw:'有机藜麦',g:65,u:'g'},{cat:'豆类与豆制品',kw:'有机毛豆仁',g:70,u:'g'},{cat:'蔬菜和菌菇',kw:'生紫甘蓝丝',g:80,u:'g'},{cat:'健康脂肪',kw:'橄榄油',g:5,u:'mL'}]},
+  {id:'r_b2',cat:'营养碗',title:'黑木耳鲜虾鸡蛋低卡蛋白碗',tag:'高纤补铁 · 控糖',modes:['cold','warm','hot'],slots:['lunch','dinner'],steps:'黑云耳泡发焯熟，与冷冻虾、水煮蛋、生青豌豆同拌，配蒸日本小红薯作主食。',items:[{cat:'动物蛋白',kw:'冷冻虾',g:140,u:'g'},{cat:'菌菇与干货',kw:'黑云耳',g:20,u:'g'},{cat:'蛋奶与奶酪',kw:'白壳鸡蛋',g:52.5,u:'个'},{cat:'主食',kw:'日本小红薯',g:150,u:'g'}]},
+  {id:'r_b3',cat:'营养碗',title:'香煎特硬豆腐青豌豆荞麦碗',tag:'纯植物高纤 · 控脂',modes:['warm','hot'],slots:['dinner'],steps:'有机特硬豆腐切块少油煎金黄，配煮熟有机荞麦、青豌豆与胡萝卜丝，撒少许蒜粉黑胡椒。',items:[{cat:'豆类与豆制品',kw:'有机特硬豆腐',g:180,u:'g'},{cat:'主食',kw:'有机荞麦',g:65,u:'g'},{cat:'豆类与豆制品',kw:'生青豌豆',g:80,u:'g'},{cat:'蔬菜和菌菇',kw:'生胡萝卜丝',g:70,u:'g'},{cat:'健康脂肪',kw:'橄榄油',g:5,u:'mL'}]},
+  {id:'r_o1',cat:'燕麦与粥',title:'希腊酸奶香蕉亚麻籽玉米片碗',tag:'5分钟早餐 · 注意控糖',modes:['cold'],slots:['breakfast'],steps:'含糖希腊酸奶 1 杯（控量控糖），拌入亚麻籽粉、洋车前子壳粉、玉米片、香蕉半根与生腰果。',items:[{cat:'蛋奶与奶酪',kw:'含糖希腊酸奶',g:100,u:'杯'},{cat:'主食',kw:'玉米片',g:35,u:'g'},{cat:'水果',kw:'香蕉',g:60,u:'g'},{cat:'坚果与果干',kw:'有机亚麻籽粉',g:12,u:'g'},{cat:'坚果与果干',kw:'整颗生腰果',g:15,u:'g'}]},
+  {id:'r_o2',cat:'燕麦与粥',title:'红豆小米黑米山药暖胃粥配蛋',tag:'低钠高纤 · 养胃早餐',modes:['hot','warm'],slots:['breakfast'],steps:'小米、红豆、黑米提前浸泡同煮，出锅前加入去皮山药块焖软，配 1 个水煮蛋补足蛋白。',items:[{cat:'主食',kw:'红壳谷黄小米',g:45,u:'g'},{cat:'豆类与豆制品',kw:'有机红豆',g:30,u:'g'},{cat:'主食',kw:'去皮山药块',g:80,u:'g'},{cat:'蛋奶与奶酪',kw:'白壳鸡蛋',g:52.5,u:'个'}]},
+  {id:'r_o3',cat:'燕麦与粥',title:'鸡胸肉青豌豆小米咸粥',tag:'低脂高蛋白 · 暖胃',modes:['hot','warm'],slots:['breakfast','dinner'],steps:'小米煮开花后加入熟鸡胸肉丝、生青豌豆与姜片煮 5 分钟，淋几滴小磨香油，几乎无需加盐。',items:[{cat:'主食',kw:'红壳谷黄小米',g:55,u:'g'},{cat:'半成品预制菜',kw:'烤熟鸡胸肉',g:100,u:'g'},{cat:'豆类与豆制品',kw:'生青豌豆',g:60,u:'g'},{cat:'调味料',kw:'生姜片',g:5,u:'g'}]},
+  {id:'r_s1',cat:'汤面与麻辣烫',title:'虱目鱼丸娃娃菜粉丝清汤锅',tag:'低脂暖锅 · 15分钟',modes:['hot','warm'],slots:['dinner','lunch'],steps:'清水加姜片煮开，下虱目鱼丸、泡软龙口粉丝、娃娃菜与宽叶海带，少许飞鱼高汤粉提鲜即可。',items:[{cat:'半成品预制菜',kw:'虱目鱼丸',g:120,u:'g'},{cat:'主食',kw:'龙口粉丝',g:60,u:'g'},{cat:'蔬菜和菌菇',kw:'娃娃菜',g:160,u:'g'},{cat:'菌菇与干货',kw:'精选宽叶海带',g:15,u:'g'}]},
+  {id:'r_s2',cat:'汤面与麻辣烫',title:'番茄滑豆腐鲜虾高汤荞麦面',tag:'无盐番茄底 · 控钠',modes:['hot','warm'],slots:['lunch','dinner'],steps:'无添加盐番茄丁煮成浓汤，放入滑豆腐、生虾与荞麦面煮熟，出锅烫入上海菜苗。',items:[{cat:'蔬菜和菌菇',kw:'有机番茄丁罐头',g:180,u:'g'},{cat:'动物蛋白',kw:'生虾',g:120,u:'g'},{cat:'豆类与豆制品',kw:'滑豆腐',g:140,u:'g'},{cat:'主食',kw:'荞麦面',g:80,u:'g'},{cat:'蔬菜和菌菇',kw:'上海菜苗',g:100,u:'g'}]},
+  {id:'r_t1',cat:'炖菜与主菜',title:'白萝卜香菇炖卤鸡腿',tag:'高蛋白低脂 · 搭主食',modes:['warm','hot'],slots:['dinner'],steps:'熟卤鸡腿切块与白萝卜块、泡发干香菇、姜片同炖 20 分钟，利用卤鸡腿底味不再加盐。',items:[{cat:'半成品预制菜',kw:'熟卤鸡腿',g:180,u:'g'},{cat:'蔬菜和菌菇',kw:'白萝卜块',g:200,u:'g'},{cat:'菌菇与干货',kw:'庆元茶花菇',g:25,u:'g'}]},
+  {id:'r_t2',cat:'炖菜与主菜',title:'咖喱洋葱去皮鸡腿配青豌豆',tag:'家庭共享 · 可冷冻备餐',modes:['warm','hot'],slots:['lunch','dinner'],steps:'生去皮鸡腿肉与洋葱、胡萝卜丝、青豌豆加咖喱粉与无盐番茄丁慢炖收汁，控油低钠。',items:[{cat:'动物蛋白',kw:'生去皮鸡腿肉',g:180,u:'g'},{cat:'蔬菜和菌菇',kw:'小白洋葱头',g:80,u:'g'},{cat:'豆类与豆制品',kw:'生青豌豆',g:80,u:'g'},{cat:'蔬菜和菌菇',kw:'有机番茄丁罐头',g:120,u:'g'},{cat:'调味料',kw:'咖喱粉',g:8,u:'g'}]},
+  {id:'r_m1',cat:'饼与特色餐',title:'蔬菜猪肉丝炒包菜配小红薯',tag:'家常快炒 · 控碳水',modes:['hot','warm'],slots:['lunch','dinner'],steps:'生猪肉丝加少许玉米淀粉与减盐头抽抓匀，少油快炒包菜丝与胡萝卜丝，配蒸日本小红薯。',items:[{cat:'动物蛋白',kw:'生猪肉丝',g:140,u:'g'},{cat:'蔬菜和菌菇',kw:'生包菜丝',g:150,u:'g'},{cat:'蔬菜和菌菇',kw:'生胡萝卜丝',g:60,u:'g'},{cat:'主食',kw:'日本小红薯',g:150,u:'g'},{cat:'调味料',kw:'原酿减盐头抽',g:8,u:'mL'}]}
 ];
 
 function todayStr(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function addDaysStr(dateStr,delta){const d=new Date(dateStr+'T12:00:00');d.setDate(d.getDate()+delta);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function daysToExpiry(expiry){if(!expiry||!/^\d{4}-\d{2}-\d{2}$/.test(expiry))return null;const t=new Date(todayStr()+'T00:00:00'),e=new Date(expiry+'T00:00:00');return Math.round((e-t)/86400000)}
+function isExpired(it){const d=daysToExpiry(it.expiry);return d!==null&&d<0}
 
 function buildPlanFromStart(startDate,oldPlan=[]){
   const cookedByDay=new Map();
@@ -164,11 +137,7 @@ function buildPlanFromStart(startDate,oldPlan=[]){
 }
 
 function buildInitialInventory(){
-  return CATALOG_SEED.map(([name,cat,unit,unitG,kcal100,p100,c100,f100,fib100,na100,sugar100,loc],idx)=>{
-    const starter=idx<6||name==='棕榈心罐头'||name==='香草腌制鸡胸半成品';
-    const qty=name==='杂粮饭'?4:name==='三文鱼罐头'?3:name==='香草腌制鸡胸半成品'?3:starter?2:null;
-    return {id:'i_'+idx,name,cat,loc:loc||'未分类',expiry:'',subType:name==='香草腌制鸡胸半成品'?'meat_cooked':undefined,unit,unitG,qty,usedG:0,kcal100,p100,c100,f100,fib100,na100:na100||0,sugar100:sugar100||0,nutSource:'default',ingredients:''};
-  });
+  return structuredClone(INITIAL_INVENTORY_20261228);
 }
 
 function defaultState(){
@@ -185,16 +154,22 @@ function defaultState(){
   };
 }
 
-function normUnit(u){return UNIT_ALIAS[u]||'g'}
 function safeImportState(rawText){
   const parsed=JSON.parse(rawText),base=defaultState();
-  const inv=Array.isArray(parsed?.inventory)&&parsed.inventory.length?parsed.inventory.map(it=>({
-    ...it,cat:CATS.includes(it.cat)?it.cat:'待确认蛋白质',
-    loc:it.loc||'未分类',expiry:it.expiry||'',
-    unit:normUnit(it.unit),unitG:Math.max(1,Number(it.unitG)||100),
+  const inv=Array.isArray(parsed?.inventory)&&parsed.inventory.length?parsed.inventory.map((it,idx)=>({
+    ...it,
+    id:it.id||('i_'+idx),
+    batchId:it.batchId||it.id||('B'+idx),
+    cat:CATS.includes(it.cat)?it.cat:'菌菇与干货',
+    loc:it.loc||'未分类',openStatus:it.openStatus||'未开封',expiry:it.expiry||'',
+    unit:it.unit||'袋',metric:it.metric||'g',
+    unitG:Math.max(1,Number(it.unitG)||100),
     qty:(it.qty===''||it.qty==null)?null:Math.max(0,Number(it.qty)),
-    fib100:it.fib100??0,na100:Number(it.na100)||0,sugar100:Number(it.sugar100)||0,
-    nutSource:it.nutSource==='scanned'?'scanned':'default'
+    minKeepG:Math.max(0,Number(it.minKeepG)||0),
+    fib100:Number(it.fib100)||0,na100:Number(it.na100)||0,sugar100:Number(it.sugar100)||0,
+    satF100:Number(it.satF100)||0,transF100:Number(it.transF100)||0,
+    nutSource:it.nutSource==='scanned'?'scanned':'default',
+    nutBasis:it.nutBasis||(it.nutSource==='scanned'?'实物标签':'估算')
   })):base.inventory;
   const planStart=parsed?.planStart||base.planStart;
   const plan=(Array.isArray(parsed?.plan)&&parsed.plan.length?parsed.plan:buildPlanFromStart(planStart)).map(d=>({
@@ -209,14 +184,16 @@ function persistOnly(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state
 function save(){persistOnly();render()}
 const $=s=>document.querySelector(s),esc=x=>String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let toastTimer=null;
-function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,2800)}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3000)}
 function closeDlg(){const dlg=$('#dlg');if(dlg.open)dlg.close()}
 function recordMove(title,changes){if(!changes.length)return;state.moves.unshift({at:new Date().toLocaleString('zh-CN',{hour12:false}),title,changes});state.moves.length=Math.min(200,state.moves.length)}
 const getRecipes=()=>Array.isArray(state.recipes)&&state.recipes.length?state.recipes:CLASSIC_RECIPES;
 
 const isWeighed=it=>typeof it.qty==='number'&&Number.isFinite(it.qty)&&it.qty>0;
 const totalG=it=>typeof it.qty==='number'&&Number.isFinite(it.qty)?+(it.qty*(Number(it.unitG)||100)).toFixed(1):0;
-const availG=it=>Math.max(0,+(totalG(it)-Number(it.usedG||0)).toFixed(1));
+// Expired batches are flagged for review and NOT counted as usable stock until updated
+const usableTotalG=it=>isExpired(it)?0:totalG(it);
+const availG=it=>Math.max(0,+(usableTotalG(it)-Number(it.usedG||0)).toFixed(1));
 function addGramsToItem(it,deltaG){
   const unitG=Math.max(1,Number(it.unitG)||100);
   const nextTotal=Math.max(0,+(totalG(it)+Number(deltaG||0)).toFixed(1));
@@ -259,12 +236,17 @@ function openMovesDialog(){
   dlg.showModal();$('#dlgClose').onclick=closeDlg;
 }
 
+// Match inventory by keyword (prefer non-expired + earliest expiry first, FIFO!)
 function findMatches(need){
-  return [
-    ...state.inventory.filter(it=>it.cat===need.cat&&it.name.includes(need.kw)),
-    ...state.inventory.filter(it=>it.cat===need.cat&&!it.name.includes(need.kw)),
-    ...state.inventory.filter(it=>it.cat!==need.cat&&it.name.includes(need.kw))
-  ];
+  const sortFifo=(a,b)=>{
+    const da=daysToExpiry(a.expiry),db=daysToExpiry(b.expiry);
+    const ea=(da!==null&&da<0)?999999:(da===null?99999:da);
+    const eb=(db!==null&&db<0)?999999:(db===null?99999:db);
+    return ea-eb;
+  };
+  const exactCat=state.inventory.filter(it=>it.cat===need.cat&&it.name.includes(need.kw)).sort(sortFifo);
+  const crossCat=state.inventory.filter(it=>it.cat!==need.cat&&it.name.includes(need.kw)).sort(sortFifo);
+  return [...exactCat,...crossCat];
 }
 
 function syncPlanReservations(){
@@ -275,39 +257,66 @@ function syncPlanReservations(){
     const r=recipes.find(x=>x.id===d.recipeId)||recipes[0];
     for(const need of r.items||[]){
       let rem=Number(need.g)||0;
-      for(const hit of findMatches(need)){if(rem<=0)break;const free=Math.max(0,totalG(hit)-(hit.usedG||0));const hold=Math.min(free,rem);hit.usedG=+((hit.usedG||0)+hold).toFixed(1);rem=+(rem-hold).toFixed(1)}
+      for(const hit of findMatches(need)){
+        if(rem<=0)break;
+        const free=Math.max(0,usableTotalG(hit)-(hit.usedG||0));
+        const hold=Math.min(free,rem);
+        hit.usedG=+((hit.usedG||0)+hold).toFixed(1);
+        rem=+(rem-hold).toFixed(1);
+      }
     }
   }
 }
 
+// Real-time nutrition calculation + salt/sugar/fat optimization + near-expiry priority
 function analyzeRecipe(r){
-  let ok=0,na=0,sugar=0,fat=0,matchedCount=0;
+  let ok=0,kcal=0,p=0,c=0,f=0,satF=0,fib=0,na=0,sugar=0,matchedCount=0;
   const expiringHits=[];
+  const matchedNames=[];
   for(const need of r.items||[]){
     const cands=findMatches(need);
-    if(cands.reduce((s,it)=>s+availG(it),0)>=need.g)ok++;
-    const bestHit=cands.find(it=>availG(it)>0)||cands[0];
+    const availSum=cands.reduce((s,it)=>s+availG(it),0);
+    if(availSum>=need.g)ok++;
+    const bestHit=cands.find(it=>!isExpired(it)&&usableTotalG(it)>0)||cands[0];
     if(bestHit){
       matchedCount++;
+      matchedNames.push(bestHit.name);
       const ratio=(Number(need.g)||0)/100;
+      kcal+=(Number(bestHit.kcal100)||0)*ratio;
+      p+=(Number(bestHit.p100)||0)*ratio;
+      c+=(Number(bestHit.c100)||0)*ratio;
+      f+=(Number(bestHit.f100)||0)*ratio;
+      satF+=(Number(bestHit.satF100)||0)*ratio;
+      fib+=(Number(bestHit.fib100)||0)*ratio;
       na+=(Number(bestHit.na100)||0)*ratio;
       sugar+=(Number(bestHit.sugar100)||0)*ratio;
-      fat+=(Number(bestHit.f100)||0)*ratio;
       const dte=daysToExpiry(bestHit.expiry);
-      if(isWeighed(bestHit)&&dte!==null&&dte<=14){
-        expiringHits.push({name:bestHit.name,days:dte});
+      if(isWeighed(bestHit)&&dte!==null&&dte>=0&&dte<=60){
+        expiringHits.push({name:bestHit.name,batchId:bestHit.batchId,days:dte});
       }
     }
   }
   const total=(r.items||[]).length;
-  const estNa=Math.round(na),estSugar=+sugar.toFixed(1),estFat=matchedCount?+fat.toFixed(1):(r.f||0);
+  const estKcal=Math.round(kcal||r.kcal||0),estP=+p.toFixed(1),estC=+c.toFixed(1),estFat=+f.toFixed(1),estSatF=+satF.toFixed(1),estFib=+fib.toFixed(1),estNa=Math.round(na),estSugar=+sugar.toFixed(1);
   const tips=[];
-  if(estNa>650)tips.push(`控盐：当前估算钠 ${estNa}mg 偏高，建议酱油/腌料减半，用柠檬汁、蒜末或黑胡椒提味。`);
-  if(estSugar>10)tips.push(`控糖：当前估算糖 ${estSugar}g 偏高，建议不额外加糖，减少甜味果干/酱汁。`);
-  if(estFat>20)tips.push(`控脂：当前估算脂肪 ${estFat}g 偏高，建议烹调油控制在 5g 内，优先蒸/水煮/空气炸锅。`);
+  if(estNa>650){
+    let saltTip=`控盐：本餐估算钠 ${estNa}mg 偏高（建议 ≤650mg）。`;
+    if(matchedNames.some(n=>n.includes('泡菜')||n.includes('沙拉')||n.includes('罐头')||n.includes('三文鱼')))saltTip+='成品/腌渍食材本身含钠，烹调不再加盐，可用蒜粉(F069)、黑胡椒(F070)或苹果醋(F134)提味。';
+    else saltTip+='建议用库存「原酿减盐头抽 F143」替代普通酱油，酱料减半。';
+    tips.push(saltTip);
+  }
+  if(estSugar>10){
+    let sugarTip=`控糖：本餐估算糖 ${estSugar}g 偏高（建议 ≤10g）。`;
+    if(matchedNames.some(n=>n.includes('含糖希腊酸奶')))sugarTip+='「含糖希腊酸奶 F128」单杯含糖约10g，建议水果减半，切勿再加蜂蜜或糖。';
+    else sugarTip+='建议不额外加糖，如需甜味请改用库存「罗汉果代糖 F079」。';
+    tips.push(sugarTip);
+  }
+  if(estFat>20||estSatF>7){
+    tips.push(`控脂：本餐脂肪 ${estFat}g（饱和脂肪 ${estSatF}g）偏高，建议烹调油控制在 5mL 内或免油，优先蒸/水煮/空气炸锅。`);
+  }
   const healthy=tips.length===0;
-  const urgencyScore=expiringHits.reduce((s,x)=>s+(x.days<=0?100:Math.max(10,40-x.days*2)),0);
-  return {ok,total,ready:total===0||ok===total,estNa,estSugar,estFat,tips,healthy,expiringHits,urgencyScore};
+  const urgencyScore=expiringHits.reduce((s,x)=>s+Math.max(15,80-x.days),0);
+  return {ok,total,ready:total===0||ok===total,estKcal,estP,estC,estFat,estSatF,estFib,estNa,estSugar,tips,healthy,expiringHits,urgencyScore};
 }
 
 function deductForRecipe(r,batchId,label){
@@ -315,11 +324,18 @@ function deductForRecipe(r,batchId,label){
   const shortages=[],changes=[];
   for(const need of r.items||[]){
     let remainNeed=Number(need.g)||0;if(remainNeed<=0)continue;
-    const candidates=findMatches(need).filter(it=>totalG(it)>0);
-    for(const hit of candidates){if(remainNeed<=0)break;const cur=totalG(hit);if(cur<=0)continue;const take=Math.min(cur,remainNeed);addGramsToItem(hit,-take);remainNeed=+(remainNeed-take).toFixed(1);changes.push({name:hit.name,deltaG:-take})}
-    if(remainNeed>0)shortages.push(`${need.kw}缺${Math.round(remainNeed)}g`)
+    const candidates=findMatches(need).filter(it=>usableTotalG(it)>0);
+    for(const hit of candidates){
+      if(remainNeed<=0)break;
+      const cur=usableTotalG(hit);if(cur<=0)continue;
+      const take=Math.min(cur,remainNeed);
+      addGramsToItem(hit,-take);
+      remainNeed=+(remainNeed-take).toFixed(1);
+      changes.push({name:`${hit.batchId} ${hit.name}`,deltaG:-take});
+    }
+    if(remainNeed>0)shortages.push(`${need.kw}缺${Math.round(remainNeed)}g`);
   }
-  if(batchId)state.batches.push(batchId);recordMove(label||'扣减库存',changes);return shortages
+  if(batchId)state.batches.push(batchId);recordMove(label||'扣减库存',changes);return shortages;
 }
 
 function render(){
@@ -337,9 +353,10 @@ function render(){
 function expiryBadge(expiry){
   const d=daysToExpiry(expiry);
   if(d===null)return '';
-  if(d<0)return `<span class="pill danger">已过期 ${Math.abs(d)}天</span>`;
-  if(d<=14)return `<span class="pill warn">临期 剩${d}天</span>`;
-  return `<span class="pill">效期 ${expiry}</span>`;
+  if(d<0)return `<span class="pill danger">已过标示期 ${Math.abs(d)}天 (待复核)</span>`;
+  if(d<=30)return `<span class="pill danger">🔥 急需消耗 剩${d}天</span>`;
+  if(d<=60)return `<span class="pill warn">临期 剩${d}天</span>`;
+  return `<span class="pill gray">效期 ${expiry}</span>`;
 }
 
 function getFilteredInventory(){
@@ -347,12 +364,13 @@ function getFilteredInventory(){
   return state.inventory.filter(it=>{
     if(sc!=='全部'&&it.cat!==sc)return false;
     if(sl!=='全部'&&(it.loc||'未分类')!==sl)return false;
-    if(q&&!it.name.toLowerCase().includes(q)&&!it.cat.toLowerCase().includes(q)&&!(it.loc||'').toLowerCase().includes(q))return false;
-    if(f==='weighed')return isWeighed(it);
-    if(f==='pending')return !isWeighed(it);
-    if(f==='expiring'){const d=daysToExpiry(it.expiry);return isWeighed(it)&&d!==null&&d<=14}
-    if(f==='frozen')return it.cat==='半成品预制菜'||it.cat==='冷冻主食与半成品'||it.name.includes('冷冻')||(it.loc||'').includes('冷冻');
-    if(f==='low')return isWeighed(it)&&availG(it)<=0;
+    if(q&&!it.name.toLowerCase().includes(q)&&!it.cat.toLowerCase().includes(q)&&!(it.loc||'').toLowerCase().includes(q)&&!(it.batchId||'').toLowerCase().includes(q))return false;
+    if(f==='expiring'){const d=daysToExpiry(it.expiry);return isWeighed(it)&&d!==null&&d>=0&&d<=60}
+    if(f==='expired')return isWeighed(it)&&isExpired(it);
+    if(f==='opened')return isWeighed(it)&&it.openStatus==='已开封';
+    if(f==='frozen')return (it.loc||'').includes('冷冻')||it.cat==='半成品预制菜'||it.cat==='冷冻主食与半成品';
+    if(f==='highna')return (it.na100||0)>=600||(it.sugar100||0)>=15;
+    if(f==='low')return isWeighed(it)&&(availG(it)<=0||(it.qty>0&&it.qty<=0.35)||(it.minKeepG>0&&availG(it)<=it.minKeepG));
     return true;
   });
 }
@@ -362,8 +380,23 @@ function renderStockListHtml(filtered){
     const list=filtered.filter(i=>i.cat===cat);
     if(!list.length)return'';
     return`<section class="card"><div class="cat-title"><h3 style="margin:0">${esc(cat)}</h3><span class="pill">${list.length} 项</span></div>${list.map(it=>{
-      const w=isWeighed(it),tot=totalG(it),res=Number(it.usedG)||0,av=availG(it),nutBadge=it.nutSource==='scanned'?'<span class="pill">拍表营养</span>':'<span class="pill warn">估算</span>';
-      return`<div class="item-row"><div><b>${esc(it.name)}</b> <span class="pill">📍 ${esc(it.loc||'未分类')}</span> ${expiryBadge(it.expiry)} ${nutBadge}<div class="sm dim">1 ${UNIT_NAME[it.unit]||it.unit}=${it.unitG}g · 每100g: ${it.kcal100}kcal · P${it.p100} C${it.c100} F${it.f100} · 钠${it.na100||0}mg · 糖${it.sugar100||0}g</div></div><div><span class="sm dim">实际</span><br><b>${w?`${it.qty} ${UNIT_NAME[it.unit]||it.unit} (${tot}g)`:'待称重'}</b></div><div><span class="sm dim">预留</span><br><b>${res}g</b></div><div><span class="sm dim">可用</span><br><b class="${w&&av<=0?'warn':''}">${w?av+'g':'待称重'}</b></div><div class="bar"><button class="btn sm soft" data-act="edit" data-id="${it.id}">编辑</button><button class="btn sm soft" data-act="count" data-id="${it.id}">盘点</button><button class="btn sm" data-act="scan" data-id="${it.id}">拍营养表</button>${cat==='动物蛋白'?`<button class="btn sm warn" data-act="freeze" data-id="${it.id}">冷冻分装</button>`:''}</div></div>`;
+      const w=isWeighed(it),tot=totalG(it),res=Number(it.usedG)||0,av=availG(it),exp=isExpired(it);
+      const nutBadge=it.nutSource==='scanned'?`<span class="pill">${esc(it.nutBasis||'实物标签')}</span>`:`<span class="pill warn">${esc(it.nutBasis||'估算')}</span>`;
+      const openBadge=it.openStatus==='已开封'?'<span class="pill warn">已开封</span>':it.openStatus==='散装'?'<span class="pill gray">散装</span>':'';
+      const naWarn=(it.na100||0)>=800?'<span class="pill warn">高钠</span>':'';
+      const sugarWarn=(it.sugar100||0)>=15?'<span class="pill warn">高糖</span>':'';
+      return`<div class="item-row ${exp?'expired':''}">
+        <div>
+          <b><span class="dim sm">${esc(it.batchId||'')}</span> ${esc(it.name)}</b>
+          <span class="pill">📍 ${esc(it.loc||'未分类')}</span> ${openBadge} ${expiryBadge(it.expiry)} ${nutBadge} ${naWarn} ${sugarWarn}
+          <div class="sm dim">1 ${esc(it.unit)}=${it.unitG}${esc(it.metric||'g')} · 每100${esc(it.metric||'g')}: ${it.kcal100}kcal · P${it.p100} C${it.c100} F${it.f100}(饱${it.satF100||0}) · 钠${it.na100||0}mg · 糖${it.sugar100||0}g</div>
+          ${it.allergen?`<div class="sm" style="color:#991b1b">过敏原/声明：${esc(it.allergen)}</div>`:''}
+        </div>
+        <div><span class="sm dim">实存</span><br><b>${w?`${it.qty} ${esc(it.unit)} (${tot}${esc(it.metric||'g')})`:'待称重'}</b></div>
+        <div><span class="sm dim">排餐预留</span><br><b>${res}${esc(it.metric||'g')}</b></div>
+        <div><span class="sm dim">可用结余</span><br><b class="${exp||av<=0?'warn':''}">${exp?'待复核(不抵扣)':(w?av+(it.metric||'g'):'待称重')}</b></div>
+        <div class="bar"><button class="btn sm soft" data-act="edit" data-id="${it.id}">编辑</button><button class="btn sm soft" data-act="count" data-id="${it.id}">盘点</button><button class="btn sm" data-act="scan" data-id="${it.id}">拍营养表</button>${cat==='动物蛋白'?`<button class="btn sm warn" data-act="freeze" data-id="${it.id}">冷冻分装</button>`:''}</div>
+      </div>`;
     }).join('')}</section>`;
   }).join('')||'<div class="card sm dim">没有符合筛选条件的食材</div>';
 }
@@ -376,28 +409,29 @@ function bindStockRowActions(container){
 }
 
 function renderStock(app){
-  const weighedCount=state.inventory.filter(isWeighed).length,pendingCount=state.inventory.length-weighedCount,sumG=state.inventory.reduce((s,i)=>s+totalG(i),0);
-  const expCount=state.inventory.filter(i=>{const d=daysToExpiry(i.expiry);return isWeighed(i)&&d!==null&&d<=14}).length;
+  const activeCount=state.inventory.filter(isWeighed).length;
+  const expiredCount=state.inventory.filter(i=>isWeighed(i)&&isExpired(i)).length;
+  const nearExpCount=state.inventory.filter(i=>{const d=daysToExpiry(i.expiry);return isWeighed(i)&&d!==null&&d>=0&&d<=60}).length;
+  const openedCount=state.inventory.filter(i=>isWeighed(i)&&i.openStatus==='已开封').length;
   const f=state.stockFilter||'all',sc=state.stockCat||'全部',sl=state.stockLoc||'全部';
   const filtered=getFilteredInventory();
   app.innerHTML=`<div class="grid">
-      <div class="kpi"><span class="sm dim">已称重</span><b>${weighedCount} 项 (${Math.round(sumG)}g)</b></div>
-      <div class="kpi"><span class="sm dim">临期 / 已过期 (14天内)</span><b style="color:${expCount?'#991b1b':'var(--deep)'}">${expCount} 项</b></div>
-      <div class="kpi"><span class="sm dim">待称重</span><b>${pendingCount} 项</b></div>
-      <div class="kpi"><span class="sm dim">分类总数</span><b>${CATS.length} 类 · ${state.inventory.length} 项</b></div>
+      <div class="kpi"><span class="sm dim">有余量批次</span><b>${activeCount} / ${state.inventory.length} 批</b></div>
+      <div class="kpi"><span class="sm dim">🔥 60天内临期</span><b style="color:${nearExpCount?'#b45309':'var(--deep)'}">${nearExpCount} 批</b></div>
+      <div class="kpi"><span class="sm dim">⚠️ 已过标示期 (待复核)</span><b style="color:${expiredCount?'#991b1b':'var(--deep)'}">${expiredCount} 批</b></div>
+      <div class="kpi"><span class="sm dim">已开封批次</span><b>${openedCount} 批</b></div>
     </div>
-    <div class="bar"><h2 style="margin:0">食材库存</h2><div class="bar"><button class="btn soft" id="batchImportBtn">📋 表格批量导入</button><button class="btn soft" id="dualScanBtn">📷 双图识别入库</button><button class="btn primary" id="addStockBtn">+ 新增食材</button></div></div>
+    <div class="bar"><h2 style="margin:0">家庭食品库存（2026-12-28 实盘）</h2><div class="bar"><button class="btn soft" id="batchImportBtn">📋 表格批量导入</button><button class="btn soft" id="dualScanBtn">📷 双图识别入库</button><button class="btn primary" id="addStockBtn">+ 新增食材</button></div></div>
     <div class="bar" style="margin:10px 0">
-      <input id="stockSearchInput" style="flex:1;min-width:180px" value="${esc(state.stockSearch||'')}" placeholder="搜索食材、分类或位置">
+      <input id="stockSearchInput" style="flex:1;min-width:180px" value="${esc(state.stockSearch||'')}" placeholder="搜索批次号(如F004)、食材名、分类或位置">
       <select id="stockLocSelect"><option value="全部" ${sl==='全部'?'selected':''}>全部位置</option>${LOCS.map(l=>`<option value="${esc(l)}" ${sl===l?'selected':''}>📍 ${esc(l)}</option>`).join('')}</select>
       <select id="stockCatSelect"><option value="全部" ${sc==='全部'?'selected':''}>全部分类</option>${CATS.map(c=>`<option value="${esc(c)}" ${sc===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
     </div>
-    <div class="tabs">${[['all','在库与待备'],['expiring','🔥 临期优先'],['weighed','已称重'],['pending','待称重'],['frozen','冷冻/半成品'],['low','需补']].map(([k,t])=>`<button data-sf="${k}" class="${f===k?'on':''}">${t}</button>`).join('')}</div>
+    <div class="tabs">${[['all','全部库存'],['expiring','🔥 临期优先(60天)'],['expired','⚠️ 过期待核'],['opened','已开封'],['frozen','冷冻库'],['highna','高钠/高糖提醒'],['low','低余量/需补']].map(([k,t])=>`<button data-sf="${k}" class="${f===k?'on':''}">${t}</button>`).join('')}</div>
     <div id="stockListArea">${renderStockListHtml(filtered)}</div>`;
   $('#batchImportBtn').onclick=openBatchImportModal;
   $('#dualScanBtn').onclick=openDualScanModal;$('#addStockBtn').onclick=()=>openStockModal();
-  const searchEl=$('#stockSearchInput');
-  searchEl.oninput=e=>{
+  $('#stockSearchInput').oninput=e=>{
     state.stockSearch=e.target.value;persistOnly();
     const area=$('#stockListArea');
     area.innerHTML=renderStockListHtml(getFilteredInventory());
@@ -413,7 +447,7 @@ function openBatchImportModal(){
   const dlg=$('#dlg');
   dlg.innerHTML=`<div class="bar"><h3>📋 表格批量导入（Google Sheets / CSV）</h3><button class="btn sm" id="dlgClose">关闭</button></div>
     <p class="sm dim">直接从表格复制多行粘贴到下方（支持 Tab 或逗号分隔），列顺序：<br><b>名称, 分类, 存放位置, 最佳使用期(YYYY-MM-DD), 单位, 每单位克重, 数量, 热量, 蛋白, 碳水, 脂肪, 钠mg, 糖g</b>（后几列可留空）。同名食材将自动更新。</p>
-    <textarea id="biText" rows="8" style="width:100%" placeholder="例：\n特级初榨橄榄油\t健康脂肪\t灶台调味区\t2027-05-01\t克\t500\t0.8\t884\t0\t0\t100\t0\t0\n金枪鱼罐头\t动物蛋白\t橱柜中层\t2027-01-15\t罐\t150\t3\t116\t26\t0\t1\t280\t0"></textarea>
+    <textarea id="biText" rows="8" style="width:100%" placeholder="例：\n有机特硬豆腐\t豆类与豆制品\t冰箱上层冷藏室\t2027-01-18\t盒\t454\t2\t110\t12\t2\t6\t15\t0"></textarea>
     <div class="bar" style="margin-top:12px"><button class="btn primary" id="biRun">解析并导入</button></div>`;
   dlg.showModal();$('#dlgClose').onclick=closeDlg;
   $('#biRun').onclick=()=>{
@@ -424,11 +458,11 @@ function openBatchImportModal(){
       const sep=line.includes('\t')?'\t':',';
       const cols=line.split(sep).map(s=>s.trim());
       const name=cols[0];
-      if(!name||name==='名称'||name==='食材名称')continue;
-      const cat=CATS.includes(cols[1])?cols[1]:'干货';
+      if(!name||name==='名称'||name==='食品名称')continue;
+      const cat=CATS.includes(cols[1])?cols[1]:'菌菇与干货';
       const loc=cols[2]||'未分类';
       const expiry=/^\d{4}-\d{2}-\d{2}$/.test(cols[3]||'')?cols[3]:'';
-      const unit=normUnit(cols[4]||'pack');
+      const unit=cols[4]||'袋';
       const unitG=Math.max(1,Number(cols[5])||100);
       const rawQty=cols[6];
       const qty=(rawQty===''||rawQty==null)?null:Math.max(0,Number(rawQty));
@@ -442,7 +476,8 @@ function openBatchImportModal(){
         if(delta)changes.push({name,deltaG:delta});
         updated++;
       }else{
-        state.inventory.push({id:'i_'+Date.now()+'_'+added,name,cat,loc,expiry,unit,unitG,qty,usedG:0,kcal100,p100,c100,f100,fib100:0,na100,sugar100,nutSource:'default',ingredients:'表格导入'});
+        const bid='F'+String(state.inventory.length+1).padStart(3,'0');
+        state.inventory.push({id:bid+'_'+Date.now(),batchId:bid,labelId:'',name,cat,loc,openStatus:'未开封',expiry,unit,metric:'g',unitG,qty,usedG:0,minKeepG:0,kcal100,p100,c100,f100,fib100:0,na100,sugar100,satF100:0,transF100:0,nutSource:'default',nutBasis:'表格导入',ingredients:'表格导入',allergen:''});
         if(qty)changes.push({name,deltaG:+(qty*unitG).toFixed(1)});
         added++;
       }
@@ -453,19 +488,22 @@ function openBatchImportModal(){
 
 function openEditStockModal(id){
   const it=state.inventory.find(x=>x.id===id);if(!it)return;const dlg=$('#dlg');
-  dlg.innerHTML=`<div class="bar"><h3>编辑库存条目</h3><button class="btn sm" id="dlgClose">关闭</button></div>
+  dlg.innerHTML=`<div class="bar"><h3>编辑 · ${esc(it.batchId||'')} ${esc(it.name)}</h3><button class="btn sm" id="dlgClose">关闭</button></div>
     <div class="grid">
       <label>名称<br><input id="eName" style="width:100%" value="${esc(it.name)}"></label>
       <label>类别<br><select id="eCat" style="width:100%">${CATS.map(c=>`<option ${c===it.cat?'selected':''}>${c}</option>`).join('')}</select></label>
       <label>存放位置<br><select id="eLoc" style="width:100%">${LOCS.map(l=>`<option ${l===(it.loc||'未分类')?'selected':''}>${l}</option>`).join('')}</select></label>
+      <label>开封状态<br><select id="eOpen" style="width:100%">${['未开封','已开封','散装'].map(o=>`<option ${o===(it.openStatus||'未开封')?'selected':''}>${o}</option>`).join('')}</select></label>
       <label>最佳使用期<br><input id="eExp" type="date" style="width:100%" value="${esc(it.expiry||'')}"></label>
-      <label>单位<br><select id="eUnit" style="width:100%">${Object.entries(UNIT_NAME).map(([k,v])=>`<option value="${k}" ${k===it.unit?'selected':''}>${v}</option>`).join('')}</select></label>
-      <label>每单位克重(g)<br><input id="eUnitG" type="number" min="1" value="${it.unitG}" style="width:100%"></label>
-      <label>热量/100g<br><input id="eKcal" type="number" value="${it.kcal100||0}" style="width:100%"></label>
+      <label>保留量(g/mL 低于此值提醒采购)<br><input id="eKeep" type="number" min="0" value="${it.minKeepG||0}" style="width:100%"></label>
+      <label>单位<br><input id="eUnit" style="width:100%" value="${esc(it.unit||'袋')}"></label>
+      <label>每单位规格(g/mL)<br><input id="eUnitG" type="number" min="1" value="${it.unitG}" style="width:100%"></label>
+      <label>热量/100g<br><input id="eKcal" type="number" step="0.1" value="${it.kcal100||0}" style="width:100%"></label>
       <label>蛋白/100g<br><input id="eP" type="number" step="0.1" value="${it.p100||0}" style="width:100%"></label>
       <label>碳水/100g<br><input id="eC" type="number" step="0.1" value="${it.c100||0}" style="width:100%"></label>
       <label>脂肪/100g<br><input id="eF" type="number" step="0.1" value="${it.f100||0}" style="width:100%"></label>
-      <label>钠 (mg/100g)<br><input id="eNa" type="number" value="${it.na100||0}" style="width:100%"></label>
+      <label>饱和脂肪/100g<br><input id="eSatF" type="number" step="0.1" value="${it.satF100||0}" style="width:100%"></label>
+      <label>钠 (mg/100g)<br><input id="eNa" type="number" step="0.1" value="${it.na100||0}" style="width:100%"></label>
       <label>糖 (g/100g)<br><input id="eSugar" type="number" step="0.1" value="${it.sugar100||0}" style="width:100%"></label>
     </div>
     <div class="bar" style="margin-top:14px">
@@ -475,10 +513,12 @@ function openEditStockModal(id){
   dlg.showModal();$('#dlgClose').onclick=closeDlg;
   $('#eSave').onclick=()=>{
     const name=$('#eName').value.trim();if(!name)return toast('名称不能为空');
-    it.name=name;it.cat=$('#eCat').value;it.loc=$('#eLoc').value;it.expiry=$('#eExp').value||'';
-    it.unit=$('#eUnit').value;it.unitG=Math.max(1,+$('#eUnitG').value||100);
+    it.name=name;it.cat=$('#eCat').value;it.loc=$('#eLoc').value;it.openStatus=$('#eOpen').value;
+    it.expiry=$('#eExp').value||'';it.minKeepG=Math.max(0,+$('#eKeep').value||0);
+    it.unit=$('#eUnit').value.trim()||'袋';it.unitG=Math.max(1,+$('#eUnitG').value||100);
     it.kcal100=Math.max(0,+$('#eKcal').value||0);it.p100=Math.max(0,+$('#eP').value||0);
     it.c100=Math.max(0,+$('#eC').value||0);it.f100=Math.max(0,+$('#eF').value||0);
+    it.satF100=Math.max(0,+$('#eSatF').value||0);
     it.na100=Math.max(0,+$('#eNa').value||0);it.sugar100=Math.max(0,+$('#eSugar').value||0);
     closeDlg();save();toast('已更新条目');
   };
@@ -493,11 +533,11 @@ function openEditStockModal(id){
 }
 
 function renderPrep(app){
-  const freshAnimals=state.inventory.filter(i=>i.cat==='动物蛋白'),prepItems=state.inventory.filter(i=>i.subType||i.cat==='半成品预制菜'||i.cat==='冷冻主食与半成品');
-  app.innerHTML=`<section class="card"><div class="bar"><div><h2 style="margin:0 0 4px">预制加工菜</h2><div class="sm dim">加工时仅扣减动物蛋白可用余量，不占用排餐预留。</div></div><button class="btn primary" id="loadPrepTemplatesBtn">一键载入常用预制菜模板</button></div><div class="bar" style="margin-top:10px">${freshAnimals.map(i=>`<button class="btn soft" data-freeze="${i.id}">分装 ${esc(i.name)} (${availG(i)}g)</button>`).join('')}</div></section>
-  <section class="card"><h3 style="margin:0 0 8px">当前预制与半成品清单（${prepItems.length} 项）</h3>${prepItems.map(it=>`<div class="item-row"><div><b>${esc(it.name)}</b> <span class="pill">${SUBTYPE_LABEL[it.subType]||'预制菜'}</span> ${expiryBadge(it.expiry)}</div><span>${isWeighed(it)?it.qty+' '+(UNIT_NAME[it.unit]||it.unit):'待称重'}</span><span>可用 ${availG(it)}g</span><span class="sm dim">${esc(it.ingredients||'')}</span><div><button class="btn sm soft" data-count="${it.id}">盘点</button></div></div>`).join('')}</section>
+  const freshAnimals=state.inventory.filter(i=>i.cat==='动物蛋白'&&usableTotalG(i)>0),prepItems=state.inventory.filter(i=>i.subType||i.cat==='半成品预制菜'||i.cat==='冷冻主食与半成品');
+  app.innerHTML=`<section class="card"><div class="bar"><div><h2 style="margin:0 0 4px">预制加工菜</h2><div class="sm dim">加工时仅扣减动物蛋白可用余量，不占用排餐预留。</div></div><button class="btn primary" id="loadPrepTemplatesBtn">一键载入减盐备餐模板</button></div><div class="bar" style="margin-top:10px">${freshAnimals.map(i=>`<button class="btn soft" data-freeze="${i.id}">分装 ${esc(i.name)} (${availG(i)}g)</button>`).join('')}</div></section>
+  <section class="card"><h3 style="margin:0 0 8px">当前预制与半成品清单（${prepItems.length} 项）</h3>${prepItems.map(it=>`<div class="item-row"><div><b>${esc(it.batchId||'')} ${esc(it.name)}</b> <span class="pill">${SUBTYPE_LABEL[it.subType]||'预制菜'}</span> ${expiryBadge(it.expiry)}</div><span>${isWeighed(it)?it.qty+' '+esc(it.unit):'待称重'}</span><span>可用 ${availG(it)}g</span><span class="sm dim">${esc(it.ingredients||'')}</span><div><button class="btn sm soft" data-count="${it.id}">盘点</button></div></div>`).join('')}</section>
   <section class="card"><h3 style="margin:0 0 8px">加工记录</h3>${state.prepLogs.length?state.prepLogs.map(l=>`<div class="item-row"><b>${esc(l.src)} → ${esc(l.dst)}</b><span>扣 ${l.deductG}g</span><span>增 ${l.addG}g</span><span class="sm dim">${esc(l.at)}</span><span></span></div>`).join(''):'<div class="sm dim">暂无加工记录</div>'}</section>`;
-  $('#loadPrepTemplatesBtn').onclick=()=>{let added=0;const changes=[];for(const t of PREP_TEMPLATES){if(state.inventory.some(x=>x.name===t.name))continue;state.inventory.push({id:'p_'+Date.now()+'_'+added,name:t.name,cat:t.cat,loc:t.loc||'冰箱冷冻',expiry:'',subType:t.subType,unit:t.unit,unitG:t.unitG,qty:t.qty,usedG:0,kcal100:t.kcal100,p100:t.p100,c100:t.c100,f100:t.f100,fib100:t.fib100,na100:t.na100||0,sugar100:t.sugar100||0,nutSource:'default',ingredients:t.note});changes.push({name:t.name,deltaG:+(t.qty*t.unitG).toFixed(1)});added++}recordMove('载入预制菜模板',changes);save();toast(added?`已载入 ${added} 项预制菜模板`:'模板已全部在库')};
+  $('#loadPrepTemplatesBtn').onclick=()=>{let added=0;const changes=[];for(const t of PREP_TEMPLATES){if(state.inventory.some(x=>x.name===t.name))continue;const pid='P'+String(added+1).padStart(3,'0');state.inventory.push({id:pid+'_'+Date.now(),batchId:pid,labelId:'',name:t.name,cat:t.cat,loc:t.loc||'冰箱冷冻柜下层',openStatus:'散装',expiry:'',subType:t.subType,unit:t.unit,metric:t.metric||'g',unitG:t.unitG,qty:t.qty,usedG:0,minKeepG:0,kcal100:t.kcal100,p100:t.p100,c100:t.c100,f100:t.f100,fib100:t.fib100,na100:t.na100||0,sugar100:t.sugar100||0,satF100:t.satF100||0,transF100:0,nutSource:'default',nutBasis:'预制模板',ingredients:t.ingredients,allergen:''});changes.push({name:t.name,deltaG:+(t.qty*t.unitG).toFixed(1)});added++}recordMove('载入预制菜模板',changes);save();toast(added?`已载入 ${added} 项减盐预制模板`:'模板已全部在库')};
   app.querySelectorAll('[data-freeze]').forEach(b=>b.onclick=()=>openFreezeModal(b.dataset.freeze));
   app.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>openCountModal(b.dataset.count));
 }
@@ -515,11 +555,11 @@ function renderRecipeGridHtml(rows){
     <div>
       <span class="pill">${esc(r.cat||'')}</span>
       ${sc.healthy?'<span class="pill">✅ 低盐低糖控脂</span>':'<span class="pill warn">⚠️ 需控盐/糖/脂</span>'}
-      ${sc.expiringHits.length?`<span class="pill danger">🔥 消耗临期：${sc.expiringHits.map(x=>`${esc(x.name)}(${x.days<=0?'已过期':'剩'+x.days+'天'})`).join('、')}</span>`:''}
+      ${sc.expiringHits.length?`<span class="pill danger">🔥 优先消耗临期：${sc.expiringHits.map(x=>`${esc(x.name)}(剩${x.days}天)`).join('、')}</span>`:''}
     </div>
-    <div class="sm dim">${r.kcal} kcal · P ${r.p}g / C ${r.c}g / F ${sc.estFat}g · 钠 ${sc.estNa}mg · 糖 ${sc.estSugar}g</div>
-    <div class="sm">${(r.items||[]).map(x=>`${esc(x.kw)} ${x.g}${UNIT_NAME[x.u]||x.u}`).join(' · ')}</div>
-    ${sc.tips.length?`<div class="tip-box warn">${sc.tips.map(t=>`<div>${esc(t)}</div>`).join('')}</div>`:`<div class="tip-box">营养均衡：盐、糖、脂肪均在单餐健康范围内。</div>`}
+    <div class="sm dim"><b>${sc.estKcal} kcal</b> · P ${sc.estP}g / C ${sc.estC}g / F ${sc.estFat}g(饱${sc.estSatF}g) · 纤维 ${sc.estFib}g · <b>钠 ${sc.estNa}mg · 糖 ${sc.estSugar}g</b></div>
+    <div class="sm">${(r.items||[]).map(x=>`${esc(x.kw)} ${x.g}g`).join(' · ')}</div>
+    ${sc.tips.length?`<div class="tip-box warn">${sc.tips.map(t=>`<div>${esc(t)}</div>`).join('')}</div>`:`<div class="tip-box">✅ 营养达标：基于实盘营养标签核算，盐、糖、脂肪均在健康范围内。</div>`}
     <div class="sm dim">${esc(r.steps||'')}</div>
     <div class="bar"><button class="btn sm primary" data-use-r="${r.id}">用于单餐</button><button class="btn sm soft" data-edit-r="${r.id}">编辑</button></div>
   </div>`).join('')||'<div class="sm dim">没有符合筛选条件的食谱</div>';
@@ -533,10 +573,10 @@ function bindRecipeGridActions(container){
 function renderRecipes(app){
   const activeCat=state.recipeCat||'全部',onlyReady=!!state.recipeOnlyReady,smartSort=state.recipeSmartSort!==false,onlyHealthy=!!state.recipeOnlyHealthy;
   const rows=getFilteredRecipes();
-  app.innerHTML=`<section class="card"><div class="bar"><div><h2 style="margin:0">家庭食谱库（临期优先 + 盐/糖/脂营养优化）</h2></div><button class="btn primary" id="newRecipeBtn">+ 新建食谱</button></div>
+  app.innerHTML=`<section class="card"><div class="bar"><div><h2 style="margin:0">家庭食谱库（实盘库存匹配 · 临期优先 · 控盐/糖/脂）</h2><div class="sm dim">所有热量、钠、糖、脂肪均按你 12/28 实盘营养标签实时核算。</div></div><button class="btn primary" id="newRecipeBtn">+ 新建食谱</button></div>
     <div class="tabs" style="margin-top:10px">${['全部',...RECIPE_CATS].map(c=>`<button data-rcat="${esc(c)}" class="${activeCat===c?'on':''}">${esc(c)}</button>`).join('')}</div>
     <div class="bar" style="margin-top:8px">
-      <input id="rSearch" style="flex:1;min-width:180px" value="${esc(state.recipeSearch||'')}" placeholder="搜索菜名或食材">
+      <input id="rSearch" style="flex:1;min-width:180px" value="${esc(state.recipeSearch||'')}" placeholder="搜索菜名或食材(如: 三文鱼、鲜肉包、味噌、豆腐)">
       <label class="sm" style="display:inline-flex;align-items:center;gap:5px"><input type="checkbox" id="rSmartSort" ${smartSort?'checked':''}>临期与营养智能排序</label>
       <label class="sm" style="display:inline-flex;align-items:center;gap:5px"><input type="checkbox" id="rOnlyHealthy" ${onlyHealthy?'checked':''}>仅看低盐低糖控脂</label>
       <label class="sm" style="display:inline-flex;align-items:center;gap:5px"><input type="checkbox" id="rOnlyReady" ${onlyReady?'checked':''}>库存齐全</label>
@@ -558,27 +598,29 @@ function renderRecipes(app){
 
 function openRecipeModal(id=null){
   const dlg=$('#dlg'),r=id?getRecipes().find(x=>x.id===id):null;
-  const itemsText=(r?.items||[{cat:'动物蛋白',kw:'鸡胸',g:160,u:'pack'}]).map(x=>`${x.cat}|${x.kw}|${x.g}|${x.u||'pack'}`).join('\n');
-  dlg.innerHTML=`<div class="bar"><h3>${r?'编辑食谱':'新建食谱'}</h3><button class="btn sm" id="dlgClose">关闭</button></div><div class="grid"><label>菜名<br><input id="rfTitle" style="width:100%" value="${esc(r?.title||'')}"></label><label>分类<br><select id="rfCat" style="width:100%">${RECIPE_CATS.map(c=>`<option ${c===(r?.cat||'杂粮饭')?'selected':''}>${c}</option>`).join('')}</select></label><label>热量<br><input id="rfKcal" type="number" style="width:100%" value="${r?.kcal||500}"></label><label>蛋白<br><input id="rfP" type="number" style="width:100%" value="${r?.p||35}"></label></div><label style="display:block;margin-top:10px">明细（类别|关键词|克重|单位）<br><textarea id="rfItems" rows="4" style="width:100%">${esc(itemsText)}</textarea></label><button class="btn primary" style="margin-top:12px" id="rfSave">保存</button>`;
+  const itemsText=(r?.items||[{cat:'动物蛋白',kw:'生去皮鸡腿肉',g:160,u:'g'}]).map(x=>`${x.cat}|${x.kw}|${x.g}|${x.u||'g'}`).join('\n');
+  dlg.innerHTML=`<div class="bar"><h3>${r?'编辑食谱':'新建食谱'}</h3><button class="btn sm" id="dlgClose">关闭</button></div><div class="grid"><label>菜名<br><input id="rfTitle" style="width:100%" value="${esc(r?.title||'')}"></label><label>分类<br><select id="rfCat" style="width:100%">${RECIPE_CATS.map(c=>`<option ${c===(r?.cat||'杂粮饭')?'selected':''}>${c}</option>`).join('')}</select></label></div><label style="display:block;margin-top:10px">做法说明<br><textarea id="rfSteps" rows="2" style="width:100%">${esc(r?.steps||'')}</textarea></label><label style="display:block;margin-top:10px">食材明细（类别|关键词|克重|单位）<br><textarea id="rfItems" rows="4" style="width:100%">${esc(itemsText)}</textarea></label><button class="btn primary" style="margin-top:12px" id="rfSave">保存</button>`;
   dlg.showModal();$('#dlgClose').onclick=closeDlg;
-  $('#rfSave').onclick=()=>{const title=$('#rfTitle').value.trim();if(!title)return;const items=$('#rfItems').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).map(line=>{const[cat,kw,g,u]=line.split('|').map(x=>x.trim());return{cat:CATS.includes(cat)?cat:'主食',kw:kw||'食材',g:Math.max(1,Number(g)||100),u:normUnit(u)}});const next={id:r?.id||('r_'+Date.now()),cat:$('#rfCat').value,title,tag:r?.tag||'自定义',modes:['cold','warm','hot'],slots:['breakfast','lunch','dinner'],kcal:+$('#rfKcal').value||0,p:+$('#rfP').value||0,c:40,f:14,steps:r?.steps||'按常规方式烹饪。',items};if(r)state.recipes=getRecipes().map(x=>x.id===r.id?next:x);else state.recipes.unshift(next);closeDlg();save();toast('已保存食谱')};
+  $('#rfSave').onclick=()=>{const title=$('#rfTitle').value.trim();if(!title)return;const items=$('#rfItems').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).map(line=>{const[cat,kw,g,u]=line.split('|').map(x=>x.trim());return{cat:CATS.includes(cat)?cat:'主食',kw:kw||'食材',g:Math.max(1,Number(g)||100),u:u||'g'}});const next={id:r?.id||('r_'+Date.now()),cat:$('#rfCat').value,title,tag:r?.tag||'自定义',modes:['cold','warm','hot'],slots:['breakfast','lunch','dinner'],steps:$('#rfSteps').value.trim()||'按常规少油少盐方式烹饪。',items};if(r)state.recipes=getRecipes().map(x=>x.id===r.id?next:x);else state.recipes.unshift(next);closeDlg();save();toast('已保存食谱')};
 }
 
 function renderSingle(app){
   const recipes=getRecipes(),memberId=Object.hasOwn(MEMBERS,state.singleMember)?state.singleMember:'jing',slot=Object.hasOwn(SLOT_W,state.singleSlot)?state.singleSlot:'lunch',mode=Object.hasOwn(MODE_NAME,state.singleMode)?state.singleMode:'cold';
   const m=MEMBERS[memberId],targetKcal=Math.round(m.kcal*SLOT_W[slot]),targetP=Math.round(m.p*SLOT_W[slot]);
-  const ranked=[...recipes].map(r=>({r,m:analyzeRecipe(r)})).sort((a,b)=>(b.m.urgencyScore-a.m.urgencyScore)||(b.m.ok-a.m.ok));
-  const selObj=ranked.find(x=>x.r.id===state.singleRecipeId)||ranked[0],sel=selObj.r,selInfo=selObj.m,diffKcal=sel.kcal-targetKcal;
+  const ranked=[...recipes].map(r=>({r,m:analyzeRecipe(r)})).sort((a,b)=>(b.m.urgencyScore-a.m.urgencyScore)||(Number(b.m.healthy)-Number(a.m.healthy))||(b.m.ok-a.m.ok));
+  const selObj=ranked.find(x=>x.r.id===state.singleRecipeId)||ranked[0],sel=selObj.r,selInfo=selObj.m,diffKcal=selInfo.estKcal-targetKcal;
   app.innerHTML=`<section class="card"><h2 style="margin:0 0 10px">单餐搭配</h2><div class="grid"><label>成员<br><select id="sMember" style="width:100%">${Object.entries(MEMBERS).map(([k,v])=>`<option value="${k}" ${k===memberId?'selected':''}>${v.name} (${v.kcal} kcal/天)</option>`).join('')}</select></label><label>餐次<br><select id="sSlot" style="width:100%">${Object.entries(SLOT_NAME).map(([k,v])=>`<option value="${k}" ${k===slot?'selected':''}>${v}</option>`).join('')}</select></label><label>怎么吃<br><select id="sMode" style="width:100%">${Object.entries(MODE_NAME).map(([k,v])=>`<option value="${k}" ${k===mode?'selected':''}>${v}</option>`).join('')}</select></label></div>
     <div class="grid">
       <div class="kpi"><span class="sm dim">${m.name} · ${SLOT_NAME[slot]}参考</span><b>${targetKcal} kcal</b><span class="sm dim">蛋白约 ${targetP}g</span></div>
-      <div class="kpi"><span class="sm dim">选定食谱摄入</span><b>${sel.kcal} kcal</b><span class="sm dim">P${sel.p}g / C${sel.c}g / F${selInfo.estFat}g · 钠${selInfo.estNa}mg · 糖${selInfo.estSugar}g</span></div>
+      <div class="kpi"><span class="sm dim">选定食谱实盘营养</span><b>${selInfo.estKcal} kcal</b><span class="sm dim">P${selInfo.estP}g / C${selInfo.estC}g / F${selInfo.estFat}g · 钠${selInfo.estNa}mg · 糖${selInfo.estSugar}g</span></div>
       <div class="kpi"><span class="sm dim">热量差值</span><b>${diffKcal>=0?'+':''}${diffKcal} kcal</b></div>
     </div>
-    ${selInfo.tips.length?`<div class="tip-box warn" style="margin-bottom:10px">${selInfo.tips.map(t=>`<div>${esc(t)}</div>`).join('')}</div>`:''}
+    ${selInfo.tips.length?`<div class="tip-box warn" style="margin-bottom:10px">${selInfo.tips.map(t=>`<div>${esc(t)}</div>`).join('')}</div>`:`<div class="tip-box" style="margin-bottom:10px">✅ 盐、糖、脂肪均在单餐健康范围内。</div>`}
     <div class="bar"><button class="btn primary" id="cookSingleBtn">确认做好并扣库存</button></div>
-    <div class="recipe-grid" style="margin-top:12px">${ranked.map(({r,m:sc})=>`<div class="recipe-card ${r.id===sel.id?'best':''}"><div class="bar"><b>${esc(r.title)}</b><span class="pill ${sc.ready?'':'warn'}">${sc.ready?'库存齐全':`缺${sc.total-sc.ok}项`}</span></div>${sc.expiringHits.length?`<div class="sm"><span class="pill danger">🔥 优先消耗临期</span></div>`:''}<div class="sm">${(r.items||[]).map(x=>`${esc(x.kw)} ${x.g}${UNIT_NAME[x.u]||x.u}`).join(' · ')}</div><button class="btn sm ${r.id===sel.id?'primary':'soft'}" data-pick-r="${r.id}">${r.id===sel.id?'已选中':'选这顿'}</button></div>`).join('')}</div></section>`;
-  $('#sMember').onchange=e=>{state.singleMember=e.target.value;save()};$('#sSlot').onchange=e=>{state.singleSlot=e.target.value;save()};$('#sMode').onchange=e=>{state.singleMode=e.target.value;save()};
+    <div class="recipe-grid" style="margin-top:12px">${ranked.map(({r,m:sc})=>`<div class="recipe-card ${r.id===sel.id?'best':''}"><div class="bar"><b>${esc(r.title)}</b><span class="pill ${sc.ready?'':'warn'}">${sc.ready?'库存齐全':`缺${sc.total-sc.ok}项`}</span></div>${sc.expiringHits.length?`<div class="sm"><span class="pill danger">🔥 消耗临期：${sc.expiringHits.map(x=>esc(x.name)).join('、')}</span></div>`:''}<div class="sm dim">${sc.estKcal}kcal · P${sc.estP}g · 钠${sc.estNa}mg · 糖${sc.estSugar}g</div><div class="sm">${(r.items||[]).map(x=>`${esc(x.kw)} ${x.g}g`).join(' · ')}</div><button class="btn sm ${r.id===sel.id?'primary':'soft'}" data-pick-r="${r.id}">${r.id===sel.id?'已选中':'选这顿'}</button></div>`).join('')}</div></section>`;
+  $('#sMember').onchange=e=>{state.singleMember=e.target.value;save()};
+  $('#sSlot').onchange=e=>{state.singleSlot=e.target.value;save()};
+  $('#sMode').onchange=e=>{state.singleMode=e.target.value;save()};
   app.querySelectorAll('[data-pick-r]').forEach(b=>b.onclick=()=>{state.singleRecipeId=b.dataset.pickR;save()});
   let locking=false;$('#cookSingleBtn').onclick=()=>{if(locking)return;locking=true;const sh=deductForRecipe(sel,'single_'+Date.now(),'单餐 · '+m.name+' · '+sel.title);save();toast(sh.length?'已扣减，缺：'+sh.join('、'):'已扣减库存');setTimeout(()=>locking=false,600)};
 }
@@ -587,7 +629,7 @@ function renderPlan(app){
   const recipes=getRecipes(),jump=state.planJumpDate||'';
   app.innerHTML=`<section class="card">
     <div class="bar">
-      <div><h2 style="margin:0">双周排餐（14 天 · 可选起始日期）</h2><div class="sm dim">当前按食谱标配 1 份克重预留与扣减；成员勾选用于记录参与餐次。</div></div>
+      <div><h2 style="margin:0">双周排餐（14 天 · 可选起始日期）</h2><div class="sm dim">按食谱标配克重逐日预留与扣减，优先消耗临期批次（FIFO）。</div></div>
       <div class="bar">
         <label class="sm">起始日期 <input type="date" id="planStartInput" value="${esc(state.planStart||todayStr())}"></label>
         <label class="sm">跳至日期 <input type="date" id="planJumpInput" value="${esc(jump)}"></label>
@@ -646,8 +688,9 @@ function renderShop(app){
       const k=it.cat+'::'+it.kw;
       if(!needMap.has(k)){
         const matched=findMatches(it);
-        const have=matched.reduce((s,i)=>s+totalG(i),0);
-        needMap.set(k,{cat:it.cat,kw:it.kw,g:0,have,simRem:have,depleteDate:null});
+        const have=matched.reduce((s,i)=>s+usableTotalG(i),0);
+        const keep=matched.reduce((s,i)=>s+(Number(i.minKeepG)||0),0);
+        needMap.set(k,{cat:it.cat,kw:it.kw,g:0,have,keep,simRem:have-keep,depleteDate:null});
       }
       const cur=needMap.get(k);
       cur.g+=it.g;
@@ -656,7 +699,7 @@ function renderShop(app){
     }
   }
   const rows=[...needMap.values()].map(x=>{
-    const gap=Math.max(0,+(x.g-x.have).toFixed(0));
+    const gap=Math.max(0,+(x.g+x.keep-x.have).toFixed(0));
     let buyDate=null;
     if(gap>0&&x.depleteDate){
       const suggested=addDaysStr(x.depleteDate,-2);
@@ -669,25 +712,44 @@ function renderShop(app){
     return (a.buyDate||'9999-99-99').localeCompare(b.buyDate||'9999-99-99');
   });
 
+  // Also check low-remaining opened items (<35%) & expired items needing review/replacement
+  const alertItems=state.inventory.filter(it=>isWeighed(it)&&(isExpired(it)||(it.openStatus==='已开封'&&it.qty>0&&it.qty<=0.35)||(it.minKeepG>0&&availG(it)<it.minKeepG))).map(it=>{
+    const exp=isExpired(it);
+    const reason=exp?`已过标示期 (${it.expiry}) 需复核/换新`:it.minKeepG>0&&availG(it)<it.minKeepG?`低于保留量 (${it.minKeepG}${it.metric||'g'})`:`已开封余量仅 ${Math.round(it.qty*100)}%`;
+    const sugDate=exp?today:addDaysStr(today,3);
+    return {it,reason,sugDate,exp};
+  });
+
   app.innerHTML=`<section class="card">
     <div class="bar">
-      <div><h2 style="margin:0">智能采购清单（按双周消耗推算采购日）</h2><div class="sm dim">根据当前库存与双周排餐逐日消耗，自动提前 2 天建议采购日期。</div></div>
+      <div><h2 style="margin:0">智能采购清单（按双周消耗 + 保留量推算采购日）</h2><div class="sm dim">按 14 天排餐逐日扣除可用库存（已过期批次不抵扣），自动提前 2 天给出建议采购日期。</div></div>
       <button class="btn soft" id="receiptOcrBtn">🧾 小票 OCR 逐行对账入库</button>
     </div>
     <div style="margin-top:10px">${rows.map(x=>`<div class="item-row">
-      <div><b>${esc(x.kw)}</b><div class="sm dim">${esc(x.cat)}</div></div>
-      <div><span class="sm dim">双周需 / 现有</span><br><b>${x.g}g / ${Math.round(x.have)}g</b></div>
+      <div><b>${esc(x.kw)}</b><div class="sm dim">${esc(x.cat)}${x.keep?` · 保留量 ${x.keep}g`:''}</div></div>
+      <div><span class="sm dim">双周需 / 可用</span><br><b>${x.g}g / ${Math.round(x.have)}g</b></div>
       <div>${x.gap?`<span class="pill warn">补买 ${x.gap}g</span>`:`<span class="pill">库存充足</span>`}</div>
-      <div>${x.buyDate?`<span class="sm dim">预计 ${x.depleteDate} 耗尽</span><br><b style="color:${x.buyDate<=today?'#991b1b':'var(--deep)'}">建议 ${x.buyDate<=today?'尽快采购':x.buyDate+' 买'}</b>`:'<span class="sm dim">无需采购</span>'}</div>
+      <div>${x.buyDate?`<span class="sm dim">预计 ${x.depleteDate} 触及下限</span><br><b style="color:${x.buyDate<=today?'#991b1b':'var(--deep)'}">建议 ${x.buyDate<=today?'尽快采购':x.buyDate+' 买'}</b>`:'<span class="sm dim">未来14天充足</span>'}</div>
       <div>${x.gap?`<button class="btn sm primary" data-cat="${esc(x.cat)}" data-buy="${esc(x.kw)}" data-g="${x.gap}">一键入库</button>`:''}</div>
     </div>`).join('')}</div>
+  </section>
+  <section class="card">
+    <h3 style="margin:0 0 8px">⚠️ 低余量常备品 & 过期待复核提醒（${alertItems.length} 项）</h3>
+    ${alertItems.length?alertItems.map(({it,reason,sugDate,exp})=>`<div class="item-row ${exp?'expired':''}">
+      <div><b>${esc(it.batchId||'')} ${esc(it.name)}</b> <span class="pill">📍 ${esc(it.loc||'未分类')}</span></div>
+      <div><span class="sm dim">当前实存</span><br><b>${it.qty} ${esc(it.unit)} (${totalG(it)}${esc(it.metric||'g')})</b></div>
+      <div><span class="pill ${exp?'danger':'warn'}">${esc(reason)}</span></div>
+      <div><span class="sm dim">建议处理/补货日</span><br><b>${sugDate<=today?'今天复核/采购':sugDate}</b></div>
+      <div><button class="btn sm soft" data-edit-item="${it.id}">去核对</button></div>
+    </div>`).join(''):'<div class="sm dim">暂无低余量或过期待复核项目</div>'}
   </section>`;
   $('#receiptOcrBtn').onclick=openReceiptOcrModal;
+  app.querySelectorAll('[data-edit-item]').forEach(b=>b.onclick=()=>openEditStockModal(b.dataset.editItem));
   app.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{
     const cat=b.dataset.cat,kw=b.dataset.buy,g=+b.dataset.g;
-    const hit=findMatches({cat,kw})[0];
+    const hit=findMatches({cat,kw}).find(i=>!isExpired(i));
     if(hit)addGramsToItem(hit,g);
-    else state.inventory.push({id:'i_'+Date.now(),name:kw,cat,loc:'未分类',expiry:'',unit:'g',unitG:1,qty:g,usedG:0,kcal100:150,p100:10,c100:20,f100:3,fib100:2,na100:0,sugar100:0,nutSource:'default',ingredients:''});
+    else state.inventory.push({id:'i_'+Date.now(),batchId:'F'+String(state.inventory.length+1).padStart(3,'0'),labelId:'',name:kw,cat,loc:'未分类',openStatus:'未开封',expiry:'',unit:'克',metric:'g',unitG:1,qty:g,usedG:0,minKeepG:0,kcal100:150,p100:10,c100:20,f100:3,fib100:2,na100:0,sugar100:0,satF100:0,transF100:0,nutSource:'default',nutBasis:'采购补货',ingredients:'',allergen:''});
     recordMove('采购补货 · '+kw,[{name:hit?hit.name:kw,deltaG:g}]);save();toast(`已补入 ${hit?hit.name:kw} ${g}g`);
   });
 }
@@ -699,68 +761,74 @@ function openStockModal(prefill={}){
     <label>类别<br><select id="nCat" style="width:100%">${CATS.map(c=>`<option ${c===prefill.cat?'selected':''}>${c}</option>`).join('')}</select></label>
     <label>存放位置<br><select id="nLoc" style="width:100%">${LOCS.map(l=>`<option ${l===(prefill.loc||'未分类')?'selected':''}>${l}</option>`).join('')}</select></label>
     <label>最佳使用期<br><input id="nExp" type="date" style="width:100%" value="${esc(prefill.expiry||'')}"></label>
-    <label>单位<br><select id="nUnit" style="width:100%">${Object.entries(UNIT_NAME).map(([k,v])=>`<option value="${k}" ${k===normUnit(prefill.unit)?'selected':''}>${v}</option>`).join('')}</select></label>
-    <label>每单位克重(g)<br><input id="nUnitG" type="number" value="${prefill.unitG||150}" style="width:100%"></label>
-    <label>数量（留空=待称重）<br><input id="nQty" type="number" step="0.1" value="${prefill.qty??''}" style="width:100%"></label>
-    <label>热量/100g<br><input id="nKcal" type="number" value="${prefill.kcal100||180}" style="width:100%"></label>
-    <label>蛋白/100g<br><input id="nP" type="number" step="0.1" value="${prefill.p100||20}" style="width:100%"></label>
-    <label>碳水/100g<br><input id="nC" type="number" step="0.1" value="${prefill.c100||0}" style="width:100%"></label>
+    <label>单位<br><select id="nUnit" style="width:100%">${UNIT_LIST.map(u=>`<option ${u===(prefill.unit||'袋')?'selected':''}>${u}</option>`).join('')}</select></label>
+    <label>每单位规格(g/mL)<br><input id="nUnitG" type="number" value="${prefill.unitG||200}" style="width:100%"></label>
+    <label>数量（留空=待称重）<br><input id="nQty" type="number" step="0.1" value="${prefill.qty??1}" style="width:100%"></label>
+    <label>热量/100g<br><input id="nKcal" type="number" value="${prefill.kcal100||150}" style="width:100%"></label>
+    <label>蛋白/100g<br><input id="nP" type="number" step="0.1" value="${prefill.p100||10}" style="width:100%"></label>
+    <label>碳水/100g<br><input id="nC" type="number" step="0.1" value="${prefill.c100||15}" style="width:100%"></label>
     <label>脂肪/100g<br><input id="nF" type="number" step="0.1" value="${prefill.f100||5}" style="width:100%"></label>
     <label>纤维/100g<br><input id="nFib" type="number" step="0.1" value="${prefill.fib100??0}" style="width:100%"></label>
     <label>钠(mg/100g)<br><input id="nNa" type="number" value="${prefill.na100||0}" style="width:100%"></label>
     <label>糖(g/100g)<br><input id="nSugar" type="number" step="0.1" value="${prefill.sugar100||0}" style="width:100%"></label>
   </div><button class="btn primary" style="margin-top:12px" id="nSave">保存入库</button>`;
   dlg.showModal();$('#dlgClose').onclick=closeDlg;
-  $('#nSave').onclick=()=>{const name=$('#nName').value.trim();if(!name)return;const rawQty=$('#nQty').value.trim(),qty=rawQty===''?null:Math.max(0,+rawQty),unitG=Math.max(1,+$('#nUnitG').value||100);state.inventory.push({id:'i_'+Date.now(),name,cat:$('#nCat').value,loc:$('#nLoc').value,expiry:$('#nExp').value||'',unit:$('#nUnit').value,unitG,qty,usedG:0,kcal100:+$('#nKcal').value||0,p100:+$('#nP').value||0,c100:+$('#nC').value||0,f100:+$('#nF').value||0,fib100:+$('#nFib').value||0,na100:+$('#nNa').value||0,sugar100:+$('#nSugar').value||0,nutSource:prefill.nutSource||'default',ingredients:prefill.ingredients||''});if(qty)recordMove('新增入库 · '+name,[{name,deltaG:+(qty*unitG).toFixed(1)}]);closeDlg();save();toast('已新增 '+name)};
+  $('#nSave').onclick=()=>{const name=$('#nName').value.trim();if(!name)return;const rawQty=$('#nQty').value.trim(),qty=rawQty===''?null:Math.max(0,+rawQty),unitG=Math.max(1,+$('#nUnitG').value||100),bid='F'+String(state.inventory.length+1).padStart(3,'0');state.inventory.push({id:bid+'_'+Date.now(),batchId:bid,labelId:'',name,cat:$('#nCat').value,loc:$('#nLoc').value,openStatus:'未开封',expiry:$('#nExp').value||'',unit:$('#nUnit').value,metric:'g',unitG,qty,usedG:0,minKeepG:0,kcal100:+$('#nKcal').value||0,p100:+$('#nP').value||0,c100:+$('#nC').value||0,f100:+$('#nF').value||0,fib100:+$('#nFib').value||0,na100:+$('#nNa').value||0,sugar100:+$('#nSugar').value||0,satF100:0,transF100:0,nutSource:prefill.nutSource||'default',nutBasis:prefill.nutSource==='scanned'?'实物标签':'手动录入',ingredients:prefill.ingredients||'',allergen:''});if(qty)recordMove('新增入库 · '+name,[{name,deltaG:+(qty*unitG).toFixed(1)}]);closeDlg();save();toast('已新增 '+name)};
 }
 
 function openCountModal(id){
   const it=state.inventory.find(x=>x.id===id);if(!it)return;const dlg=$('#dlg');
-  dlg.innerHTML=`<div class="bar"><h3>盘点 · ${esc(it.name)}</h3><button class="btn sm" id="dlgClose">关闭</button></div>
-    <label>单位<br><select id="cUnit" style="width:100%">${Object.entries(UNIT_NAME).map(([k,v])=>`<option value="${k}" ${k===it.unit?'selected':''}>${v}</option>`).join('')}</select></label>
-    <label style="display:block;margin-top:10px">每单位克重(g)<br><input id="cUnitG" type="number" value="${it.unitG}" style="width:100%"></label>
+  dlg.innerHTML=`<div class="bar"><h3>盘点 · ${esc(it.batchId||'')} ${esc(it.name)}</h3><button class="btn sm" id="dlgClose">关闭</button></div>
+    <label>单位<br><input id="cUnit" style="width:100%" value="${esc(it.unit||'袋')}"></label>
+    <label style="display:block;margin-top:10px">每单位规格(g/mL)<br><input id="cUnitG" type="number" value="${it.unitG}" style="width:100%"></label>
     <label style="display:block;margin-top:10px">实测数量（留空=待称重）<br><input id="cQty" type="number" step="0.05" value="${it.qty??''}" style="width:100%"></label>
-    <div style="margin-top:10px"><span class="sm dim">调料/干货快捷按比例盘点（按 1 单位折算）：</span><div class="bar" style="margin-top:6px;justify-content:flex-start">${[0.1,0.25,0.5,0.75,1].map(p=>`<button class="btn sm soft" data-pct="${p}">${Math.round(p*100)}%</button>`).join('')}</div></div>
+    <div style="margin-top:10px"><span class="sm dim">调料/干货快捷按剩余比例盘点（按 1 单位折算）：</span><div class="bar" style="margin-top:6px;justify-content:flex-start">${[0,0.1,0.25,0.5,0.75,1].map(p=>`<button class="btn sm soft" data-pct="${p}">${Math.round(p*100)}%</button>`).join('')}</div></div>
     <button class="btn primary" style="margin-top:14px" id="cSave">更新库存</button>`;
   dlg.showModal();$('#dlgClose').onclick=closeDlg;
   dlg.querySelectorAll('[data-pct]').forEach(b=>b.onclick=()=>{$('#cQty').value=b.dataset.pct});
-  $('#cSave').onclick=()=>{const before=totalG(it),raw=$('#cQty').value.trim();it.unit=$('#cUnit').value;it.unitG=Math.max(1,+$('#cUnitG').value||100);it.qty=raw===''?null:Math.max(0,+raw);const delta=+(totalG(it)-before).toFixed(1);if(delta)recordMove('盘点调整 · '+it.name,[{name:it.name,deltaG:delta}]);closeDlg();save();toast('盘点已更新')};
+  $('#cSave').onclick=()=>{const before=totalG(it),raw=$('#cQty').value.trim();it.unit=$('#cUnit').value.trim()||it.unit;it.unitG=Math.max(1,+$('#cUnitG').value||100);it.qty=raw===''?null:Math.max(0,+raw);if(it.qty>0&&it.qty<1)it.openStatus='已开封';const delta=+(totalG(it)-before).toFixed(1);if(delta)recordMove('盘点调整 · '+it.name,[{name:it.name,deltaG:delta}]);closeDlg();save();toast('盘点已更新')};
 }
 
 function openScanModal(id){
   const it=state.inventory.find(x=>x.id===id);if(!it)return;const dlg=$('#dlg');
-  dlg.innerHTML=`<div class="bar"><h3>拍营养表 · ${esc(it.name)}</h3><button class="btn sm" id="dlgClose">关闭</button></div><input type="file" id="scanFile" accept="image/*"><p class="sm dim" id="scanStatus">当前为${it.nutSource==='scanned'?'已录营养':'默认估算'}；拍表后将覆盖热量/蛋白/碳水/脂肪/纤维/钠/糖。</p><div class="grid"><label>热量/100g<br><input id="sKcal" type="number" value="${it.kcal100}" style="width:100%"></label><label>蛋白/100g<br><input id="sP" type="number" step="0.1" value="${it.p100}" style="width:100%"></label><label>碳水/100g<br><input id="sC" type="number" step="0.1" value="${it.c100}" style="width:100%"></label><label>脂肪/100g<br><input id="sF" type="number" step="0.1" value="${it.f100}" style="width:100%"></label><label>纤维/100g<br><input id="sFib" type="number" step="0.1" value="${it.fib100??0}" style="width:100%"></label><label>钠(mg/100g)<br><input id="sNa" type="number" value="${it.na100||0}" style="width:100%"></label><label>糖(g/100g)<br><input id="sSugar" type="number" step="0.1" value="${it.sugar100||0}" style="width:100%"></label></div><button class="btn primary" style="margin-top:12px" id="sSave">保存营养值</button>`;
+  dlg.innerHTML=`<div class="bar"><h3>拍营养表 · ${esc(it.name)}</h3><button class="btn sm" id="dlgClose">关闭</button></div><input type="file" id="scanFile" accept="image/*"><p class="sm dim" id="scanStatus">当前为${esc(it.nutBasis||'估算')}；拍表后将覆盖热量/蛋白/碳水/脂肪/纤维/钠/糖。</p><div class="grid"><label>热量/100g<br><input id="sKcal" type="number" step="0.1" value="${it.kcal100}" style="width:100%"></label><label>蛋白/100g<br><input id="sP" type="number" step="0.1" value="${it.p100}" style="width:100%"></label><label>碳水/100g<br><input id="sC" type="number" step="0.1" value="${it.c100}" style="width:100%"></label><label>脂肪/100g<br><input id="sF" type="number" step="0.1" value="${it.f100}" style="width:100%"></label><label>纤维/100g<br><input id="sFib" type="number" step="0.1" value="${it.fib100??0}" style="width:100%"></label><label>钠(mg/100g)<br><input id="sNa" type="number" step="0.1" value="${it.na100||0}" style="width:100%"></label><label>糖(g/100g)<br><input id="sSugar" type="number" step="0.1" value="${it.sugar100||0}" style="width:100%"></label></div><button class="btn primary" style="margin-top:12px" id="sSave">保存营养值</button>`;
   dlg.showModal();$('#dlgClose').onclick=closeDlg;
   $('#scanFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;$('#scanStatus').textContent='Gemini 识别中…';try{const cv=await fileToCanvas(f);const txt=await callGeminiMultiVision([cv],'提取营养表折算每100g，仅输出JSON：{"kcal100":0,"p100":0,"c100":0,"f100":0,"fib100":0,"na100":0,"sugar100":0}');const obj=parseJsonLoose(txt);if(obj){if(obj.kcal100!=null)$('#sKcal').value=obj.kcal100;if(obj.p100!=null)$('#sP').value=obj.p100;if(obj.c100!=null)$('#sC').value=obj.c100;if(obj.f100!=null)$('#sF').value=obj.f100;if(obj.fib100!=null)$('#sFib').value=obj.fib100;if(obj.na100!=null)$('#sNa').value=obj.na100;if(obj.sugar100!=null)$('#sSugar').value=obj.sugar100;$('#scanStatus').textContent='已回填 7 项营养数据'}else $('#scanStatus').textContent='未解析出 JSON，请手填'}catch(err){$('#scanStatus').textContent='失败：'+err.message}};
-  $('#sSave').onclick=()=>{it.kcal100=+$('#sKcal').value||0;it.p100=+$('#sP').value||0;it.c100=+$('#sC').value||0;it.f100=+$('#sF').value||0;it.fib100=+$('#sFib').value||0;it.na100=+$('#sNa').value||0;it.sugar100=+$('#sSugar').value||0;it.nutSource='scanned';closeDlg();save();toast('已更新为拍表营养值')};
+  $('#sSave').onclick=()=>{it.kcal100=+$('#sKcal').value||0;it.p100=+$('#sP').value||0;it.c100=+$('#sC').value||0;it.f100=+$('#sF').value||0;it.fib100=+$('#sFib').value||0;it.na100=+$('#sNa').value||0;it.sugar100=+$('#sSugar').value||0;it.nutSource='scanned';it.nutBasis='实物标签';closeDlg();save();toast('已更新为实物标签营养值')};
 }
 
 function openDualScanModal(){
   const dlg=$('#dlg');
   dlg.innerHTML=`<div class="bar"><h3>📷 双图 AI 识别入库</h3><button class="btn sm" id="dlgClose">关闭</button></div><div class="grid"><label>图 1：包装/实物<br><input type="file" id="dImg1" accept="image/*"></label><label>图 2：营养表/配料表/保质期<br><input type="file" id="dImg2" accept="image/*"></label></div><div class="bar" style="margin-top:12px"><button class="btn primary" id="dRun">开始识别</button><button class="btn" id="dAi">AI 设置</button></div><p class="sm dim" id="dMsg"></p>`;
   dlg.showModal();$('#dlgClose').onclick=closeDlg;$('#dAi').onclick=openAiDialog;
-  $('#dRun').onclick=async()=>{const f1=$('#dImg1').files?.[0],f2=$('#dImg2').files?.[0];if(!f1&&!f2)return $('#dMsg').textContent='请至少选一张图';$('#dMsg').textContent='识别中…';try{const cvs=[];if(f1)cvs.push(await fileToCanvas(f1));if(f2)cvs.push(await fileToCanvas(f2));const txt=await callGeminiMultiVision(cvs,'识别包装、营养表与最佳使用期(YYYY-MM-DD)，仅输出JSON：{"name":"","cat":"主食","unit":"pack","unitG":150,"qty":1,"expiry":"","kcal100":0,"p100":0,"c100":0,"f100":0,"fib100":0,"na100":0,"sugar100":0,"ingredients":""}');const obj=parseJsonLoose(txt);if(!obj)return $('#dMsg').textContent='解析失败';closeDlg();openStockModal({...obj,nutSource:'scanned'})}catch(err){$('#dMsg').textContent='失败：'+err.message}};
+  $('#dRun').onclick=async()=>{const f1=$('#dImg1').files?.[0],f2=$('#dImg2').files?.[0];if(!f1&&!f2)return $('#dMsg').textContent='请至少选一张图';$('#dMsg').textContent='识别中…';try{const cvs=[];if(f1)cvs.push(await fileToCanvas(f1));if(f2)cvs.push(await fileToCanvas(f2));const txt=await callGeminiMultiVision(cvs,'识别包装、营养表与最佳使用期(YYYY-MM-DD)，仅输出JSON：{"name":"","cat":"主食","unit":"袋","unitG":200,"qty":1,"expiry":"","kcal100":0,"p100":0,"c100":0,"f100":0,"fib100":0,"na100":0,"sugar100":0,"ingredients":""}');const obj=parseJsonLoose(txt);if(!obj)return $('#dMsg').textContent='解析失败';closeDlg();openStockModal({...obj,nutSource:'scanned'})}catch(err){$('#dMsg').textContent='失败：'+err.message}};
 }
 
 function openReceiptOcrModal(){
   const dlg=$('#dlg');let lines=[];
   dlg.innerHTML=`<div class="bar"><h3>🧾 小票 OCR 逐行对账入库</h3><button class="btn sm" id="dlgClose">关闭</button></div><input type="file" id="recFile" accept="image/*"><p class="sm dim" id="recStatus">上传小票后逐行对账。</p><div id="recList"></div><div class="bar" style="margin-top:12px"><button class="btn primary" id="recApply" disabled>确认勾选入库</button></div>`;
   dlg.showModal();$('#dlgClose').onclick=closeDlg;
-  $('#recFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;$('#recStatus').textContent='识别中…';try{const cv=await fileToCanvas(f);const txt=await callGeminiMultiVision([cv],'识别小票行项目，仅输出JSON数组：[{"name":"","cat":"干货","unit":"pack","unitG":300,"qty":1}]');const arr=parseJsonLoose(txt);if(!Array.isArray(arr)||!arr.length)return $('#recStatus').textContent='未识别到行项目';lines=arr;$('#recList').innerHTML=lines.map((it,idx)=>`<label class="item-row" style="grid-template-columns:auto 1fr auto"><input type="checkbox" checked data-ridx="${idx}"><span><b>${esc(it.name)}</b> · ${esc(it.cat||'干货')}</span><span class="sm dim">${it.qty||1} × ${it.unitG||300}g</span></label>`).join('');$('#recApply').disabled=false}catch(err){$('#recStatus').textContent='失败：'+err.message}};
-  $('#recApply').onclick=()=>{const checked=[...dlg.querySelectorAll('[data-ridx]:checked')].map(el=>+el.dataset.ridx),changes=[];for(const idx of checked){const it=lines[idx];if(!it?.name)continue;const cat=CATS.includes(it.cat)?it.cat:'干货',unitG=Math.max(1,Number(it.unitG)||300),qty=Math.max(0.1,Number(it.qty)||1),deltaG=+(qty*unitG).toFixed(1);let hit=state.inventory.find(i=>i.cat===cat&&i.name.includes(it.name))||state.inventory.find(i=>i.name.includes(it.name));if(hit)addGramsToItem(hit,deltaG);else state.inventory.push({id:'i_'+Date.now()+'_'+idx,name:it.name,cat,loc:'未分类',expiry:'',unit:normUnit(it.unit),unitG,qty,usedG:0,kcal100:150,p100:15,c100:15,f100:5,fib100:2,na100:0,sugar100:0,nutSource:'default',ingredients:'小票入库'});changes.push({name:hit?hit.name:it.name,deltaG})}recordMove('小票对账入库',changes);closeDlg();save();toast(`已入库 ${changes.length} 项`)};
+  $('#recFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;$('#recStatus').textContent='识别中…';try{const cv=await fileToCanvas(f);const txt=await callGeminiMultiVision([cv],'识别小票行项目，仅输出JSON数组：[{"name":"","cat":"菌菇与干货","unit":"袋","unitG":300,"qty":1}]');const arr=parseJsonLoose(txt);if(!Array.isArray(arr)||!arr.length)return $('#recStatus').textContent='未识别到行项目';lines=arr;$('#recList').innerHTML=lines.map((it,idx)=>`<label class="item-row" style="grid-template-columns:auto 1fr auto"><input type="checkbox" checked data-ridx="${idx}"><span><b>${esc(it.name)}</b> · ${esc(it.cat||'菌菇与干货')}</span><span class="sm dim">${it.qty||1} × ${it.unitG||300}g</span></label>`).join('');$('#recApply').disabled=false}catch(err){$('#recStatus').textContent='失败：'+err.message}};
+  $('#recApply').onclick=()=>{const checked=[...dlg.querySelectorAll('[data-ridx]:checked')].map(el=>+el.dataset.ridx),changes=[];for(const idx of checked){const it=lines[idx];if(!it?.name)continue;const cat=CATS.includes(it.cat)?it.cat:'菌菇与干货',unitG=Math.max(1,Number(it.unitG)||300),qty=Math.max(0.1,Number(it.qty)||1),deltaG=+(qty*unitG).toFixed(1);let hit=state.inventory.find(i=>!isExpired(i)&&i.cat===cat&&i.name.includes(it.name))||state.inventory.find(i=>!isExpired(i)&&i.name.includes(it.name));if(hit)addGramsToItem(hit,deltaG);else state.inventory.push({id:'i_'+Date.now()+'_'+idx,batchId:'F'+String(state.inventory.length+1).padStart(3,'0'),labelId:'',name:it.name,cat,loc:'未分类',openStatus:'未开封',expiry:'',unit:it.unit||'袋',metric:'g',unitG,qty,usedG:0,minKeepG:0,kcal100:150,p100:15,c100:15,f100:5,fib100:2,na100:0,sugar100:0,satF100:0,transF100:0,nutSource:'default',nutBasis:'小票入库',ingredients:'小票入库',allergen:''});changes.push({name:hit?hit.name:it.name,deltaG})}recordMove('小票对账入库',changes);closeDlg();save();toast(`已入库 ${changes.length} 项`)};
 }
 
 function openFreezeModal(id){
   const src=state.inventory.find(x=>x.id===id);if(!src)return;const dlg=$('#dlg');
-  dlg.innerHTML=`<div class="bar"><h3>冷冻分装 · ${esc(src.name)}</h3><button class="btn sm" id="dlgClose">关闭</button></div><p class="sm dim">可用 ${availG(src)}g · 仅扣动物蛋白，增入「半成品预制菜」。</p><label>名称<br><input id="fName" value="冷冻${esc(src.name.replace(/^新鲜/,''))}半成品" style="width:100%"></label><label style="display:block;margin-top:10px">份数<br><input id="fCount" type="number" value="2" min="1" style="width:100%"></label><label style="display:block;margin-top:10px">每份克重(g)<br><input id="fEach" type="number" value="200" min="50" style="width:100%"></label><button class="btn primary" style="margin-top:12px" id="fSave">确认分装</button>`;
+  dlg.innerHTML=`<div class="bar"><h3>冷冻分装 · ${esc(src.name)}</h3><button class="btn sm" id="dlgClose">关闭</button></div><p class="sm dim">可用 ${availG(src)}g · 仅扣动物蛋白，增入「半成品预制菜」。</p><label>名称<br><input id="fName" value="冷冻${esc(src.name.replace(/^生/,''))}半成品" style="width:100%"></label><label style="display:block;margin-top:10px">份数<br><input id="fCount" type="number" value="2" min="1" style="width:100%"></label><label style="display:block;margin-top:10px">每份克重(g)<br><input id="fEach" type="number" value="200" min="50" style="width:100%"></label><button class="btn primary" style="margin-top:12px" id="fSave">确认分装</button>`;
   dlg.showModal();$('#dlgClose').onclick=closeDlg;
-  $('#fSave').onclick=()=>{const cnt=Math.max(1,+$('#fCount').value||1),each=Math.max(50,+$('#fEach').value||200),addG=cnt*each;if(availG(src)<addG)return toast('可用余量不足');addGramsToItem(src,-addG);const dstName=$('#fName').value.trim()||('冷冻'+src.name);let dst=state.inventory.find(x=>x.cat==='半成品预制菜'&&x.name===dstName);if(dst)addGramsToItem(dst,addG);else state.inventory.push({id:'i_'+Date.now(),name:dstName,cat:'半成品预制菜',loc:'冰箱冷冻',expiry:'',subType:'meat_cooked',unit:'pack',unitG:each,qty:cnt,usedG:0,kcal100:src.kcal100,p100:src.p100,c100:src.c100,f100:src.f100,fib100:src.fib100??0,na100:src.na100||0,sugar100:src.sugar100||0,nutSource:src.nutSource||'default',ingredients:'由'+src.name+'加工'});state.prepLogs.unshift({src:src.name,dst:dstName,deductG:addG,addG,at:new Date().toLocaleDateString('zh-CN')});recordMove('冷冻分装 · '+dstName,[{name:src.name,deltaG:-addG},{name:dstName,deltaG:addG}]);closeDlg();save();toast('已分装 '+cnt+' 份')};
+  $('#fSave').onclick=()=>{const cnt=Math.max(1,+$('#fCount').value||1),each=Math.max(50,+$('#fEach').value||200),addG=cnt*each;if(availG(src)<addG)return toast('可用余量不足');addGramsToItem(src,-addG);const dstName=$('#fName').value.trim()||('冷冻'+src.name);let dst=state.inventory.find(x=>x.cat==='半成品预制菜'&&x.name===dstName);if(dst)addGramsToItem(dst,addG);else state.inventory.push({id:'P_'+Date.now(),batchId:'P'+String(state.prepLogs.length+1).padStart(3,'0'),labelId:'',name:dstName,cat:'半成品预制菜',loc:'冰箱冷冻柜下层',openStatus:'散装',expiry:'',subType:'meat_cooked',unit:'份',metric:'g',unitG:each,qty:cnt,usedG:0,minKeepG:0,kcal100:src.kcal100,p100:src.p100,c100:src.c100,f100:src.f100,fib100:src.fib100??0,na100:src.na100||0,sugar100:src.sugar100||0,satF100:src.satF100||0,transF100:src.transF100||0,nutSource:src.nutSource||'default',nutBasis:src.nutBasis||'分装',ingredients:'由'+src.name+'加工',allergen:src.allergen||''});state.prepLogs.unshift({src:src.name,dst:dstName,deductG:addG,addG,at:new Date().toLocaleDateString('zh-CN')});recordMove('冷冻分装 · '+dstName,[{name:src.name,deltaG:-addG},{name:dstName,deltaG:addG}]);closeDlg();save();toast('已分装 '+cnt+' 份')};
 }
 
 $('#topTabs').onclick=e=>{const b=e.target.closest('button[data-tab]');if(!b)return;state.tab=b.dataset.tab;save()};
 $('#goHome').onclick=()=>{state.tab='stock';save()};
 $('#openMovesBtn').onclick=openMovesDialog;$('#openAiBtn').onclick=openAiDialog;
-$('#exportBtn').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='fandazi-state.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+let resetConfirm=false;
+$('#resetSeedBtn').onclick=()=>{
+  if(!resetConfirm){resetConfirm=true;$('#resetSeedBtn').textContent='再点确认重置';setTimeout(()=>{resetConfirm=false;$('#resetSeedBtn').textContent='重置 12/28 库存'},4000);return}
+  resetConfirm=false;$('#resetSeedBtn').textContent='重置 12/28 库存';
+  state=defaultState();save();toast('已重置为 2026-12-28 最新 151 批次实盘库存');
+};
+$('#exportBtn').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='fandazi-20261228-state.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('#importInput').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{state=safeImportState(await f.text());save();toast('已导入')}catch{toast('JSON 无效')}finally{e.target.value=''}};
 render();
 </script></body></html>
